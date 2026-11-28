@@ -1,147 +1,31 @@
 {
- "updatedAt": "2026-11-28T10:51:41.651Z",
- "ok": true,
- "items": [
-  {
-   "title": "طقس لطيف اليوم وانخفاض على درجات الحرارة غدا مع توقع زخات مطرية",
-   "url": "https://news.google.com/rss/articles/CBMihARBVV95cUxPa3lOc1hHUXAzVWoyN0RRQnBkRG43VGMzRHd4WDVReUZrbzc1ZTFwY1hyckstRXZvNDA4bm1lZG1uZHNyXy1DNUkwdWEwbDEwMkFmWFZPZ0M0R3VWVXRXU0tON2pkQ1VyOTNTSGZUUGp4UWxzbjlzTkk4RnRma25jY1VOU01oZVA0cjIwUnhXVV9xV2loR2lHckRsQU1IWUhrd3BLbFZrRHZzaHJzTkdJdEhLYWZJY1hkMmZPeUFHQ0FKS2I3d3JWbnRJazRYQVpaa19ORW4wRDVXSFoweF93cXBhRmZTOVJieTN4UXhZTlN5NG9uRjE1WVFoQmdPVElNTjgzbHFWZlpnSkpQWmFIUkswUWFTZ01hS1JOQUdCWGxxbkdUcEFqYUVMZXZDMEdUaWJGcGJBUFZ0aXdZcDJuTVNLbFFNdXJ3Ti02b01faHloTzdKU1F3QWQtX19oT25JdVRqMU9PUF9KOXFlbS1xdEF2al9aWDFBRkgwdW9sY1FDdlBQUGFZYTN5UEw2cnhoejBQZTR3VEQ1bzV4VjVaY19GS3Rockh3LXRZeWxUOEVsc3JhbFBqa0lLYUtHcDdHZ2FTMHJTdHI0STlhUUV4ajg1RExhNEhEc3ZNUGlKb05rNGJib2tqQW1FdGJBOF83aXU0Rk4wNC00VHVTZ2N4UFQ2S3A?oc=5",
-   "publishedAt": "2026-11-28T07:50:51.000Z"
-  },
-  {
-   "title": "طقس لطيف اليوم وانخفاض الحرارة غدا وتوقع زخات مطرية",
-   "url": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxPc05CMzlNZWluWkFMR3dlcmVIZjd0UmUzYndGd09kdkFQYmljYm1QRHFObzJlcGlLSFZUbHROSnF3VHVYZXpkRzZDSl9NVElQc1pRQlBha2thUlVUWVJhSjUzTHBfNWN0SGJIeTlCWVFJUUFaY1gwWWtvdlRHdDBQeGVuTEt2a2l5T1BXMExrM3FqVGxubEFad2NLTnYwWUtDajlha0x2WU44LTRaZFl2d014R2I4YS1YbGdaekpRcEtlRV81WEY0TE94aGhsQnBDTmtYUUgwd2NpVFpJaHh3RWk2YW5yTklzUHFsWWJjOTJFUXJ4TDBrc3ZPdTF2Y18wS0FZa3pOM0QydzJhV3IwUkpxOVl5YzFZSUk5UVFha25zclhkdGFHbmpHcHc2WkREeW5LQmVicnAydGs4UF9YYnF3QXI0TFhENVpLVzJFQkVUMlFWQ3hVLWl5LTVtTGxQN2xvYVBzWTZsTk92QWlobjBGT19QYVd4RWZCNk9aOFVRc0d0RnJaVDQzSDliQWhYVWYzQUZ0LTVQY2k0UnNicTJoZEZYcGpXWXNFdkoycU1BMS11WWRyYVNhbE5YLVU2VlRrbUZJMVVPckFucVFveWxZUGhhUVZSMHdKUUNocw?oc=5",
-   "publishedAt": "2026-11-28T06:33:19.000Z"
-  },
-  {
-   "title": "طقس لطيف اليوم وانخفاض الحرارة غدا وتوقع زخات مطرية...",
-   "url": "https://news.google.com/rss/articles/CBMijgRBVV95cUxPdm9SdW1YVjhoV293ekZqTzFOZWFxQ0ducFQ0c2JWUll4TS16b0o2YlFCTnBKME1WekQzMXpNaGgxMkZCRGt5UldGOFNjeUpsUXo0SkxYaE9RTEZOOS1aLVFNVkZ5dFVIUWNvc2hycnVDNnRsUUpVUHZLeWEtel80dmU4Skh5c2RXRF9qRTVTbXNydjVIS1EzRnVSVmN4M3lCa0pQWlVSQ0hKa3Q5b09ienl0dGN0LS1uckVrSEpsTENFUHJIcVpGZlc0Z2h4Q3g2cDVDNmR5RG5EMTdOeWE5SFpUdUhHcmVSZHZCNlgtWUxPWTl3c0laM19DOVA3dVlVdldLa3haTTFmeWVHVF9hX3RmVlJtbVE1RkNLbkZ0ZHBPRVoxYU1LYW1tODFyOHI5SjNoV2l2QWh4NUNJS09XSXR4R2xsQ05JYUs4VTJKWnBpVTkwclZHRUNnZHRScGxQNEo4Qkk5SWxBWFFKeDE5MjVUMzVxaG9oZV94bUdyeDRKZW9MWTFnTUNOWnY2cllMeUg3UmNQcDVQV3VyenRxT3RyZldzMHVwLXJ6cWJFdkdnbUdCOWNEb3d4MUl1RV9RMEJfeGUwanpRc2I5eDlKaGloV2xMUjJJaFgwTEQyelVNTkVJOExsYko4VEVMRXMwaXNYcWdISFVvbmlEc1Z0Q0ZrR2hIOEwtaWRSVVBR?oc=5",
-   "publishedAt": "2026-11-28T05:29:07.000Z"
-  },
-  {
-   "title": "طقس لطيف الحرارة السبت .. وعودة الأمطار للمملكة الأحد",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9GVTI3TUlaVG1ya3JVa2FrZXlRX2VxVnlTQXVaVWsxbVMzOHRPaTR0UnFsYjlicnFqRzV6b1N1c3B4ellVbXVaX1hRMXJaeGlEQkdJ?oc=5",
-   "publishedAt": "2026-11-28T05:08:53.000Z"
-  },
-  {
-   "title": "الاردن .. طقس لطيف اليوم وانخفاض على درجات الحرارة غدا مع توقع زخات مطرية",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBXTGVwS1JaaW0zZG1XUl8zbU1pa2NQQ0ZsMFZrWWx2VVVsNTFhanFINTIyZnAyTjRkbW1NbFBxQzcwWGVOQmN1T0piZk90RUJMSE9ZS2gwck1rcmtCaElwNWpzUQ?oc=5",
-   "publishedAt": "2026-11-28T05:07:15.000Z"
-  },
-  {
-   "title": "حالة الطقس في الأردن حتى الثلاثاء: منخفض جوي وأمطار رعدية وتحذيرات من السيول في العقبة",
-   "url": "https://news.google.com/rss/articles/CBMilgVBVV95cUxOUHFxblRBWlotVEVURU9VR2RYdTNjbUpzTWp3MzZyZjUzSXl5alM2bWhyS2x3LTZzVjZsc2MtZVZaN2JYd3VteERMOVFUM2VQLVRmYUROOXg0OXJFV082SDBTVWxEUXJKa1VKdFF5bVBzWEY2cHVwMWh0ZXdBaUlxb0ZYZHByNWRDaks5ajVJWWRSM0VyVFhaY1U5c2JJUDMzajZIZ0JVLVRmc2lKcmprZFUxUld5OVJmNDRwMnpnSWl1NWtJOXhRMm9ZMkVrMXZkMDduRFRSTjZwQTNUYTF4bDlJNGhuYzRQZGVOelU4UHFjVVNGTmpjbUJmVnVwMW5oYTVsd1VhY2FHUm1QTGRQWGx5M2Yzc05DZldZOE1uUi1KSmIxNGdCWFVmbnJHYmU5MVJIcXQzdU9NZTBtNlNreDN0SUpHVVdrbDFBVXFxeFlwTlpRVFJCYzZBd2ZjNkdxamdJTWVPR0hiUGwxTG5aTDQzUDJZczNrRzZsYjExUm1CSi1UVWgxSHprWW5QOTIxandzNllMZEVKbkJsMkJhZVpaTWlIYTNWWF9TUVF3LXpobVRJWGpyWXVzZG02dXVvVEtRblRNZ1JYVGhOZXZibDVCUGRReEF1RWREeHhVQXU1Y3FFUW1XbVNwYlBkdDdvOEVxZWZfcUY1WElCWGM0UHZXeGFNZW9weFdYMXk1aWNYYlFTZndqamw5aVFjT2g2eTdpVThmbDVzT25feC1ITjMzdDRELW5BSEFFQU50T1VpWEJ2Q1NpT1dkQ3N5S0FZd2VmUnBiVFNFNzRkaGotZW9saVltSUltdEptSlR5SlpKcWRmcGxBc3Z2ZVkxSHZNRkhWYjYxQ2JaZWQ3N3pOZnVzQ0Fydw?oc=5",
-   "publishedAt": "2026-11-28T04:07:44.000Z"
-  },
-  {
-   "title": "مئات آلاف الأمريكيين بدون كهرباء بعد عاصفة ضربت الولايات بعيد الشكر",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5tVnV3cXVaZXBHZmYxNk1ldjZFUmJFQV85V091UHJOT0J0elgtUUhkb2ptYVR2a3BXeGdpX2JVN0FBUnQ3MXZCWXBTeTFUOFB5ZFdv?oc=5",
-   "publishedAt": "2026-11-27T21:11:51.000Z"
-  },
-  {
-   "title": "10 دول عربية على موعد مع أمطار رعدية غزيرة خلال الأيام القادمة",
-   "url": "https://news.google.com/rss/articles/CBMi6wNBVV95cUxQaVJsREJLQnVyWGZTMmd0UUlacmVxVmtkRGVpenlJeGdBN0Q3VTVXSlNROU1pcXRISEUzOGFVbzA1V19RSHV2TGZ5Zmp2bkkzM0hYT09rdVFMVm5TdWstR2xJa2hka1YxM1FmdUZObXNlRVBzNGNqLVVlOGp5SG44VGFyTjROYTlFWVYwd2dCLXJONmdMVl9pbG9MQTRuRWFQblBZemNfZThJdGZkcFFlQXhtYnNRUWIyZzkzZVFNb1J3NDMyT210cmVBWFJFRk83QWVmVS1va1ZuYklkalJsc3NfT1hCMGVtSXhZVk4yb2J1VnZFUmFoMEwzajk5OVBBYlVFcFZtQVN1cF81ZDlIdy12a3pMUjZPQ19XQi0zbUljNURFbFNpMUpVLWZPZkNrSkxUaExSTTN0TW9rc1NWc3ljcFRlS3p1SDNjMTBTWDVZTHAzaG9HTUJOZl8yeS13ZGs5am10cEplenNYelRSZk9aa19HVE9CX2JKYjhDWEhFZHlxZXBpYzh6dVRZM1hQUTFnak1Yek51alQ4dlFIR2NkYWVyN2FaM2thb2laZjBlNDlETDJrSHdwQmFWdG1OZk81b3VDZU93V3dKcHNfSGdxbVkxR2lib01UWWdaUmtvV0pCRHNBRVd3Y9IB8ANBVV95cUxQcXVwRTJyNTNROXFaMXdZN1RFN3hTa0NvQVhXNm1aR1FTQVZwYmJET0ZZSzZ0VFpBNG5qNXkyenhObzROcXZhTFlENDdqY2k3ZjBJRUJmOU1DX1gtUGF2aXEtdXVGcXRFcnQ4d2xpMVZRWVFyVHBxdTdkWXp2ZXg2dW5RdndEeWxmbWZKcUtFOTlwdFNnXzVnNkgtQ0ZaSmFBMjFBN1ZWXzFhSjBneGNPcGVCRWhreXFrZlhZS0kxQndGV2xsWkNUUmNSMGFZUFdEQ2FfOW9fRHVYLTJxekFDYlhPN3k2UUtyR1BNRFN2RzJuNm53T2V3eUZ3TDFTMjg0YzFoaGM2am1DZU5vOWROcFRPQ2VadW8waldyUnJqNWg0dUMtR3dzUVRIVGZOM3BmOWY0YjAwSUlSV2dnbGtDYW9Nb1IxaC1lQXRXNFF4cVhxSzF6endGZWU2cnZfdTI2Rk9hQ0xEamdPZkFGUzlTV1ZDWUQ2LWxMcmYxa2xhUG5xaHRMQTlhZjYwRkE2MlZqSkdDdzFLOXJZM1BFUFhub2pqVlhXdms5WjhiNjAxc0J1ZkU2WjluSmk3WEZlUG1GUXdnLWFod09VdkF6NWYyekpSSDJqdS1DdzlDMVMxTFNXbURuOWxXZnkzNEZUQ1Fv?oc=5",
-   "publishedAt": "2026-11-27T20:07:02.000Z"
-  },
-  {
-   "title": "الأرصاد تحذر من خطر تدني الرؤية بسبب الغبار",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1yT0t5LUJYd3JzSERILWNXRkg0cjRfaU52VHRodUtzbUNiSXV2aC11ZUlESW9NaTBwdlFHcDVxNE5zN1hOZWV4R0JITU9TaUtmMmlpZnlBWVlVQU5EMGdIYWNjVjAtS1NkS0hGdXFmdVM1cnRUcU9ZTg?oc=5",
-   "publishedAt": "2026-11-27T19:59:37.000Z"
-  },
-  {
-   "title": "منخفض جوي يؤثر على الأردن الاثنين",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA4eEt4TkkyNUlfUzlZeklhNXNIWXJJSUtaaVEzbkpJYk5QUVUtSnN4bXdxamFUakdwU0phQkhZNmYta1pNZmY2NVpQclowQkVITUZv?oc=5",
-   "publishedAt": "2026-11-27T18:32:00.000Z"
-  },
-  {
-   "title": "منخفض جوي ماطر يؤثر على مناطق الاردن الإثنين",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE83ZjM0Z2hGb25RNTJvYkFaRk9ma080UUZodHRtR0Z1X1VFOGZSLUFMeWVLcDluNno1SkNpa1V2cnlxbHAySmlDRC0xS3JxWUNqaWZF?oc=5",
-   "publishedAt": "2026-11-27T16:32:43.000Z"
-  },
-  {
-   "title": "الأرصاد الجوية لـ \"المملكة\": منخفض جوي يؤثر على المملكة اعتبارا من الاثنين",
-   "url": "https://news.google.com/rss/articles/CBMijARBVV95cUxNOUxYTWNreW5hN0tsLVZrNW1zdUlrYVB5VkJjNFNPcWZJV1FNajRFakZhSzY3Y3ZFV09kRXkxZUdvZjRucFFEWjJUOHlnR3ZBeTNaZGxpVlhoT3hlWHRkdzdISldQLUNjWV9oR2E5QkhjM3NyTlItcTl5QVFqMW9ha2poQUlyaWxJdkt6SDBkQ2JaZnZxbFU3c0xZOVZyeEZHOXl3VW51SGZvRFlIcjd3MUhtaTllU1QtbG1uTHZXMWpEZGxvR3VvM3JuYmQwMGpjUEVDTHYwWEloVXBrUjdzNldYQUlwSkFFUGRrNEtVNGJkS0R6S2lKSW9kUEV5MVZaN0ptS2pvaXpqSWJVZHk1MEEzdGlTVllpek8zSU1ydHNsQnIxTVFOb2R4aWtYeWZfdXJfWjZqRC1RTFNiUS16U0YyTzdiRXNQR2lIZWh0QUR0VkJWV09sakxrbGVldG51OFJ2Q1NBckNQczhhUFd6dmZKb1JjemM4NTJueEtfMkUwN1BVeHlLclh3bExFTV82TmgyRFU2Z3pjelhnMXhOczItSTZwMEVpSlUyR1FyeGxnSEFCTXA4dE81TE5PRzRaRHFTeHBidkRuM3dqN2JCNmFQaVVCbGRVOW5QQkdZOVlKZ0dGZmNIbWFKdTBGc1Q0MXV3Uk1YZlh0djdSVDY1anVlR0EtTkpwbDVHLQ?oc=5",
-   "publishedAt": "2026-11-27T16:07:01.000Z"
-  },
-  {
-   "title": "آل خطاب: مشروع قانون الأرصاد الجوية يهدف إلى ضبط فوضى التنبؤات الجوية",
-   "url": "https://news.google.com/rss/articles/CBMingRBVV95cUxQcGVkTExFQkFMbmpKTVgwMElCTl81UTQ2cG81QVJDdi1lbE9IRkNkUTRXY1pnT2N4NHpMUzFqTHBCTHdwX2dGMHhqaTlsejg3MUh3OFRlZnBJOVk4X3dvaksxaS1wMzlibjM2OS1mTFlIV18yQXZ5dGhuR3NwbmJvWVRHdmhJVnVvcnVZRTNVRWNWWjIxQ1pMa3NkQi1TYzdISGdrNFJNeXJFS210RkpDU0N4NGY1ZmpYQlljVnVRM0pwdG03Q1VRZlp4Y1E4WEJwaTExV0ZyU1NNLVhNMWVNek5KQVBiUWp2OHNfZGQxSGQ5MW1CV19GM21hVnotVmNUQkVIbzRoWXhpcXBmRjBiVzA5cXNBREwwQnp0Szh2X2ZaSktJZElKNXFUZzYxWlJBYjZmYzZHVmdsRUdhVHo5eUZDYzFlUWNLS2dVOUdQLXVRUHVONUc5SG9sYU05QXlyam0zX2xrNGwwdG82QmdvSEN2bWFwZkRyLTRHX1dfbDQ2M1lha3E4U0w0MlgzY2FYQzZpRmtTTE9KYUNObEJoRGIwMXJiYlRYTG1SdGEwSC1sOG9SV3IwR2NZQk41YUYzem5IWWlyN2x4cGhybjlkZm5SNEc3RE1vZmFUaHhURXBoSXAtNE1ZZGtHVEdyeWV3X0c0SFZiRm5qU0YySlk3ZHNEbUdtVThkSThMbWVrajFYampXdzlEdjZGUXh4dw?oc=5",
-   "publishedAt": "2026-11-27T15:59:07.000Z"
-  },
-  {
-   "title": "طقس العرب: الأردن يستقبل أول أيام الشتاء بمنخفض",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Pekx2X0UyUTFLSEJyRE92MmNrYVY0djh1ZWFRbi1FUWtVblBQM0tSMzhTUURHUE0yUWZzSmlGa2xCT1N5XzdndUt6NDV1OC1EenpIX01fNWhFcXNaSVFhUnlhc3YzMWRDX3c?oc=5",
-   "publishedAt": "2026-11-27T15:36:36.000Z"
-  },
-  {
-   "title": "مع دخول الشتاء مناخيا.. كتلة هوائية باردة وأمطار تؤثر في الأردن بهذا الموعد",
-   "url": "https://news.google.com/rss/articles/CBMiwgRBVV95cUxPRTJBZEVqOEJwc25LOENIMzFNS1M1VkZVWnQ4YlEzV0lTc1RLYmZtV01nMUVEd2tYbkFQZm1qXzJOYnFSUWhkZXNONGVuZXhLb1FFT0pZNnJSSXZnQkZrbWZqUTZELWN2TnZHSndLWDhVOW1URHhTOFp1V0t2cjVjN1BQV3RQaGxMV0I1aEpKZ2VneFdJLTBqWEZuUjVJbmZfUFlFRHNRNmJpc25WaG1hSUZPN1lEblBURTJYbTVaeGozQ09GbUNhNl9jbGo4WHVQU0RUZmlqR2FkanVhN1Q4N1Y3eEx2clJta29zbl8wSnVIMTBwd2lWaXJUbmdnZjFqaXN5TW85VUVRb0NjOTN0ZmZUbml6RThBNU5zN01PR1RIVkRpemlmaFRVWjhNWExwSFpWWUhjc1ZKYXFCZU9RVDhVWjdNcEtSSklqaEJYQXdsdmlzSFdua1JmdFoxVGJteTUxMnc4N0tFNTJZWERVejdnUVJCVDlDV2ZiQUVwaVp6OXh5bFUyMnN3NVhJQzlCWV9lSzhDaDUwMGtXRWN2a2tULU51eXgteWNwVkJyZWE4M29lbzNGTmlpNXY5bU5LVjljVWw0bkc2NDdpU2xuREZJVDI3MVUxUVV3OC1wUlRpWEdhMExrdUxPQkItbGtpT0ZOaWs1bUdjUUF1TlY5dWVsSktwZHU2TXAxZjRyZUFEOE1qcGFLN2pDVnJGOW0zUDJzN3FEOE5WMU45ZXppV3VEV2hBV1ctc2lySnBFMnROdw?oc=5",
-   "publishedAt": "2026-11-27T15:35:36.000Z"
-  }
- ],
+ "updatedAt": "2026-11-28T18:35:48.630Z",
+ "ok": false,
+ "items": [],
  "debug": {
-  "queries": [
-   {
-    "q": "حالة الطقس في الأردن",
-    "items": 100
-   },
-   {
-    "q": "منخفض جوي الأردن",
-    "items": 64
-   },
-   {
-    "q": "كتلة هوائية الأردن",
-    "items": 58
-   },
-   {
-    "q": "أمطار الأردن",
-    "items": 67
-   },
-   {
-    "q": "ثلوج الأردن",
-    "items": 57
-   },
-   {
-    "q": "غبار الأردن",
-    "items": 50
-   },
-   {
-    "q": "تحذير أحوال جوية الأردن",
-    "items": 34
-   },
-   {
-    "q": "site:almamlakatv.com طقس",
-    "items": 100
-   },
-   {
-    "q": "site:arabiaweather.com الأردن",
-    "items": 93
-   },
-   {
-    "q": "site:jometeo.gov.jo",
-    "items": 5
-   },
-   {
-    "q": "site:alrai.com طقس",
-    "items": 100
-   },
-   {
-    "q": "site:ammonnews.net طقس",
-    "items": 73
-   },
-   {
-    "q": "site:petra.gov.jo الأرصاد",
-    "items": 26
-   }
-  ],
+  "queries": [],
   "errors": [
-   "طقس الأردن: HTTP 429",
-   "الأرصاد الجوية الأردنية: HTTP 429",
-   "طقس العرب الأردن: HTTP 429",
-   "سيول الأردن: HTTP 429",
-   "site:royanews.tv طقس: HTTP 429",
-   "site:jo24.net طقس: HTTP 429"
+   "طقس الأردن: HTTP 503",
+   "حالة الطقس في الأردن: HTTP 503",
+   "الأرصاد الجوية الأردنية: HTTP 503",
+   "طقس العرب الأردن: HTTP 503",
+   "منخفض جوي الأردن: HTTP 503",
+   "كتلة هوائية الأردن: HTTP 503",
+   "أمطار الأردن: HTTP 503",
+   "ثلوج الأردن: HTTP 503",
+   "غبار الأردن: HTTP 503",
+   "سيول الأردن: HTTP 503",
+   "تحذير أحوال جوية الأردن: HTTP 503",
+   "site:royanews.tv طقس: HTTP 503",
+   "site:almamlakatv.com طقس: HTTP 503",
+   "site:jo24.net طقس: HTTP 503",
+   "site:arabiaweather.com الأردن: HTTP 503",
+   "site:jometeo.gov.jo: HTTP 503",
+   "site:alrai.com طقس: HTTP 503",
+   "site:ammonnews.net طقس: HTTP 503",
+   "site:petra.gov.jo الأرصاد: HTTP 503"
   ],
-  "kept": 24,
-  "total": 827
+  "kept": 0,
+  "total": 0
  }
 }
