@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T18:35:48.630Z",
+ "updatedAt": "2026-11-29T00:01:31.960Z",
  "ok": false,
  "items": [],
  "debug": {
@@ -23,7 +23,7 @@
    "site:jometeo.gov.jo: HTTP 503",
    "site:alrai.com طقس: HTTP 503",
    "site:ammonnews.net طقس: HTTP 503",
-   "site:petra.gov.jo الأرصاد: HTTP 503"
+   "site:petra.gov.jo الأرصاد: HTTP 429"
   ],
   "kept": 0,
   "total": 0
