@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29T10:52:11.144Z",
+ "updatedAt": "2026-11-29T19:00:13.861Z",
  "ok": true,
  "source": "psd.gov.jo",
  "items": [],
@@ -7,11 +7,11 @@
   "pages": [
    {
     "url": "news:\"الأمن العام\" الأحوال الجوية",
-    "items": 13
+    "items": 7
    },
    {
     "url": "news:\"الأمن العام\" حالة الطرق",
-    "items": 4
+    "items": 2
    },
    {
     "url": "news:\"الأمن العام\" تحذر منخفض جوي",
@@ -27,15 +27,15 @@
    },
    {
     "url": "news:\"الأمن العام\" إغلاق طريق الطقس",
-    "items": 0
+    "items": 1
    },
    {
     "url": "news:site:petra.gov.jo الأمن العام الطقس",
     "items": 2
    }
   ],
-  "anchors": 31,
-  "matched": 27,
+  "anchors": 24,
+  "matched": 21,
   "errors": [
    "fetch failed",
    "fetch failed"
