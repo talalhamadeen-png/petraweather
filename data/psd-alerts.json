@@ -1,13 +1,28 @@
 {
- "updatedAt": "2026-11-30T01:15:19.029Z",
+ "updatedAt": "2026-11-30T09:57:04.900Z",
  "ok": true,
  "source": "psd.gov.jo",
- "items": [],
+ "items": [
+  {
+   "title": "الأمن العام يحذّر من الأحوال الجوية المتوقعة ويدعو إلى أخذ الاحتياطات اللازمة",
+   "url": "https://news.google.com/rss/articles/CBMi2gRBVV95cUxNR2lVNUJ0eEJ5bGRWT0ZMcnUtTDAtMkFEVkNEV2hSc2lWZ2ZWV25xY2NwdDlkUkw5bnkySmZZT25pdFVDN25oc3RRUDBlelNNMHlVYkZfZHN0NW9idmVzRFdYMEJJNkN5bURTSm1tU25ZOEhxODBOX1RKYVZUMUFHVlEybng4amMwMUZtVkFLQUlkUG45c0U2OEpuY1VQU0NUV1M0a2c3UGdBX3V2WnZ4dnc5X0ZYX2sxdTl4eXR0UnB3MzhqR09PY202Tk5SWjVVUFhJYk4tVktXR1ZmcV8ycTU0dndWa0FXWkFsdmxoWkJYRHI4MHY2aHJvaU5ialBHc0FvQ2E0RTlPS3l6aElXQWREUE5sTTQ3Z2lBYVJrbkE2cUlDUWFnN0FqQzRpcjBaMlBxX3IwRjNHQ3JJNDBpZGdhb3RoRWhkU3JtY1EwU2lyVWVRa0pLRmM0NkQ2dy1uV3YwZm9JZ3NFRUlBTlp2NTc4QVoyYWxEcTFrYnR2TS11c0NpRnBFaWdUMmJtZjlTcXQ4Ykd4UTNGQlRFa3F5U0FtSFhDX2V5WjJjMm91MElQN0VjTkM0YUNhMklIZzNuSDNNX0VFMGtmTUdIZHM2UERCdzloM1BJZ09sTk9XMkE3NHE4T1dLVnRsNFYxMlI3ZzY4UEVlRTZ5a2JaTWw0Z2RGbkVyQ1hlbDh2XzRiOEhEYWpwWTFoLVRwSlphdk9BNmVxZ3dLQkEzVWV4TVNRNU1welNHMkRSOFdJQVllaW0zNDliRzNOZUNXU25ENlZNUU5TNVhEWDNiZw?oc=5",
+   "summary": "",
+   "date": "٣٠‏/١١‏/٢٠٢٦، ١١:١٧",
+   "publishedAt": "2026-11-30T08:17:44.000Z"
+  },
+  {
+   "title": "الأمن يحذّر من الأحوال الجوية المتوقعة",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE03MHR1YTc0Tllha0dYSmxlUmJEVlZlQkVhNEZrdXpDbzVPUi0tcEVEeDdMRVZjQVhKQkNyYVBFaXVYcGxXNmVseWxhTm81QkFkRjdj?oc=5",
+   "summary": "",
+   "date": "٣٠‏/١١‏/٢٠٢٦، ١٠:٤٢",
+   "publishedAt": "2026-11-30T07:42:06.000Z"
+  }
+ ],
  "debug": {
   "pages": [
    {
     "url": "news:\"الأمن العام\" الأحوال الجوية",
-    "items": 14
+    "items": 9
    },
    {
     "url": "news:\"الأمن العام\" حالة الطرق",
@@ -15,7 +30,7 @@
    },
    {
     "url": "news:\"الأمن العام\" تحذر منخفض جوي",
-    "items": 1
+    "items": 2
    },
    {
     "url": "news:\"مديرية الأمن العام\" ثلوج",
@@ -31,11 +46,11 @@
    },
    {
     "url": "news:site:petra.gov.jo الأمن العام الطقس",
-    "items": 1
+    "items": 2
    }
   ],
-  "anchors": 31,
-  "matched": 27,
+  "anchors": 28,
+  "matched": 25,
   "errors": [
    "fetch failed",
    "fetch failed"
