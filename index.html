@@ -3,7 +3,12 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="2.0.1">
+<meta name="site-version" content="5.1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<script>try{var __t=localStorage.getItem("petraTheme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>فريق طقس البتراء - منصة الرصد الجوي الميداني</title>
@@ -1897,7 +1902,7 @@ html body #weatherNewsPanel .wn-foot{margin-top:8px;font-size:.68rem;opacity:.6}
 <small id="rain24hMeta">بانتظار بيانات الهطول</small>
 </article>
 <article class="rainfall-stat rainfall-stat-season">
-<span class="rainfall-stat-label">إجمالي الموسم المطري الحالي</span>
+<span class="rainfall-stat-label">المعدل الموسمي للأمطار</span>
 <div class="rainfall-value"><strong id="rainSeasonValue">172.4</strong><span>ملم</span></div>
 <small id="rainSeasonMeta">الإجمالي المعتمد الذي أدخله مشرف الموقع</small>
 </article>
@@ -2168,7 +2173,7 @@ document.addEventListener('DOMContentLoaded', function(){
  function updateDate(){setText('siteDateBadge','📅 '+new Date().toLocaleDateString('ar-JO',{timeZone:'Asia/Amman',weekday:'long',day:'numeric',month:'long',year:'numeric'})+' | التوقيت المحلي');}
  function render(data){
   const c=data.current, h=data.hourly, d=data.daily; const currentName=weatherName(c.weather_code), temp=Math.round(c.temperature_2m), wind=Math.round(c.wind_speed_10m), rain=Number(c.precipitation||0);
-  setText('currentTemp',temp+'° م'); setText('currentCondition',icon(c.weather_code)+' '+currentName);setText('currentWind',windDir(c.wind_direction_10m)+' '+wind+' كم/س');setText('currentHumidity',Math.round(c.relative_humidity_2m)+'%');setText('observationTime',timeLabel(c.time));
+  setText('currentTemp',temp+'° م'); setText('currentCondition',icon(c.weather_code)+' '+currentName);setText('currentWind',windDir(c.wind_direction_10m)+' '+wind+' كم/س');setText('currentHumidity',Math.round(c.relative_humidity_2m)+'%');setText('observationTime',timeLabel(c.time));window.__petraLast={data:data,lat:LAT,lon:LON};try{if(window.PetraIndicators)window.PetraIndicators.update(data,LAT,LON)}catch(e){}
   const outlook=rain>0?'تُسجّل البيانات الحالية هطولاً مقداره '+num(rain,1)+' ملم.':(Number(c.precipitation||0)===0?'لا يُسجّل هطول في ساعة الرصد الحالية.':'');
   setText('weatherSummary','الآن في '+selectedLocation+': '+currentName+'، والحرارة '+temp+'° مئوية، والمحسوسة '+Math.round(c.apparent_temperature)+'°، والرياح '+windDir(c.wind_direction_10m)+' بسرعة '+wind+' كم/س، والرطوبة '+Math.round(c.relative_humidity_2m)+'%. '+outlook);
   const max=d.temperature_2m_max[0],min=d.temperature_2m_min[0],p=d.precipitation_probability_max[0]||0;
@@ -2192,91 +2197,106 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 <script id="rainfall-totals-logic">
 (function(){
-  const SEASON_BASE_MM = 172.4;
-  const CUMULATIVE_RAINFALL_MM = 8.0;
-  const SEASON_START = '2026-09-01';
-  const API = 'https://api.open-meteo.com/v1/forecast';
-  const $ = id => document.getElementById(id);
-  let lastCoords = {lat:30.32, lon:35.48, name:'لواء البترا'};
-  let seasonalRainAdded = 0;
-  let lastDailyKey = '';
-  let seasonFetchOk = false;
+  'use strict';
+  /* كميات الأمطار 5.1.0: هطول آخر 24 ساعة بدقة، والمجموع التراكمي = آخر قياس ميداني + الهطول الساعي بعده (بدون تكرار)،
+     والمقارنة مع المعدل الموسمي. الإعدادات في rainfall.json، والرسوم في petra-rainfall.js */
+  var DEFAULTS = {name:'لواء البترا',lat:30.32,lon:35.48,seasonStart:'2026-09-01',seasonAverageMm:172.4,baselineMm:8.0,baselineAt:'2026-10-22T10:51'};
+  var FORECAST = 'https://api.open-meteo.com/v1/forecast', ARCHIVE = 'https://archive-api.open-meteo.com/v1/archive';
+  var TZ = 'Asia/Amman', HOUR = 3600, DAY = 86400;
+  var $ = function(id){ return document.getElementById(id); };
+  var cfg = null, cfgAt = 0;
 
-  function fmt(n){return Number.isFinite(n) ? n.toLocaleString('ar-JO',{minimumFractionDigits:1,maximumFractionDigits:1}) : '--';}
-  function stamp(){return new Date().toLocaleString('ar-JO',{timeZone:'Asia/Amman',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});}
-  function set(id, value){const el=$(id);if(el)el.textContent=value;}
-  function currentCoords(){
+  function num(n, d){ return Number.isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d}) : '--'; }
+  function set(id, v){ var e = $(id); if (e) e.textContent = v; }
+  function stamp(){ return new Date().toLocaleString('ar-JO-u-nu-latn',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+  /* وقت عمّان بصيغة 2026-10-22T10:51 يتحوّل إلى ثوانٍ (UTC+3 ثابت منذ 2022) */
+  function ammanToSec(s){ var t = Date.parse(String(s).length === 16 ? s + ':00+03:00' : s); return Number.isFinite(t) ? t / 1000 : NaN; }
+  function dayKey(sec){ return new Date(sec * 1000).toLocaleDateString('en-CA',{timeZone:TZ}); }
+  function hourOf(sec){ return +new Date(sec * 1000).toLocaleString('en-US',{timeZone:TZ,hour:'numeric',hour12:false}) % 24; }
+
+  async function loadConfig(){
+    if (cfg && Date.now() - cfgAt < 10 * 60 * 1000) return cfg;
+    var c = {}; try { var r = await fetch('rainfall.json?t=' + Date.now(), {cache:'no-store'}); if (r.ok) c = await r.json(); } catch(e) {}
+    cfg = Object.assign({}, DEFAULTS, c); cfgAt = Date.now(); return cfg;
+  }
+  function currentCoords(c){
     if (window.__petraRainfallSelectedLocation && Number.isFinite(window.__petraRainfallSelectedLocation.lat) && Number.isFinite(window.__petraRainfallSelectedLocation.lon)) return window.__petraRainfallSelectedLocation;
-    // Keep the selected location used by the site's existing weather selector.
     if (Number.isFinite(window.LAT) && Number.isFinite(window.LON)) return {lat:window.LAT,lon:window.LON,name:window.SELECTED_LOCATION_NAME||'الموقع المختار'};
-    if (window.weatherLocation && Number.isFinite(window.weatherLocation.latitude) && Number.isFinite(window.weatherLocation.longitude)) {
-      return {lat:window.weatherLocation.latitude,lon:window.weatherLocation.longitude,name:window.weatherLocation.name||'الموقع المختار'};
-    }
-    return lastCoords;
+    return {lat:c.lat,lon:c.lon,name:c.name};
   }
+  function parseHourly(j, into){
+    var h = (j && j.hourly) || {}, t = h.time || [], p = h.precipitation || [];
+    for (var i = 0; i < t.length; i++) if (Number.isFinite(p[i])) into.set(t[i], p[i]); /* المفتاح = وقت الساعة بالثواني، فلا تكرار */
+  }
+  async function fetchSeries(lat, lon, fromSec, nowSec){
+    var map = new Map(), days = Math.ceil((nowSec - fromSec) / DAY) + 1, q = '&hourly=precipitation&timeformat=unixtime&timezone=Asia%2FAmman&cache=0';
+    var forecastDays = Math.min(days, 90);
+    var r = await fetch(FORECAST + '?latitude=' + lat + '&longitude=' + lon + q + '&past_days=' + forecastDays + '&forecast_days=1', {cache:'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    parseHourly(await r.json(), map);
+    if (days > 90) { /* الجزء الأقدم من أرشيف ERA5 */
+      var s = dayKey(fromSec), e = dayKey(nowSec - 88 * DAY);
+      try { var a = await fetch(ARCHIVE + '?latitude=' + lat + '&longitude=' + lon + '&start_date=' + s + '&end_date=' + e + '&hourly=precipitation&timeformat=unixtime&timezone=Asia%2FAmman'); if (a.ok) parseHourly(await a.json(), map); } catch(e2) {}
+    }
+    return map;
+  }
+  function sumRange(map, from, to){ var s = 0; map.forEach(function(v, t){ if (t > from && t <= to) s += v; }); return s; }
+
   async function refreshRainfall(){
-    const loc=currentCoords();
-    if(!Number.isFinite(loc.lat)||!Number.isFinite(loc.lon)) return;
-    lastCoords=loc;
-    const now=new Date();
-    const today=now.toLocaleDateString('en-CA',{timeZone:'Asia/Amman'});
-    const start=SEASON_START;
-    const url=API+'?latitude='+encodeURIComponent(loc.lat)+'&longitude='+encodeURIComponent(loc.lon)+
-      '&hourly=precipitation&daily=precipitation_sum&timezone=Asia%2FAmman&past_days=1&forecast_days=1';
-    try{
-      const res=await fetch(url,{cache:'no-store'});
-      if(!res.ok)throw new Error('HTTP '+res.status);
-      const data=await res.json();
-      const hourly=data.hourly||{}, times=hourly.time||[], amounts=hourly.precipitation||[];
-      const nowLocal=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Amman'}));
-      const currentHour=nowLocal.getHours();
-      const todayPrefix=today;
-      let r24=0, todayTotal=0, found24=false;
-      for(let i=0;i<times.length;i++){
-        const t=new Date(times[i]+':00');
-        if(!Number.isFinite(amounts[i]))continue;
-        if(times[i].startsWith(todayPrefix))todayTotal+=amounts[i];
-        const diff=(now.getTime()-t.getTime())/3600000;
-        if(diff>=0 && diff<24){r24+=amounts[i];found24=true;}
-      }
-      set('rain24hValue',found24?fmt(r24):'--');
-      set('rainCumulativeValue',fmt(CUMULATIVE_RAINFALL_MM));
-      set('rain24hMeta',found24?'مجموع الساعات الـ24 الماضية · '+loc.name:'لا تتوفر بيانات كافية لآخر 24 ساعة');
-      set('rainCumulativeMeta','القيمة المسجّلة حتى تاريخه؛ حدّثها عند توفر قياس ميداني أحدث');
-      set('rainfallUpdatedAt',stamp());
-      set('rainfallDataSource','المصدر: Open-Meteo · '+loc.lat.toFixed(3)+', '+loc.lon.toFixed(3));
-      // Seasonal accumulation cannot be reconstructed reliably from a single 24-hour API window.
-      // Preserve the declared 172.4 mm baseline and explicitly avoid adding repeated daily totals.
-      const daily=data.daily||{}, dates=daily.time||[], sums=daily.precipitation_sum||[];
-      let seasonTotal=SEASON_BASE_MM;
-      const seasonStartDate=new Date(SEASON_START+'T00:00:00');
-      for(let i=0;i<dates.length;i++){
-        if(dates[i]>=SEASON_START && dates[i]<=today && Number.isFinite(sums[i])) seasonTotal+=sums[i];
-      }
-      // This forecast call only requests one forecast day, so it does not contain full season history.
-      // Never present the incomplete calculated number as a verified seasonal total.
-      set('rainSeasonValue',fmt(SEASON_BASE_MM));
-      set('rainSeasonMeta','الإجمالي المعتمد: 172.4 ملم · لا يُضاف إليه هطول تلقائياً دون سجل موسمي موثوق');
-      seasonFetchOk=true;
-    }catch(e){
-      set('rain24hMeta','تعذّر الاتصال بمصدر بيانات الهطول');
-      set('rainCumulativeMeta','القيمة المسجّلة حتى تاريخه');
-      set('rainfallUpdatedAt','فشل التحديث');
-      set('rainSeasonMeta','قيمة الأساس محفوظة؛ لا توجد إضافة مؤكدة');
+    var c = await loadConfig();
+    var nowSec = Math.floor(Date.now() / 1000), base = ammanToSec(c.baselineAt);
+    var sel = currentCoords(c), isRef = Math.abs(sel.lat - c.lat) < 0.03 && Math.abs(sel.lon - c.lon) < 0.03;
+    try {
+      var ref = await fetchSeries(c.lat, c.lon, base - HOUR, nowSec);                      /* سلسلة البترا للمجموع التراكمي */
+      var own = isRef ? ref : await fetchSeries(sel.lat, sel.lon, nowSec - 2 * DAY, nowSec); /* الموقع المختار لآخر 24 ساعة */
+      /* آخر 24 ساعة: ساعات مكتملة فقط (قيمة الساعة T تغطي الساعة التي قبلها) */
+      var r24 = sumRange(own, nowSec - 24 * HOUR, nowSec), hours24 = [];
+      for (var k = 23; k >= 0; k--) { var T = Math.floor(nowSec / HOUR) * HOUR - k * HOUR; hours24.push({t:T, mm:own.has(T) ? own.get(T) : 0, h:hourOf(T - HOUR)}); }
+      /* مجموع تراكمي = القياس المعتمد + هطول الساعات الكاملة بعد وقت القياس */
+      var added = sumRange(ref, base + HOUR - 1, nowSec), cum = c.baselineMm + added;
+      /* يومي (آخر 14 يوماً) وتراكمي يومي من وقت القياس */
+      var daily = {}, order = [];
+      ref.forEach(function(v, t){ if (t > nowSec) return; var k2 = dayKey(t - 1); if (!(k2 in daily)) { daily[k2] = 0; } daily[k2] += v; });
+      order = Object.keys(daily).sort();
+      var last14 = order.slice(-14).map(function(d){ return {d:d, mm:daily[d]}; });
+      var curve = [], run = c.baselineMm, startDay = dayKey(base), perDay = {};
+      ref.forEach(function(v, t){ if (t >= base + HOUR && t <= nowSec) { var k3 = dayKey(t - 1); perDay[k3] = (perDay[k3] || 0) + v; } });
+      curve.push({d:startDay, cum:run});
+      Object.keys(perDay).sort().forEach(function(d){ if (d < startDay) return; run += perDay[d]; curve.push({d:d, cum:run}); });
+      var avg = c.seasonAverageMm, pct = avg > 0 ? cum / avg * 100 : 0, remain = Math.max(0, avg - cum);
+      var baseLabel = new Date(base * 1000).toLocaleDateString('ar-JO-u-nu-latn',{timeZone:TZ,day:'numeric',month:'long'});
+      var today = dayKey(nowSec), todayMm = 0; own.forEach(function(v, t){ if (t <= nowSec && dayKey(t - 1) === today) todayMm += v; });
+
+      set('rain24hValue', num(r24)); set('rain24hMeta', 'مجموع الساعات الـ24 الماضية · ' + sel.name);
+      set('rainCumulativeValue', num(cum)); set('rainCumulativeMeta', num(c.baselineMm) + ' ملم قياس معتمد حتى ' + baseLabel + ' + ' + num(added) + ' ملم هطول جديد منذ ذلك الحين');
+      set('rainSeasonValue', num(avg)); set('rainSeasonMeta', 'المعدل الموسمي المعتمد · المتبقي للوصول إليه ' + num(remain) + ' ملم');
+      set('seasonProgressPercent', num(pct) + '%'); set('seasonProgressCurrent', num(cum) + ' ملم'); set('seasonProgressRemaining', num(remain) + ' ملم');
+      var fill = $('seasonProgressFill'); if (fill) fill.style.width = Math.min(100, pct).toFixed(2) + '%';
+      var track = document.querySelector('.season-progress-track'); if (track) { track.setAttribute('aria-valuenow', cum.toFixed(1)); track.setAttribute('aria-valuemax', String(avg)); }
+      var hd = document.querySelector('.season-progress-heading span'); if (hd) hd.innerHTML = '<b id="seasonProgressPercent">' + num(pct) + '%</b> من معدل ' + num(avg) + ' ملم';
+      var lbl = document.querySelectorAll('.season-progress-labels span'); if (lbl[2]) lbl[2].innerHTML = 'المعدل: <strong>' + num(avg) + ' ملم</strong>';
+      set('rainfallUpdatedAt', stamp()); set('rainfallDataSource', 'المصدر: Open-Meteo · الهطول الساعي (تقدير نموذجي) · ' + sel.lat.toFixed(3) + ', ' + sel.lon.toFixed(3));
+      var note = document.querySelector('.rainfall-note'); if (note) note.textContent = 'ملاحظة: المجموع التراكمي = آخر قياس ميداني معتمد (' + num(c.baselineMm) + ' ملم حتى ' + baseLabel + ') + الهطول الساعي المقدّر بعده، ويُحسب كل ساعة مرة واحدة فقط فلا يتكرر. القيم المقدّرة قد تختلف عن القياس الميداني في محطة البترا، وعند إدخال قياس جديد يُحدَّث الأساس في rainfall.json.';
+      var detail = {ok:true,name:sel.name,refName:c.name,r24:r24,hours24:hours24,todayMm:todayMm,cum:cum,added:added,avg:avg,pct:pct,remain:remain,baselineMm:c.baselineMm,baselineAt:c.baselineAt,baseLabel:baseLabel,last14:last14,curve:curve,now:nowSec};
+      window.PetraRain = detail; window.__petraRainLast = detail;
+      document.dispatchEvent(new CustomEvent('petra:rain',{detail:detail}));
+    } catch(e) {
+      set('rain24hMeta', 'تعذّر الاتصال بمصدر بيانات الهطول'); set('rainfallUpdatedAt', 'فشل التحديث');
+      document.dispatchEvent(new CustomEvent('petra:rain',{detail:{ok:false}}));
     }
   }
-  window.refreshRainfallTotals=refreshRainfall;
-  document.addEventListener('DOMContentLoaded',function(){
+  window.refreshRainfallTotals = refreshRainfall;
+  document.addEventListener('DOMContentLoaded', function(){
     refreshRainfall();
-    setInterval(refreshRainfall,15*60*1000);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRainfall();});
-    // Integrate with common location-selection hooks if present.
-    window.addEventListener('weatherLocationChanged',function(ev){if(ev&&ev.detail&&Number.isFinite(Number(ev.detail.lat))&&Number.isFinite(Number(ev.detail.lon))){window.__petraRainfallSelectedLocation={lat:Number(ev.detail.lat),lon:Number(ev.detail.lon),name:ev.detail.name||'الموقع المختار'};}refreshRainfall();});
-    window.addEventListener('locationSelected',refreshRainfall);
-    const searchBtn=$('searchLocationBtn'),gpsBtn=$('gpsLocationBtn'),select=$('locationResults');
-    [searchBtn,gpsBtn,select].forEach(el=>{if(el){el.addEventListener('click',()=>setTimeout(refreshRainfall,1200));el.addEventListener('change',()=>setTimeout(refreshRainfall,1200));}});
+    setInterval(refreshRainfall, 15 * 60 * 1000);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) refreshRainfall(); });
+    window.addEventListener('weatherLocationChanged', function(ev){ if (ev && ev.detail && Number.isFinite(Number(ev.detail.lat)) && Number.isFinite(Number(ev.detail.lon))) { window.__petraRainfallSelectedLocation = {lat:Number(ev.detail.lat),lon:Number(ev.detail.lon),name:ev.detail.name||'الموقع المختار'}; } refreshRainfall(); });
+    window.addEventListener('locationSelected', refreshRainfall);
+    var searchBtn = $('searchLocationBtn'), gpsBtn = $('gpsLocationBtn'), select = $('locationResults');
+    [searchBtn, gpsBtn, select].forEach(function(el){ if (el) { el.addEventListener('click', function(){ setTimeout(refreshRainfall, 1200); }); el.addEventListener('change', function(){ setTimeout(refreshRainfall, 1200); }); } });
   });
 })();
+
 </script>
 <script id="season-progress-calculation">
 (function(){
@@ -3953,17 +3973,161 @@ html body #psdPublicSafetyAlerts{order:6!important}html body #weatherNewsPanel{o
 </script>
 
 <style id="pw-final">
-/* ===== خط تجوّل + شريط التنقل (الإصدار 2.0.1) - لا يغيّر شبكة الصفحة الأصلية ===== */
+/* =====================================================================
+   موقع فريق طقس البتراء - الإصدار 4.0.0 "غسق البتراء"
+   نظام تصميم موحّد (انظر DESIGN.md): كل قيمة هنا آتية من رمز (token).
+   أدوات: better-design (نظام الرموز والحركة) + taste-skill (دخول الترويسة وتفاعل الأزرار)
+   + Polish (قراءة مريحة وتباعد) + UI UX Pro Max (لوحة الطقس). المحتوى دون تغيير.
+   ===================================================================== */
+:root{
+  /* لون */
+  --c-canvas:#0b1220;--c-canvas-2:#080d19;--c-surface:rgba(30,41,59,.80);--c-surface-2:rgba(15,23,42,.88);
+  --c-text:#f1f5f9;--c-muted:#b8c4d6;--c-edge:rgba(148,163,184,.22);--c-edge-2:rgba(148,163,184,.38);
+  --c-action:#0369a1;--c-action-2:#075985;--c-on-action:#fff;--c-link:#7dd3fc;--c-focus:#38bdf8;
+  --c-amber:#f59e0b;--c-danger:#dc2626;
+  /* مسافات (سلّم ثابت) */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  /* زوايا */
+  --r-sm:12px;--r-md:16px;--r-lg:20px;
+  /* حجم المكوّنات */
+  --h-control:44px;
+  /* كتابة */
+  --t-display:clamp(1.55rem,4.2vw,2.05rem);--t-h2:clamp(1.1rem,2.4vw,1.3rem);--t-small:.875rem;--t-caption:.78rem;
+  /* حركة */
+  --m-fast:90ms;--m-base:200ms;--m-slow:600ms;--m-ease:cubic-bezier(.2,0,0,1);
+  /* ظل */
+  --shadow-card:0 14px 38px rgba(2,6,23,.45),inset 0 1px 0 rgba(255,255,255,.07);
+  --ui-focus-ring:var(--c-focus);
+}
+html{scrollbar-color:#334155 var(--c-canvas);scroll-behavior:smooth}
+[id]{scroll-margin-top:84px}
+::selection{background:#0ea5e9;color:#04121f}
 html:root body,html:root body *{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif!important}
 html:root code,html:root pre,html:root kbd,html:root samp{font-family:ui-monospace,Menlo,Consolas,monospace!important}
-html{scroll-behavior:smooth}
-[id]{scroll-margin-top:74px}
+html:root body{font-variant-numeric:tabular-nums;color:var(--c-text);background:radial-gradient(900px 520px at 88% -6%,rgba(14,165,233,.22),transparent 60%),radial-gradient(760px 480px at 6% 10%,rgba(245,158,11,.12),transparent 62%),linear-gradient(180deg,var(--c-canvas) 0%,var(--c-canvas-2) 100%)!important;background-attachment:fixed!important}
+/* قراءة مريحة (Polish): تباعد أسطر للنصوص الطويلة وبدون تباعد حروف للعربية */
+html:root :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box) :is(p,li){line-height:1.75;letter-spacing:0}
+html:root .container{gap:var(--sp-4)!important}
+/* الترويسة */
+html:root header{box-shadow:inset 0 -90px 80px -50px var(--c-canvas)}
+html:root #mainHeader h1{font-size:var(--t-display)!important;font-weight:800!important;line-height:1.3!important;text-shadow:0 2px 16px rgba(2,6,23,.7)}
+html:root .date-badge{background:rgba(15,23,42,.62)!important;border:1px solid var(--c-edge-2)!important;border-radius:999px!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* البطاقات: سطح زجاجي واحد */
+html:root .panel,html:root .location-toolbar,html:root .early-warning-box,html:root .social-footer-box,html:root #detailedBulletin,html:root #psdPublicSafetyAlerts,html:root #weatherNewsPanel,html:root #weatherNotificationPanel,html:root #rainfallTotalsPanel,html:root #tenDayForecastPanel,html:root #windySatellitePanel,html:root #zoomEarthSatellitePanel,html:root #sat24StormPanel{background:linear-gradient(160deg,var(--c-surface),var(--c-surface-2))!important;-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);border-radius:var(--r-lg)!important;box-shadow:var(--shadow-card)!important}
+html:root .panel:not(.psd-alert-panel):not(.early-warning-box),html:root .location-toolbar:not(.psd-alert-panel):not(.early-warning-box),html:root .early-warning-box:not(.psd-alert-panel):not(.early-warning-box),html:root .social-footer-box:not(.psd-alert-panel):not(.early-warning-box),html:root #detailedBulletin:not(.psd-alert-panel):not(.early-warning-box),html:root #psdPublicSafetyAlerts:not(.psd-alert-panel):not(.early-warning-box),html:root #weatherNewsPanel:not(.psd-alert-panel):not(.early-warning-box),html:root #weatherNotificationPanel:not(.psd-alert-panel):not(.early-warning-box),html:root #rainfallTotalsPanel:not(.psd-alert-panel):not(.early-warning-box),html:root #tenDayForecastPanel:not(.psd-alert-panel):not(.early-warning-box),html:root #windySatellitePanel:not(.psd-alert-panel):not(.early-warning-box),html:root #zoomEarthSatellitePanel:not(.psd-alert-panel):not(.early-warning-box),html:root #sat24StormPanel:not(.psd-alert-panel):not(.early-warning-box){border:1px solid var(--c-edge)!important}
+html:root .early-warning-box{border:1px solid rgba(248,113,113,.40)!important}
+html:root .weather-now-box,html:root #currentWeatherSection{background:radial-gradient(520px 260px at 12% 0%,rgba(245,158,11,.20),transparent 62%),linear-gradient(165deg,#0369a1 0%,#0c4a6e 42%,#0f172a 100%)!important;border:1px solid rgba(56,189,248,.40)!important;border-radius:var(--r-lg)!important;box-shadow:var(--shadow-card),0 0 70px rgba(14,165,233,.16)!important}
+/* العناوين والنصوص الثانوية */
+html:root .panel h2,html:root .location-toolbar h2,html:root .early-warning-box h2,html:root .social-footer-box h2,html:root .weather-now-box h2,html:root #detailedBulletin h2,html:root #psdPublicSafetyAlerts h2,html:root #weatherNewsPanel h2,html:root #weatherNotificationPanel h2,html:root #rainfallTotalsPanel h2,html:root #tenDayForecastPanel h2,html:root #windySatellitePanel h2,html:root #zoomEarthSatellitePanel h2,html:root #sat24StormPanel h2{color:#f8fafc!important;font-size:var(--t-h2)!important;font-weight:800!important;line-height:1.5!important}
+html:root small,html:root .live-data-meta,html:root .stale,html:root .rainfall-note,html:root .rainfall-subtitle,html:root .gfs-description,html:root .gfs-meta,html:root .location-status,html:root .weather-details-text,html:root .notification-intro,html:root .notification-status,html:root .psd-alert-status,html:root .wn-status{color:var(--c-muted)!important}
+/* الحقول */
+html:root input[type=text],html:root input[type=search],html:root input:not([type]),html:root select,html:root textarea{background:rgba(2,6,23,.55)!important;border:1px solid var(--c-edge-2)!important;color:var(--c-text)!important;border-radius:var(--r-sm)!important;min-height:var(--h-control)}
+html:root input::placeholder{color:#94a3b8!important;opacity:1}
+html:root input[type=checkbox],html:root input[type=radio]{width:20px;height:20px;min-height:0;accent-color:#0ea5e9}
+/* الأزرار: أساسية وثانوية بحجم واحد (44px) */
+html:root :is(.notification-primary,.notification-secondary,.jordan-places-heading,.direct-link-btn,.gfs-open-link,.social-btn,#searchLocationBtn,.gps-btn,#bulSection .bul-fs button){min-height:var(--h-control)}
+html:root #searchLocationBtn{min-width:var(--h-control)}
+html:root .psd-alert-links a{display:inline-flex!important;align-items:center;min-height:var(--h-control)}
+html:root :is(.direct-link-btn,.gfs-open-link,.social-btn,.notification-primary,.notification-secondary){display:inline-flex!important;align-items:center;justify-content:center;text-align:center;gap:var(--sp-2)}
+html:root :is(.gps-btn,#searchLocationBtn,.notification-primary){background:linear-gradient(135deg,var(--c-action),var(--c-action-2))!important;color:var(--c-on-action)!important;border:1px solid rgba(125,211,252,.45)!important;border-radius:var(--r-sm)!important;font-weight:800!important;box-shadow:0 6px 18px rgba(2,132,199,.32)!important}
+html:root :is(.notification-secondary,.direct-link-btn,.gfs-open-link,.social-btn){background:rgba(255,255,255,.06)!important;color:#e2e8f0!important;border:1px solid var(--c-edge-2)!important;border-radius:var(--r-sm)!important;font-weight:700!important}
+@media(hover:hover){html:root :is(.notification-secondary,.direct-link-btn,.gfs-open-link,.social-btn):hover{background:rgba(255,255,255,.13)!important}}
+/* تركيز واضح للوحة المفاتيح */
+html:root :focus-visible{outline:3px solid var(--c-focus)!important;outline-offset:3px!important}
+/* مجموعة الحركة (better-design): نبقي قائمة الانتقال كاملة لأن الموقع يعرّف انتقالاته الخاصة */
+html:root .ui-press{transition:transform var(--ui-release) var(--ui-spring-pop),background-color var(--ui-hover) var(--ui-ease-color),color var(--ui-hover) var(--ui-ease-color),box-shadow var(--ui-hover) var(--ui-ease-color),filter var(--ui-hover) var(--ui-ease-color),outline-offset var(--ui-focus) var(--ui-ease-out),outline-color var(--ui-focus) var(--ui-ease-out)!important}
+/* ضغط الأزرار: نُلغي انزياح الموقع القديم (translateY) كي يظهر الضغط الفوري والارتداد */
+html:root .ui-press,html:root .ui-press:hover{transform:scale(1)!important}
+html:root .ui-press:active:not(:disabled):not([aria-disabled="true"]),html:root .ui-press[data-pressed]{transform:scale(var(--ui-press-scale,.96))!important}
+/* قسما التحذيرات والنشرة */
+html:root #pwSection .pw-item{background:linear-gradient(160deg,var(--c-surface),var(--c-surface-2))!important;border-radius:var(--r-md)!important;box-shadow:var(--shadow-card)!important}
+html:root #bulSection .bul-box{border-radius:var(--r-lg)!important}
 html:root .container>#pwNav,html:root .container>#pwSection,html:root .container>#bulSection{grid-column:1/-1}
-#pwNav{position:sticky;top:0;z-index:60;display:flex;gap:8px;overflow-x:auto;padding:10px 4px;margin:0 0 6px;direction:rtl;scrollbar-width:none;background:rgba(8,14,28,.94);border-bottom:1px solid rgba(148,163,184,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:0 0 14px 14px}
+/* شريط التنقل */
+#pwNav{position:sticky;top:var(--sp-3);z-index:60;display:flex;gap:var(--sp-2);overflow-x:auto;padding:var(--sp-2) var(--sp-2);margin:var(--sp-3) 0 var(--sp-1);direction:rtl;scrollbar-width:none;background:rgba(11,18,32,.80);border:1px solid var(--c-edge);border-radius:var(--r-md);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 #pwNav::-webkit-scrollbar{display:none}
-#pwNav a{flex:none;padding:8px 16px;border-radius:999px;border:1px solid rgba(148,163,184,.45);color:#e8edf8;text-decoration:none;font-size:14.5px;font-weight:700;line-height:1.4;white-space:nowrap}
-#pwNav a:active,#pwNav a:hover{background:#14b8a6;border-color:#14b8a6;color:#04262b}
-@media(min-width:992px){#pwNav{justify-content:center;gap:10px}}
+#pwNav .pw-chips a{flex:none;display:inline-flex;align-items:center;min-height:var(--h-control);padding:0 var(--sp-4);border-radius:999px;border:1px solid var(--c-edge-2);color:#e8edf8;text-decoration:none;font-size:var(--t-small);font-weight:700;white-space:nowrap}
+#pwNav .pw-chips a:hover,#pwNav .pw-chips a.on{background:#0ea5e9;border-color:#0ea5e9;color:#04121f}
+@media(min-width:992px){#pwNav{justify-content:center;gap:var(--sp-3)}}
+/* دخول الترويسة مرة واحدة عند التحميل (taste-skill) - بدون حركة متكررة */
+@keyframes d-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes d-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  html:root header :is(h1,p,.date-badge){animation:d-enter var(--m-slow) var(--m-ease) backwards}
+  html:root header p{animation-delay:80ms}
+  html:root header .date-badge{animation-delay:160ms}
+}
+@media(prefers-reduced-motion:reduce){
+  html:root header :is(h1,p,.date-badge){animation:d-fade 300ms linear backwards}
+  html{scroll-behavior:auto}
+}
+
+/* ===== 5.0.0: شريط علوي + مؤشرات + الوضع الليلي/النهاري ===== */
+/* الشريط العلوي (شعار، تاريخ ووقت، موقع، إشعارات، وضع) فوق شريط الأقسام */
+html:root .container>#pwNav{display:flex;flex-direction:column;gap:var(--sp-2);overflow:visible;padding:var(--sp-2) var(--sp-3)}
+.pw-bar{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+.pw-brand{display:flex;align-items:center;gap:var(--sp-2);min-width:0;font-weight:800;font-size:1.05rem;color:var(--c-text)}
+.pw-brand img{width:36px;height:36px;border-radius:50%;flex:none;object-fit:cover}
+.pw-brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pw-when{margin-inline-start:auto;color:var(--c-muted);font-size:var(--t-small);white-space:nowrap}
+.pw-loc,.pw-ico{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--h-control);border-radius:var(--r-sm);border:1px solid var(--c-edge-2);background:rgba(255,255,255,.06);color:var(--c-text);font:inherit;font-weight:700;cursor:pointer}
+.pw-ico{width:var(--h-control);padding:0}
+.pw-loc{padding:0 var(--sp-3);max-width:220px;font-size:var(--t-small)}
+.pw-loc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pw-bar svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pw-chips{display:flex;gap:var(--sp-2);overflow-x:auto;scrollbar-width:none;direction:rtl}
+.pw-chips::-webkit-scrollbar{display:none}
+@media(min-width:992px){.pw-chips{justify-content:center}}
+@media(max-width:700px){.pw-when{display:none}.pw-brand{margin-inline-end:auto}.pw-loc{width:var(--h-control);padding:0}.pw-loc span{display:none}}
+/* بطاقات المؤشرات داخل بطاقة الطقس الحالي */
+html:root #currentWeatherSection .weather-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:var(--sp-3)!important}
+html:root #currentWeatherSection .w-item{display:flex!important;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3) var(--sp-4)!important;background:rgba(2,6,23,.34)!important;border:1px solid rgba(148,163,184,.26)!important;border-radius:var(--r-md)!important;min-width:0}
+html:root #currentWeatherSection .w-item span{font-size:var(--t-small)!important;color:#cbd5e1!important}
+html:root #currentWeatherSection .w-item strong{font-size:1.1rem!important;overflow-wrap:anywhere;line-height:1.4;color:#fff!important}
+/* الوضع النهاري */
+html[data-theme="light"]{color-scheme:light;--c-canvas:#eaf1f8;--c-canvas-2:#dfe8f2;--c-surface:rgba(255,255,255,.92);--c-surface-2:rgba(244,248,252,.95);--c-text:#0f172a;--c-muted:#475569;--c-edge:rgba(15,23,42,.14);--c-edge-2:rgba(15,23,42,.28);--shadow-card:0 10px 28px rgba(15,23,42,.10),inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"]:root body{background:radial-gradient(900px 520px at 88% -6%,rgba(14,165,233,.16),transparent 60%),radial-gradient(760px 480px at 6% 10%,rgba(245,158,11,.12),transparent 62%),linear-gradient(180deg,var(--c-canvas),var(--c-canvas-2))!important;color:var(--c-text)}
+html[data-theme="light"] #pwNav{background:rgba(255,255,255,.88)}
+html[data-theme="light"] #pwNav a{color:var(--c-text)!important}
+html[data-theme="light"] #pwNav a:hover,html[data-theme="light"] #pwNav a.on{color:#04121f!important}
+html[data-theme="light"]:root #pwSection .pw-meta a{color:#0369a1!important}
+html[data-theme="light"]:root #testWeatherNotification{color:var(--c-text)!important}
+html[data-theme="light"]:root .ub-reg small,html[data-theme="light"]:root .ub-reg span{color:#e2e8f0!important}
+html[data-theme="light"]:root .pw-loc,html[data-theme="light"]:root .pw-ico{background:rgba(15,23,42,.05)!important;color:var(--c-text)!important;border-color:var(--c-edge-2)!important}
+html[data-theme="light"]:root .pw-brand{color:var(--c-text)!important}
+html[data-theme="light"]:root .pw-when{color:var(--c-muted)!important}
+html[data-theme="light"]:root #pwSection .pw-title{color:var(--c-text)!important}
+html[data-theme="light"]:root #pwSection .pw-note{color:var(--c-muted)!important;opacity:1}
+html[data-theme="light"]:root :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box,#detailedBulletin,#psdPublicSafetyAlerts,#weatherNewsPanel,#weatherNotificationPanel,#rainfallTotalsPanel,#tenDayForecastPanel,#windySatellitePanel,#zoomEarthSatellitePanel,#sat24StormPanel) :is(h2,h3,h4,p,li,small,label){color:var(--c-text)}
+html[data-theme="light"]:root :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box,#detailedBulletin,#psdPublicSafetyAlerts,#weatherNewsPanel,#weatherNotificationPanel,#rainfallTotalsPanel,#tenDayForecastPanel,#windySatellitePanel,#zoomEarthSatellitePanel,#sat24StormPanel) :is(.live-data-meta,.stale,small,.rainfall-note,.rainfall-subtitle){color:var(--c-muted)!important}
+html[data-theme="light"]:root :is(.panel h2,.location-toolbar h2,.early-warning-box h2,.social-footer-box h2,#detailedBulletin h2,#psdPublicSafetyAlerts h2,#weatherNewsPanel h2,#weatherNotificationPanel h2,#rainfallTotalsPanel h2,#tenDayForecastPanel h2,#windySatellitePanel h2,#zoomEarthSatellitePanel h2,#sat24StormPanel h2){color:var(--c-text)!important}
+html[data-theme="light"]:root :is(.notification-secondary,.direct-link-btn,.gfs-open-link,.social-btn){background:rgba(15,23,42,.05)!important;color:var(--c-text)!important}
+html[data-theme="light"]:root :is(input[type=text],input[type=search],input:not([type]),select,textarea){background:#fff!important;color:var(--c-text)!important}
+html[data-theme="light"]:root input::placeholder{color:#64748b!important}
+html[data-theme="light"]:root #pwSection .pw-item{color:var(--c-text)}
+html[data-theme="light"]:root #pwSection .pw-text,html[data-theme="light"]:root #pwSection .pw-title{color:var(--c-text)}
+html[data-theme="light"]:root #pwSection .pw-meta{color:var(--c-muted);opacity:1}
+
+/* ===== 5.1.0: رسوم الأمطار ===== */
+.rf-viz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:var(--sp-4);margin:var(--sp-4) 0}
+.rf-card{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-4);border:1px solid var(--c-edge);border-radius:var(--r-md);background:rgba(2,6,23,.30);min-width:0}
+.rf-h{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+html:root .rf-t{font-weight:800;font-size:1rem;color:var(--c-text)!important}
+html:root .rf-chip{padding:2px 12px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:#7dd3fc!important;font-weight:800;font-size:.875rem;white-space:nowrap}
+html:root .rf-cap{margin:0;color:var(--c-muted)!important;font-size:var(--t-small);text-align:center}
+.rf-svg{width:100%;height:auto;display:block;direction:ltr;overflow:visible}
+.rf-gauge .rf-svg{max-width:190px;margin:0 auto}
+.rf-grid{stroke:var(--c-edge-2);stroke-width:1;stroke-dasharray:3 4}
+.rf-ax{fill:var(--c-muted);font-size:11px;font-family:inherit}
+.rf-big{fill:var(--c-text);font-size:28px;font-weight:800;font-family:inherit}
+.rf-bar.z{fill:var(--c-edge-2)}.rf-bar.hi{fill:#f59e0b}
+.rf-line{stroke:#38bdf8;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.rf-dot0{fill:var(--c-muted)}.rf-dot1{fill:#f59e0b;stroke:var(--c-canvas);stroke-width:2}
+.rf-ring-bg{stroke:var(--c-edge-2);stroke-width:12}
+.rf-ring{stroke:#38bdf8;stroke-width:12;stroke-linecap:round}.rf-ring.over{stroke:#f59e0b}
+@media(prefers-reduced-motion:no-preference){.rf-ring{transition:stroke-dasharray .8s var(--m-ease)}}
+html[data-theme="light"] .rf-card{background:rgba(255,255,255,.72)}
+html[data-theme="light"]:root .rf-chip{color:#075985!important;background:rgba(14,165,233,.12)}
 </style>
 <script>(function(){var s=document.createElement('script');s.src='petra-warnings.js?v='+Math.floor(Date.now()/300000);document.body.appendChild(s);})();</script>
 </body></html>
