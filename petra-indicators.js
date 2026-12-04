@@ -1,4 +1,4 @@
-/* الإصدار 5.0.0 | مؤشرات الطقس الإضافية: تُضاف بطاقاتها إلى بطاقة الطقس الحالي.
+/* الإصدار 5.2.0 | مؤشرات الطقس الإضافية: تُضاف بطاقاتها إلى بطاقة الطقس الحالي.
    معظمها من طلب الطقس الأصلي نفسه، أما UV والرؤية الأفقية فمن طلب Open-Meteo مستقل
    (فإذا فشل لا يتأثر عرض الطقس الأصلي). */
 (function () {
@@ -11,14 +11,16 @@
   var cache = { key: '', at: 0, data: null };
 
   function ensure() {
-    var g = document.querySelector('#currentWeatherSection .weather-grid');
-    if (!g) return false;
+    var card = document.getElementById('currentWeatherSection');
+    if (!card) return false;
+    var box = card.querySelector(':scope > .w-extras');
+    if (!box) { box = document.createElement('div'); box.className = 'w-extras'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'مؤشرات الطقس الإضافية'); card.appendChild(box); }
     ITEMS.forEach(function (it) {
       if (document.getElementById(it[0])) return;
       var d = document.createElement('div'); d.className = 'w-item w-extra';
       var s = document.createElement('span'); s.textContent = it[1];
       var st = document.createElement('strong'); st.id = it[0]; st.textContent = '--';
-      d.appendChild(s); d.appendChild(st); g.appendChild(d);
+      d.appendChild(s); d.appendChild(st); box.appendChild(d);
     });
     return true;
   }

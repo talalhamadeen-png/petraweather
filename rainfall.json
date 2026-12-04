@@ -6,5 +6,7 @@
   "seasonStart": "2026-09-01",
   "seasonAverageMm": 172.4,
   "baselineMm": 8.0,
-  "baselineAt": "2026-10-22T10:51"
+  "baselineAt": "2026-10-22T10:51",
+  "manual24h": null,
+  "log": []
 }
