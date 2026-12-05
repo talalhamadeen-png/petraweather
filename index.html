@@ -2256,12 +2256,12 @@ document.addEventListener('DOMContentLoaded', function(){
     try{
       var readings=(Array.isArray(c.manualDaily)?c.manualDaily:[]).filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(+x.mm)&&+x.mm>=0;}).map(function(x){return {d:x.date,mm:+x.mm,at:x.at||''};}).sort(function(a,b){return a.d.localeCompare(b.d);});
       var dailyMap={}; readings.forEach(function(x){dailyMap[x.d]=x.mm;});
-      var added=readings.reduce(function(s,x){return s+(x.d>baseDay?x.mm:0);},0);
+      var baseAt=String(c.baselineAt||''), added=readings.reduce(function(s,x){return s+(x.d>baseDay||(x.d===baseDay&&x.at>baseAt)?x.mm:0);},0);
       var cumulative=(Number.isFinite(+c.baselineMm)?+c.baselineMm:0)+added;
       var todayHas=Object.prototype.hasOwnProperty.call(dailyMap,today), todayMm=todayHas?dailyMap[today]:0;
       var since=dayKey(nowSec-13*DAY), last14=readings.filter(function(x){return x.d>=since&&x.d<=today;}).map(function(x){return {d:x.d,mm:x.mm};});
       var curve=[{d:baseDay||today,cum:Number.isFinite(+c.baselineMm)?+c.baselineMm:0}], run=curve[0].cum;
-      readings.forEach(function(x){if(x.d>baseDay&&x.d<=today){run+=x.mm;curve.push({d:x.d,cum:run});}});
+      readings.forEach(function(x){if((x.d>baseDay||(x.d===baseDay&&x.at>baseAt))&&x.d<=today){run+=x.mm;curve.push({d:x.d,cum:run});}});
       var pct=avg>0?cumulative/avg*100:0, remain=Math.max(0,avg-cumulative);
       var baseLabel=baseDay||today, latest=todayHas?{mm:todayMm,date:today}:null;
       set('rain24hValue',todayHas?num(todayMm):'--');
