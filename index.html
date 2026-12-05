@@ -3,7 +3,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="5.3.1">
+<meta name="site-version" content="5.4.0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b1220">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1857,6 +1857,61 @@ html body #weatherNewsPanel .wn-foot{margin-top:8px;font-size:.68rem;opacity:.6}
 
 </style>
 
+<style id="weathermaster-inspired-redesign">
+/* Petra Weather: Pixel / WeatherMaster inspired visual hierarchy, implemented in native site CSS. */
+html:root{--wm-bg:#0b1420;--wm-panel:#152333;--wm-panel-2:#192b3d;--wm-line:rgba(186,211,230,.13);--wm-muted:#a8bbca;--wm-sky:#69c8ee;--wm-sun:#ffd18a;--wm-shadow:0 18px 42px rgba(0,0,0,.22)}
+html:root body{background:radial-gradient(ellipse at 50% -12%,rgba(42,139,184,.22),transparent 48%),linear-gradient(180deg,#0b1420,#0e1b29 54%,#0a1521)!important;color:#edf5fa!important;font-family:'Tajawal',system-ui,sans-serif!important}
+html:root body #mainHeader{width:min(100% - 32px,1200px)!important;min-height:230px!important;margin:18px auto 12px!important;padding:27px!important;border:1px solid rgba(224,239,247,.18)!important;border-radius:28px!important;background:linear-gradient(180deg,rgba(5,14,25,.1),rgba(5,14,25,.7)),url('hero-petra.jpg') center 54%/cover!important;box-shadow:var(--wm-shadow)!important}
+html:root body #mainHeader .site-logo{width:64px!important;height:64px!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 8px 24px rgba(0,0,0,.3)!important}
+html:root body #mainHeader h1{margin:12px 0 4px!important;font-size:clamp(1.55rem,4vw,2.45rem)!important;letter-spacing:0!important}
+html:root body #mainHeader p{margin:0 0 10px!important;font-size:.97rem!important}
+html:root body #mainHeader .date-badge{background:rgba(11,25,38,.72)!important;border-color:rgba(255,255,255,.22)!important}
+html:root body .container{width:min(100% - 32px,1200px)!important;max-width:1200px!important;margin:auto!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;gap:18px!important}
+html:root body .container>main{min-width:0!important}
+html:root body .container>aside{align-self:start!important;gap:0!important}
+html:root body :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box,#detailedBulletin,#psdPublicSafetyAlerts,#weatherNewsPanel,#weatherNotificationPanel,#rainfallTotalsPanel,#tenDayForecastPanel,#windySatellitePanel,#zoomEarthSatellitePanel,#sat24StormPanel){background:linear-gradient(145deg,rgba(24,41,58,.97),rgba(17,31,46,.98))!important;border:1px solid var(--wm-line)!important;border-radius:22px!important;box-shadow:var(--wm-shadow)!important;color:#edf5fa!important}
+html:root body :is(.panel h2,.weather-now-box h3,.early-warning-box h2,.social-footer-box h3){color:#f3f8fb!important;border-color:var(--wm-line)!important;font-weight:800!important}
+html:root body .location-toolbar{grid-template-columns:minmax(0,1fr) auto auto!important;padding:16px!important}
+html:root body .location-toolbar input,html:root body .location-toolbar select{background:#0f1d2b!important;border-color:var(--wm-line)!important;color:#edf5fa!important}
+html:root body #currentWeatherSection{position:relative!important;overflow:hidden!important;min-height:320px!important;padding:clamp(20px,3vw,32px)!important;border:1px solid rgba(105,200,238,.28)!important;border-radius:28px!important;background:radial-gradient(420px 260px at 10% 5%,rgba(255,209,138,.21),transparent 68%),linear-gradient(145deg,#164a68,#173750 48%,#17283a)!important;box-shadow:0 24px 60px rgba(0,0,0,.26),0 0 55px rgba(49,155,198,.1)!important}
+html:root body #currentWeatherSection h3{color:#eaf7fd!important;border:0!important;font-size:clamp(1rem,2.4vw,1.25rem)!important}
+html:root body #currentWeatherSection .weather-details-text{max-width:780px!important;margin:0 0 18px!important;padding:12px 15px!important;border:1px solid rgba(223,242,251,.14)!important;border-radius:16px!important;background:rgba(8,25,39,.26)!important;color:#d7e9f2!important;font-size:1.02rem!important;line-height:1.85!important}
+html:root body #currentWeatherSection .weather-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+html:root body #currentWeatherSection .weather-grid .w-item{min-height:112px!important;padding:16px!important;align-items:flex-start!important;justify-content:center!important;border:1px solid rgba(224,241,249,.14)!important;border-radius:20px!important;background:rgba(7,25,40,.3)!important;box-shadow:none!important}
+html:root body #currentWeatherSection .weather-grid .w-item span{color:#b8ceda!important;font-size:.85rem!important}
+html:root body #currentWeatherSection .weather-grid .w-item strong{color:#f4f9fc!important;font-size:1.08rem!important}
+html:root body #currentWeatherSection .weather-grid .w-item:first-child{grid-column:span 2!important;grid-row:span 2!important;min-height:236px!important;justify-content:center!important;border-color:rgba(255,255,255,.19)!important;background:linear-gradient(150deg,rgba(92,183,218,.28),rgba(8,31,50,.45))!important}
+html:root body #currentWeatherSection .weather-grid .w-item:first-child span{font-size:1rem!important}
+html:root body #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(4.2rem,9vw,6.2rem)!important;line-height:1!important;color:#fff!important;letter-spacing:-.04em!important}
+html:root body #currentWeatherSection .live-data-meta{color:#b9cedb!important}
+html:root body .hourly-item{min-width:88px!important;padding:14px 10px!important;border:1px solid var(--wm-line)!important;border-radius:18px!important;background:rgba(12,27,41,.75)!important;color:#edf5fa!important;box-shadow:none!important}
+html:root body .hourly-temp{font-size:1.1rem!important;color:#f5f9fc!important}
+html:root body .rainfall-stat{min-height:142px!important;border:1px solid var(--wm-line)!important;border-radius:19px!important;background:linear-gradient(155deg,rgba(27,49,67,.95),rgba(16,31,47,.98))!important;box-shadow:none!important}
+html:root body .rainfall-stat-label,html:root body .rainfall-stat small{color:#b9cbd8!important}
+html:root body .rainfall-value strong{color:#f5f9fc!important}
+html:root body .season-progress-track{background:#263e51!important}
+html:root body :is(.panel p,.location-status,.live-data-meta,.rainfall-note,.rainfall-subtitle,.gfs-description,.gfs-meta,.notification-intro,.notification-status,.wn-status,.psd-alert-status){color:var(--wm-muted)!important}
+html:root body :is(.forecast-table,.forecast-table td,.forecast-table th){border-color:var(--wm-line)!important}
+html:root body .forecast-table td{background:#132538!important;color:#eaf2f7!important}
+html:root body .forecast-table th{background:#20384d!important;color:#dff4fc!important}
+html:root body :is(.alert-card,.gfs-live-card,.gfs-live-panel,.gfs-forecast-panel,.link-list a){background:#132437!important;border-color:var(--wm-line)!important;color:#ecf4f8!important}
+html:root body :is(.w-item,.alert-card){transition:transform .22s ease,border-color .22s ease,background .22s ease!important}
+@media(hover:hover){html:root body :is(.w-item,.alert-card):hover{transform:translateY(-2px)!important;border-color:rgba(105,200,238,.42)!important}}
+html[data-theme="light"]:root body{background:radial-gradient(ellipse at 50% -12%,rgba(43,157,198,.2),transparent 48%),linear-gradient(180deg,#eaf4f8,#edf2f7)!important;color:#172c3d!important}
+html[data-theme="light"]:root body :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box,#detailedBulletin,#psdPublicSafetyAlerts,#weatherNewsPanel,#weatherNotificationPanel,#rainfallTotalsPanel,#tenDayForecastPanel,#windySatellitePanel,#zoomEarthSatellitePanel,#sat24StormPanel){background:linear-gradient(150deg,#fff,#f1f7fa)!important;border-color:#d7e4ea!important;color:#172c3d!important;box-shadow:0 12px 30px rgba(35,74,92,.08)!important}
+html[data-theme="light"]:root body :is(.panel h2,.early-warning-box h2,.social-footer-box h3){color:#173e51!important}
+html[data-theme="light"]:root body .location-toolbar input,html[data-theme="light"]:root body .location-toolbar select{background:#f5f9fb!important;border-color:#d2e0e7!important;color:#173348!important}
+html[data-theme="light"]:root body #currentWeatherSection{background:radial-gradient(420px 260px at 10% 5%,rgba(255,209,138,.34),transparent 68%),linear-gradient(145deg,#d2eff8,#b8dfed 52%,#d5e8f1)!important;border-color:#a8d3e2!important}
+html[data-theme="light"]:root body #currentWeatherSection h3,html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item strong{color:#15374b!important}
+html[data-theme="light"]:root body #currentWeatherSection .weather-details-text{background:rgba(255,255,255,.42)!important;color:#264d60!important;border-color:rgba(30,85,110,.16)!important}
+html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item{background:rgba(255,255,255,.44)!important;border-color:rgba(30,85,110,.15)!important}
+html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item span{color:#426477!important}
+html[data-theme="light"]:root body .hourly-item,html[data-theme="light"]:root body .rainfall-stat,html[data-theme="light"]:root body .alert-card,html[data-theme="light"]:root body .gfs-live-card,html[data-theme="light"]:root body .gfs-live-panel,html[data-theme="light"]:root body .gfs-forecast-panel{background:#fff!important;color:#173348!important;border-color:#dbe6eb!important}
+html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root body .rainfall-value strong{color:#173348!important}
+@media(max-width:760px){html:root body #mainHeader{width:calc(100% - 20px)!important;min-height:190px!important;margin:10px auto!important;padding:19px 14px!important;border-radius:22px!important}html:root body .container{width:calc(100% - 20px)!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}html:root body .container>main,html:root body .container>aside{grid-column:1!important;grid-row:auto!important}html:root body .location-toolbar{grid-template-columns:1fr 1fr!important;padding:13px!important;border-radius:18px!important}html:root body .location-search-wrap,html:root body .location-toolbar select,html:root body .location-toolbar .location-status,html:root body .location-toolbar .jordan-places-panel{grid-column:1/-1!important}html:root body #currentWeatherSection{min-height:0!important;padding:19px!important;border-radius:22px!important}html:root body #currentWeatherSection .weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}html:root body #currentWeatherSection .weather-grid .w-item{min-height:100px!important;padding:13px!important;border-radius:17px!important}html:root body #currentWeatherSection .weather-grid .w-item:first-child{grid-column:1/-1!important;grid-row:auto!important;min-height:180px!important;align-items:center!important;text-align:center!important}html:root body #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(4.6rem,20vw,6.3rem)!important}html:root body .panel,html:root body .early-warning-box,html:root body .social-footer-box{padding:16px!important;border-radius:19px!important}html:root body .rainfall-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}html:root body .rainfall-stat{min-height:120px!important;padding:13px!important}html:root body .rainfall-stat:last-child{grid-column:1/-1!important}}
+@media(max-width:380px){html:root body .container,html:root body #mainHeader{width:calc(100% - 14px)!important}html:root body .rainfall-stats{grid-template-columns:1fr!important}html:root body .rainfall-stat:last-child{grid-column:auto!important}}
+@media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
+</style>
 </head>
 <body>
 <header id="mainHeader">
@@ -4221,4 +4276,7 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 @media(max-width:700px){html:root body #mainHeader{min-height:280px!important;padding:26px 14px!important;border-radius:20px 20px 0 0!important}html:root body .container{padding:12px!important;gap:13px!important;border-radius:0 0 18px 18px!important}html:root body #currentWeatherSection .weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html:root body #currentWeatherSection .weather-grid .w-item:first-child{grid-column:1/-1!important;grid-row:auto!important;min-height:170px!important;align-items:center!important;text-align:center!important}html:root body #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(4rem,17vw,6rem)!important}}
 </style>
 <script>(function(){var s=document.createElement('script');s.src='petra-warnings.js?v='+Math.floor(Date.now()/300000);document.body.appendChild(s);})();</script>
+<script id="weathermaster-inspired-feed-order">
+(function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
+</script>
 </body></html>
