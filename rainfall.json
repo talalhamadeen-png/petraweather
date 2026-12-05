@@ -6,7 +6,7 @@
   "seasonStart": "2026-09-01",
   "seasonAverageMm": 172.4,
   "baselineMm": 17,
-  "baselineAt": "2026-12-05T17:51",
+  "baselineAt": "2026-12-05T18:25",
   "manual24h": null,
   "manualDaily": [
     {
@@ -16,6 +16,11 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-05T18:25",
+      "action": "season",
+      "mm": 17
+    },
     {
       "at": "2026-12-05T17:56",
       "action": "manualDaily",
