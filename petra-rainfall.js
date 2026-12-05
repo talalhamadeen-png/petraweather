@@ -1,4 +1,4 @@
-/* الإصدار 5.2.0 | رسوم الأمطار: مقياس النسبة من المعدل، وأعمدة آخر 24 ساعة، وآخر 14 يوماً، ومنحنى التراكم.
+/* الإصدار 5.3.0 | رسوم التراكم الموسمي وسجل كميات الأمطار اليومية اليدوية فقط.
    تستمع لحدث petra:rain الذي يطلقه حساب الأمطار في الصفحة، وتبني الرسوم بـ SVG بلا أي مكتبة. */
 (function () {
   'use strict';
@@ -72,11 +72,10 @@
     var v = ensure(); if (!v) return; v.textContent = '';
     if (!d || !d.ok) { v.appendChild(el('p', 'rf-cap', 'تعذّر تحميل بيانات الرسوم الآن، وسيُعاد المحاولة تلقائياً.')); return; }
     v.appendChild(card('نسبة المعدل الموسمي', null, ring(d.pct, 'المتراكم ' + num(d.cum) + ' ملم من معدل ' + num(d.avg) + ' ملم، أي ' + num(d.pct) + ' بالمئة'), 'متراكم ' + num(d.cum) + ' ملم من ' + num(d.avg) + ' ملم', 'rf-gauge'));
-    var hl = d.hours24.map(function (h, i) { return { s: hourLabel(h.h), show: i % 6 === 5 || i === 0, tip: hourLabel(h.h) }; });
-    v.appendChild(card(d.manual ? 'آخر 24 ساعة (ميداني)' : 'آخر 24 ساعة', num(d.r24) + ' ملم', bars(d.hours24.map(function (h) { return h.mm; }), hl, { aria: 'الهطول الساعي لآخر 24 ساعة، المجموع ' + num(d.r24) + ' ملم' }), d.manual ? 'قراءة ميدانية معتمدة. توزيع الساعات تقديري (مجموعه ' + num(d.r24Est) + ' ملم)' : d.r24 > 0 ? 'أعلى ساعة: ' + num(Math.max.apply(null, d.hours24.map(function (h) { return h.mm; }))) + ' ملم' : 'لا هطول مسجّل خلال آخر 24 ساعة'));
+    v.appendChild(card('مصدر كميات الأمطار', 'يدوي فقط', el('p', 'rf-cap', 'تُعرض القراءات اليومية التي يدخلها مشرف الموقع. لا تُستبدل القراءة بتقدير آلي.'), 'يُضاف كل تاريخ مرة واحدة؛ تعديل التاريخ يحدّث كميته.', 'rf-manual'));
     var tot14 = d.last14.reduce(function (a, x) { return a + x.mm; }, 0);
     var dl = d.last14.map(function (x, i) { return { s: dayLabel(x.d), show: i % 2 === (d.last14.length - 1) % 2, tip: dayLabel(x.d) }; });
-    v.appendChild(card('آخر 14 يوماً', num(tot14) + ' ملم', bars(d.last14.map(function (x) { return x.mm; }), dl, { aria: 'الهطول اليومي لآخر 14 يوماً، المجموع ' + num(tot14) + ' ملم' }), 'اليوم حتى الآن: ' + num(d.todayMm) + ' ملم'));
+    v.appendChild(card('القراءات اليدوية · آخر 14 يوماً', num(tot14) + ' ملم', bars(d.last14.map(function (x) { return x.mm; }), dl, { aria: 'مجموع القراءات اليومية اليدوية لآخر 14 يوماً: ' + num(tot14) + ' ملم' }), d.todayRecorded ? 'قراءة اليوم: ' + num(d.todayMm) + ' ملم' : 'لم تُدخل قراءة يدوية لهذا اليوم. الأيام غير المسجلة مستثناة.'));
     v.appendChild(card('التراكم منذ آخر قياس', '+' + num(d.added) + ' ملم', curve(d.curve, d.baselineMm, 'منحنى المجموع التراكمي من ' + num(d.baselineMm) + ' إلى ' + num(d.cum) + ' ملم'), 'يبدأ من ' + num(d.baselineMm) + ' ملم (' + d.baseLabel + ') وينتهي عند ' + num(d.cum) + ' ملم'));
   }
   document.addEventListener('petra:rain', function (e) { render(e.detail); });

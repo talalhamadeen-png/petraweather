@@ -3,7 +3,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="5.2.0">
+<meta name="site-version" content="5.3.0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b1220">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1920,13 +1920,13 @@ html body #weatherNewsPanel .wn-foot{margin-top:8px;font-size:.68rem;opacity:.6}
 <div>
 <p class="rainfall-eyebrow">RAINFALL MONITOR</p>
 <h2 id="rainfallTotalsTitle">🌧️ كميات الأمطار – الموسم المطري الحالي</h2>
-<p class="rainfall-subtitle">لواء البترا · يتم تحديث الإجماليات تلقائياً عند توفر بيانات الهطول</p>
+<p class="rainfall-subtitle">لواء البترا · تُحدّث الإجماليات من القراءات اليدوية فقط</p>
 </div>
-<span class="rainfall-status"><i></i> متابعة الهطول</span>
+<span class="rainfall-status"><i></i> متابعة القراءات اليدوية</span>
 </div>
 <div class="rainfall-stats">
 <article class="rainfall-stat rainfall-stat-24h">
-<span class="rainfall-stat-label">هطول آخر 24 ساعة</span>
+<span class="rainfall-stat-label">كمية الأمطار المسجلة اليوم</span>
 <div class="rainfall-value"><strong id="rain24hValue">--</strong><span>ملم</span></div>
 <small id="rain24hMeta">بانتظار بيانات الهطول</small>
 </article>
@@ -1937,27 +1937,27 @@ html body #weatherNewsPanel .wn-foot{margin-top:8px;font-size:.68rem;opacity:.6}
 </article>
 <article class="rainfall-stat rainfall-stat-today">
 <span class="rainfall-stat-label">مجموع الأمطار المتراكمة حتى تاريخه</span>
-<div class="rainfall-value"><strong id="rainCumulativeValue">8.0</strong><span>ملم</span></div>
+<div class="rainfall-value"><strong id="rainCumulativeValue">17.0</strong><span>ملم</span></div>
 <small id="rainCumulativeMeta">الإجمالي المتراكم المسجّل حتى الآن</small>
 </article>
 </div>
 <div aria-label="التقدم نحو إجمالي الموسم المطري" class="season-progress" role="group">
 <div class="season-progress-heading">
 <strong>التقدم في الموسم المطري</strong>
-<span><b id="seasonProgressPercent">4.6%</b> من 172.4 ملم</span>
+<span><b id="seasonProgressPercent">9.9%</b> من 172.4 ملم</span>
 </div>
-<div aria-label="نسبة الأمطار المتراكمة من إجمالي الموسم" aria-valuemax="172.4" aria-valuemin="0" aria-valuenow="8" class="season-progress-track" role="progressbar">
+<div aria-label="نسبة الأمطار المتراكمة من إجمالي الموسم" aria-valuemax="172.4" aria-valuemin="0" aria-valuenow="17" class="season-progress-track" role="progressbar">
 <span id="seasonProgressFill" style="width:4.64%"></span>
 </div>
 <div class="season-progress-labels">
-<span>المتراكم: <strong id="seasonProgressCurrent">8.0 ملم</strong></span>
-<span>المتبقي: <strong id="seasonProgressRemaining">164.4 ملم</strong></span>
+<span>المتراكم: <strong id="seasonProgressCurrent">17.0 ملم</strong></span>
+<span>المتبقي: <strong id="seasonProgressRemaining">155.4 ملم</strong></span>
 <span>الإجمالي: <strong>172.4 ملم</strong></span>
 </div>
 </div>
 <div class="rainfall-footer">
 <span>آخر تحديث: <strong id="rainfallUpdatedAt">بانتظار البيانات</strong></span>
-<span id="rainfallDataSource">المصدر: Open-Meteo · الهطول الساعي</span>
+<span id="rainfallDataSource">المصدر: سجل الأمطار اليدوي</span>
 </div>
 <p class="rainfall-note">ملاحظة: إجمالي الموسم معروض بقيمة 172.4 ملم كما حددها مشرف الموقع. لا يُضاف إليها هطول جديد تلقائياً حالياً، لأن المصدر المستخدم لا يوفر في هذا الطلب سجلاً موسمياً كاملاً يمكن الاعتماد عليه للجمع دون تكرار. القيم المسترجعة آلياً قد تختلف عن القياس الميداني في محطة البترا.</p>
 </section>
@@ -2227,11 +2227,11 @@ document.addEventListener('DOMContentLoaded', function(){
 <script id="rainfall-totals-logic">
 (function(){
   'use strict';
-  /* كميات الأمطار 5.1.0: هطول آخر 24 ساعة بدقة، والمجموع التراكمي = آخر قياس ميداني + الهطول الساعي بعده (بدون تكرار)،
+  /* كميات الأمطار: إدخال يدوي يومي فقط، والمجموع = الأساس الموسمي المعتمد + القراءات اليومية اليدوية اللاحقة،
      والمقارنة مع المعدل الموسمي. الإعدادات في rainfall.json، والرسوم في petra-rainfall.js */
-  var DEFAULTS = {name:'لواء البترا',lat:30.32,lon:35.48,seasonStart:'2026-09-01',seasonAverageMm:172.4,baselineMm:8.0,baselineAt:'2026-10-22T10:51'};
-  var FORECAST = 'https://api.open-meteo.com/v1/forecast', ARCHIVE = 'https://archive-api.open-meteo.com/v1/archive';
-  var TZ = 'Asia/Amman', HOUR = 3600, DAY = 86400;
+  var DEFAULTS = {manualDaily:[],name:'لواء البترا',lat:30.32,lon:35.48,seasonStart:'2026-09-01',seasonAverageMm:172.4,baselineMm:17.0,baselineAt:'2026-12-04T10:13'};
+
+  var TZ = 'Asia/Amman', DAY = 86400;
   var $ = function(id){ return document.getElementById(id); };
   var cfg = null, cfgAt = 0, cfgSig = '';
 
@@ -2241,85 +2241,44 @@ document.addEventListener('DOMContentLoaded', function(){
   /* وقت عمّان بصيغة 2026-10-22T10:51 يتحوّل إلى ثوانٍ (UTC+3 ثابت منذ 2022) */
   function ammanToSec(s){ var t = Date.parse(String(s).length === 16 ? s + ':00+03:00' : s); return Number.isFinite(t) ? t / 1000 : NaN; }
   function dayKey(sec){ return new Date(sec * 1000).toLocaleDateString('en-CA',{timeZone:TZ}); }
-  function hourOf(sec){ return +new Date(sec * 1000).toLocaleString('en-US',{timeZone:TZ,hour:'numeric',hour12:false}) % 24; }
 
-  function sigOf(c){ return JSON.stringify([c.manual24h || null, c.baselineMm, c.baselineAt, c.seasonAverageMm]); }
+
+  function sigOf(c){ return JSON.stringify([c.manualDaily || [], c.baselineMm, c.baselineAt, c.seasonAverageMm]); }
   async function loadConfig(force){
     if (!force && cfg && Date.now() - cfgAt < 60 * 1000) return cfg;
     var c = {}; try { var r = await fetch('rainfall.json?t=' + Date.now(), {cache:'no-store'}); if (r.ok) c = await r.json(); } catch(e) {}
     cfg = Object.assign({}, DEFAULTS, c); cfgAt = Date.now(); cfgSig = sigOf(cfg); return cfg;
   }
-  function currentCoords(c){
-    if (window.__petraRainfallSelectedLocation && Number.isFinite(window.__petraRainfallSelectedLocation.lat) && Number.isFinite(window.__petraRainfallSelectedLocation.lon)) return window.__petraRainfallSelectedLocation;
-    if (Number.isFinite(window.LAT) && Number.isFinite(window.LON)) return {lat:window.LAT,lon:window.LON,name:window.SELECTED_LOCATION_NAME||'الموقع المختار'};
-    return {lat:c.lat,lon:c.lon,name:c.name};
-  }
-  function parseHourly(j, into){
-    var h = (j && j.hourly) || {}, t = h.time || [], p = h.precipitation || [];
-    for (var i = 0; i < t.length; i++) if (Number.isFinite(p[i])) into.set(t[i], p[i]); /* المفتاح = وقت الساعة بالثواني، فلا تكرار */
-  }
-  async function fetchSeries(lat, lon, fromSec, nowSec){
-    var map = new Map(), days = Math.ceil((nowSec - fromSec) / DAY) + 1, q = '&hourly=precipitation&timeformat=unixtime&timezone=Asia%2FAmman&cache=0';
-    var forecastDays = Math.min(days, 90);
-    var r = await fetch(FORECAST + '?latitude=' + lat + '&longitude=' + lon + q + '&past_days=' + forecastDays + '&forecast_days=1', {cache:'no-store'});
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    parseHourly(await r.json(), map);
-    if (days > 90) { /* الجزء الأقدم من أرشيف ERA5 */
-      var s = dayKey(fromSec), e = dayKey(nowSec - 88 * DAY);
-      try { var a = await fetch(ARCHIVE + '?latitude=' + lat + '&longitude=' + lon + '&start_date=' + s + '&end_date=' + e + '&hourly=precipitation&timeformat=unixtime&timezone=Asia%2FAmman'); if (a.ok) parseHourly(await a.json(), map); } catch(e2) {}
-    }
-    return map;
-  }
-  function sumRange(map, from, to){ var s = 0; map.forEach(function(v, t){ if (t > from && t <= to) s += v; }); return s; }
-
   async function refreshRainfall(){
-    var c = await loadConfig();
-    var nowSec = Math.floor(Date.now() / 1000), base = ammanToSec(c.baselineAt);
-    var sel = currentCoords(c), isRef = Math.abs(sel.lat - c.lat) < 0.03 && Math.abs(sel.lon - c.lon) < 0.03;
-    try {
-      var ref = await fetchSeries(c.lat, c.lon, base - HOUR, nowSec);                      /* سلسلة البترا للمجموع التراكمي */
-      var own = isRef ? ref : await fetchSeries(sel.lat, sel.lon, nowSec - 2 * DAY, nowSec); /* الموقع المختار لآخر 24 ساعة */
-      /* آخر 24 ساعة: ساعات مكتملة فقط (قيمة الساعة T تغطي الساعة التي قبلها) */
-      var r24 = sumRange(own, nowSec - 24 * HOUR, nowSec), hours24 = [];
-      for (var k = 23; k >= 0; k--) { var T = Math.floor(nowSec / HOUR) * HOUR - k * HOUR; hours24.push({t:T, mm:own.has(T) ? own.get(T) : 0, h:hourOf(T - HOUR)}); }
-      /* مجموع تراكمي = القياس المعتمد + هطول الساعات الكاملة بعد وقت القياس */
-      var added = sumRange(ref, base + HOUR - 1, nowSec), cum = c.baselineMm + added;
-      /* يومي (آخر 14 يوماً) وتراكمي يومي من وقت القياس */
-      var daily = {}, order = [];
-      ref.forEach(function(v, t){ if (t > nowSec) return; var k2 = dayKey(t - 1); if (!(k2 in daily)) { daily[k2] = 0; } daily[k2] += v; });
-      order = Object.keys(daily).sort();
-      var last14 = order.slice(-14).map(function(d){ return {d:d, mm:daily[d]}; });
-      var curve = [], run = c.baselineMm, startDay = dayKey(base), perDay = {};
-      ref.forEach(function(v, t){ if (t >= base + HOUR && t <= nowSec) { var k3 = dayKey(t - 1); perDay[k3] = (perDay[k3] || 0) + v; } });
-      curve.push({d:startDay, cum:run});
-      Object.keys(perDay).sort().forEach(function(d){ if (d < startDay) return; run += perDay[d]; curve.push({d:d, cum:run}); });
-      var avg = c.seasonAverageMm, pct = avg > 0 ? cum / avg * 100 : 0, remain = Math.max(0, avg - cum);
-      var baseLabel = new Date(base * 1000).toLocaleDateString('ar-JO-u-nu-latn',{timeZone:TZ,day:'numeric',month:'long'});
-      var today = dayKey(nowSec), todayMm = 0; own.forEach(function(v, t){ if (t <= nowSec && dayKey(t - 1) === today) todayMm += v; });
-
-      var man = c.manual24h, manualOn = false;
-      if (isRef && man && Number.isFinite(+man.mm) && man.expiresAt) { var exp = ammanToSec(man.expiresAt); manualOn = Number.isFinite(exp) && nowSec <= exp; }
-      var shown = manualOn ? +man.mm : r24;
-      set('rain24hValue', num(shown));
-      set('rain24hMeta', manualOn ? 'قراءة ميدانية معتمدة · سُجّلت ' + new Date(ammanToSec(man.at) * 1000).toLocaleString('ar-JO-u-nu-latn',{timeZone:TZ,hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'}) + ' · التقدير الآلي ' + num(r24) + ' ملم' : 'مجموع الساعات الـ24 الماضية · ' + sel.name);
-      set('rainCumulativeValue', num(cum)); set('rainCumulativeMeta', num(c.baselineMm) + ' ملم قياس معتمد حتى ' + baseLabel + ' + ' + num(added) + ' ملم هطول جديد منذ ذلك الحين');
-      set('rainSeasonValue', num(avg)); set('rainSeasonMeta', 'المعدل الموسمي المعتمد · المتبقي للوصول إليه ' + num(remain) + ' ملم');
-      set('seasonProgressPercent', num(pct) + '%'); set('seasonProgressCurrent', num(cum) + ' ملم'); set('seasonProgressRemaining', num(remain) + ' ملم');
-      var fill = $('seasonProgressFill'); if (fill) fill.style.width = Math.min(100, pct).toFixed(2) + '%';
-      var track = document.querySelector('.season-progress-track'); if (track) { track.setAttribute('aria-valuenow', cum.toFixed(1)); track.setAttribute('aria-valuemax', String(avg)); }
-      var hd = document.querySelector('.season-progress-heading span'); if (hd) hd.innerHTML = '<b id="seasonProgressPercent">' + num(pct) + '%</b> من معدل ' + num(avg) + ' ملم';
-      var lbl = document.querySelectorAll('.season-progress-labels span'); if (lbl[2]) lbl[2].innerHTML = 'المعدل: <strong>' + num(avg) + ' ملم</strong>';
-      set('rainfallUpdatedAt', stamp()); set('rainfallDataSource', 'المصدر: Open-Meteo · الهطول الساعي (تقدير نموذجي) · ' + sel.lat.toFixed(3) + ', ' + sel.lon.toFixed(3));
-      var note = document.querySelector('.rainfall-note'); if (note) note.textContent = 'ملاحظة: المجموع التراكمي = آخر قياس ميداني معتمد (' + num(c.baselineMm) + ' ملم حتى ' + baseLabel + ') + الهطول الساعي المقدّر بعده، ويُحسب كل ساعة مرة واحدة فقط فلا يتكرر. القيم المقدّرة قد تختلف عن القياس الميداني في محطة البترا، وعند إدخال قياس جديد يُحدَّث الأساس في rainfall.json.';
-      var detail = {ok:true,name:sel.name,refName:c.name,r24:shown,r24Est:r24,manual:manualOn?{mm:+man.mm,at:man.at,expiresAt:man.expiresAt}:null,hours24:hours24,todayMm:todayMm,cum:cum,added:added,avg:avg,pct:pct,remain:remain,baselineMm:c.baselineMm,baselineAt:c.baselineAt,baseLabel:baseLabel,last14:last14,curve:curve,now:nowSec};
-      window.PetraRain = detail; window.__petraRainLast = detail;
-      document.dispatchEvent(new CustomEvent('petra:rain',{detail:detail}));
-    } catch(e) {
-      set('rain24hMeta', 'تعذّر الاتصال بمصدر بيانات الهطول'); set('rainfallUpdatedAt', 'فشل التحديث');
-      document.dispatchEvent(new CustomEvent('petra:rain',{detail:{ok:false}}));
-    }
-  }
-  window.refreshRainfallTotals = refreshRainfall;
+    var c=await loadConfig(), nowSec=Math.floor(Date.now()/1000), base=ammanToSec(c.baselineAt);
+    var baseDay=Number.isFinite(base)?dayKey(base):String(c.seasonStart||'').slice(0,10);
+    var today=dayKey(nowSec), avg=Number.isFinite(+c.seasonAverageMm)?+c.seasonAverageMm:0;
+    try{
+      var readings=(Array.isArray(c.manualDaily)?c.manualDaily:[]).filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(+x.mm)&&+x.mm>=0;}).map(function(x){return {d:x.date,mm:+x.mm,at:x.at||''};}).sort(function(a,b){return a.d.localeCompare(b.d);});
+      var dailyMap={}; readings.forEach(function(x){dailyMap[x.d]=x.mm;});
+      var added=readings.reduce(function(s,x){return s+(x.d>baseDay?x.mm:0);},0);
+      var cumulative=(Number.isFinite(+c.baselineMm)?+c.baselineMm:0)+added;
+      var todayHas=Object.prototype.hasOwnProperty.call(dailyMap,today), todayMm=todayHas?dailyMap[today]:0;
+      var since=dayKey(nowSec-13*DAY), last14=readings.filter(function(x){return x.d>=since&&x.d<=today;}).map(function(x){return {d:x.d,mm:x.mm};});
+      var curve=[{d:baseDay||today,cum:Number.isFinite(+c.baselineMm)?+c.baselineMm:0}], run=curve[0].cum;
+      readings.forEach(function(x){if(x.d>baseDay&&x.d<=today){run+=x.mm;curve.push({d:x.d,cum:run});}});
+      var pct=avg>0?cumulative/avg*100:0, remain=Math.max(0,avg-cumulative);
+      var baseLabel=baseDay||today, latest=todayHas?{mm:todayMm,date:today}:null;
+      set('rain24hValue',todayHas?num(todayMm):'--');
+      set('rain24hMeta',todayHas?'قراءة يدوية مسجلة لهذا اليوم · '+today:'لا توجد قراءة يدوية مسجلة لهذا اليوم');
+      set('rainCumulativeValue',num(cumulative)); set('rainCumulativeMeta',num(c.baselineMm)+' ملم أساس معتمد حتى '+baseLabel+' + '+num(added)+' ملم من القراءات اليومية اليدوية اللاحقة');
+      set('rainSeasonValue',num(avg)); set('rainSeasonMeta','المعدل الموسمي المعتمد · المتبقي للوصول إليه '+num(remain)+' ملم');
+      set('seasonProgressPercent',num(pct)+'%'); set('seasonProgressCurrent',num(cumulative)+' ملم'); set('seasonProgressRemaining',num(remain)+' ملم');
+      var fill=$('seasonProgressFill'); if(fill) fill.style.width=Math.min(100,pct).toFixed(2)+'%';
+      var track=document.querySelector('.season-progress-track'); if(track){track.setAttribute('aria-valuenow',cumulative.toFixed(1));track.setAttribute('aria-valuemax',String(avg));}
+      var hd=document.querySelector('.season-progress-heading span'); if(hd) hd.innerHTML='<b id="seasonProgressPercent">'+num(pct)+'%</b> من معدل '+num(avg)+' ملم';
+      var lbl=document.querySelectorAll('.season-progress-labels span'); if(lbl[2]) lbl[2].innerHTML='المعدل: <strong>'+num(avg)+' ملم</strong>';
+      set('rainfallUpdatedAt',stamp()); set('rainfallDataSource','المصدر: سجل القراءات المطرية اليدوي · لا تُستخدم تقديرات النماذج');
+      var note=document.querySelector('.rainfall-note'); if(note) note.textContent='تُعرض كميات الأمطار من القراءات اليدوية فقط. المجموع التراكمي = الأساس الموسمي المعتمد حتى '+baseLabel+' + مجموع القراءات اليومية المسجلة بعده. الأيام التي لم تُسجّل لها قراءة لا تُحسب ضمن المجموع.';
+      var detail={ok:true,name:c.name||'لواء البترا',refName:c.name||'لواء البترا',r24:todayMm,r24Est:todayMm,manual:latest,hours24:[],todayMm:todayMm,todayRecorded:todayHas,cum:cumulative,added:added,avg:avg,pct:pct,remain:remain,baselineMm:Number.isFinite(+c.baselineMm)?+c.baselineMm:0,baselineAt:c.baselineAt,baseLabel:baseLabel,last14:last14,curve:curve,now:nowSec};
+      window.PetraRain=detail; window.__petraRainLast=detail; document.dispatchEvent(new CustomEvent('petra:rain',{detail:detail}));
+    }catch(e){set('rain24hValue','--');set('rain24hMeta','تعذّر قراءة سجل الأمطار اليدوي');set('rainfallUpdatedAt','فشل تحديث السجل');document.dispatchEvent(new CustomEvent('petra:rain',{detail:{ok:false}}));}
+  }  window.refreshRainfallTotals = refreshRainfall;
   document.addEventListener('DOMContentLoaded', function(){
     refreshRainfall();
     setInterval(refreshRainfall, 15 * 60 * 1000);
@@ -2335,7 +2294,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 <script id="season-progress-calculation">
 (function(){
-  const accumulated = 8.0;
+  const accumulated = 17.0;
   const target = 172.4;
   const remaining = Math.max(0, target - accumulated);
   const percent = Math.min(100, accumulated / target * 100);
@@ -4237,6 +4196,28 @@ html[data-theme="light"]:root .hourly-item,html[data-theme="light"]:root .rf-car
 @media(max-width:700px){html:root header{min-height:260px;padding:24px 14px;border-radius:18px 18px 0 0}html:root .site-logo{width:66px;height:66px}html:root .container{padding:12px;gap:13px}html:root .location-toolbar{grid-template-columns:1fr}html:root .location-toolbar .location-status,html:root .location-toolbar .jordan-places-panel{grid-column:auto}html:root #currentWeatherSection .weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html:root #currentWeatherSection .weather-grid .w-item:first-child{grid-column:1/-1;grid-row:auto;min-height:170px;align-items:center;text-align:center}html:root #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(4rem,17vw,6rem)}html:root .rainfall-head{align-items:flex-start;gap:10px}html:root .rainfall-status{white-space:nowrap}}
 @media(max-width:380px){html:root .container{padding:9px}html:root .panel,html:root .location-toolbar,html:root .weather-now-box{padding:14px}html:root .rainfall-stats{grid-template-columns:1fr}html:root .rainfall-stat{min-height:118px}}
 @media(prefers-reduced-motion:reduce){html:root :is(button,a,input,select,textarea){transition:none!important}}
+/* High-priority overrides: the source file contains older !important theme layers. */
+html:root body #mainHeader{max-width:1320px!important;min-height:340px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:34px 20px!important;border:1px solid rgba(210,179,139,.32)!important;border-radius:26px 26px 0 0!important;background:linear-gradient(180deg,rgba(4,12,22,.34),rgba(4,12,22,.76)),url('hero-petra.jpg') center 48%/cover!important;box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 -60px 70px -45px #08111e!important}
+html:root body #mainHeader .site-logo{width:82px!important;height:82px!important;border:2px solid rgba(235,199,150,.95)!important;box-shadow:0 10px 35px rgba(0,0,0,.42)!important}
+html:root body #mainHeader h1{font-size:clamp(1.8rem,5vw,3rem)!important;color:#fff!important;text-shadow:0 3px 24px rgba(0,0,0,.72)!important}
+html:root body #mainHeader p{color:#f0e7dc!important;font-size:1.08rem!important;font-weight:500!important}
+html:root body .container{max-width:1320px!important;padding:clamp(14px,2.4vw,30px)!important;gap:18px!important;background:rgba(8,17,30,.94)!important;border:1px solid rgba(148,180,207,.2)!important;border-radius:0 0 24px 24px!important;box-shadow:0 24px 65px rgba(0,0,0,.24)!important}
+html:root body .container main{min-width:0!important}
+html:root body .panel,html:root body .location-toolbar,html:root body .early-warning-box,html:root body .social-footer-box,html:root body #detailedBulletin,html:root body #psdPublicSafetyAlerts,html:root body #weatherNewsPanel,html:root body #weatherNotificationPanel,html:root body #rainfallTotalsPanel,html:root body #tenDayForecastPanel,html:root body #windySatellitePanel,html:root body #zoomEarthSatellitePanel,html:root body #sat24StormPanel{background:linear-gradient(150deg,rgba(20,38,57,.98),rgba(13,27,43,.99))!important;border:1px solid rgba(148,180,207,.19)!important;border-radius:20px!important;box-shadow:0 14px 38px rgba(0,0,0,.2)!important}
+html:root body #currentWeatherSection{background:radial-gradient(440px 270px at 8% 0%,rgba(217,162,104,.2),transparent 68%),linear-gradient(135deg,#0d4261,#102c47 50%,#14263b)!important;border:1px solid rgba(125,211,252,.38)!important;border-radius:24px!important;padding:clamp(20px,3vw,34px)!important}
+html:root body #currentWeatherSection .weather-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+html:root body #currentWeatherSection .weather-grid .w-item{min-height:100px!important;background:rgba(4,20,35,.38)!important;border:1px solid rgba(226,232,240,.16)!important;border-radius:17px!important;box-shadow:none!important}
+html:root body #currentWeatherSection .weather-grid .w-item:first-child{grid-column:span 2!important;grid-row:span 2!important;min-height:212px!important;align-items:flex-start!important;text-align:right!important;background:linear-gradient(145deg,rgba(12,115,159,.62),rgba(7,31,52,.7))!important}
+html:root body #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(4rem,9vw,6.5rem)!important;color:#fff!important;line-height:1.05!important}
+html:root body .rainfall-stat{min-height:150px!important;border-radius:19px!important;border:1px solid rgba(148,180,207,.22)!important;box-shadow:none!important}
+html:root body #pwNav{background:rgba(9,22,36,.96)!important;border:1px solid rgba(148,180,207,.2)!important;border-radius:17px!important}
+html:root body footer{max-width:1320px!important;background:#091522!important;color:#bdcad5!important;border:1px solid rgba(148,180,207,.17)!important}
+html[data-theme="light"]:root body .container{background:rgba(235,242,248,.98)!important;border-color:rgba(15,45,68,.16)!important}
+html[data-theme="light"]:root body :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box,#detailedBulletin,#psdPublicSafetyAlerts,#weatherNewsPanel,#weatherNotificationPanel,#rainfallTotalsPanel,#tenDayForecastPanel,#windySatellitePanel,#zoomEarthSatellitePanel,#sat24StormPanel){background:linear-gradient(150deg,#fff,#f3f8fc)!important;border-color:#d8e5ef!important}
+html[data-theme="light"]:root body #currentWeatherSection{background:linear-gradient(135deg,#d9eef6,#c8e1ed 50%,#d9e6ef)!important}
+html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item{background:rgba(255,255,255,.68)!important;border-color:rgba(15,38,60,.13)!important}
+html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:first-child{background:linear-gradient(145deg,#fff,#cde5ee)!important}
+@media(max-width:700px){html:root body #mainHeader{min-height:280px!important;padding:26px 14px!important;border-radius:20px 20px 0 0!important}html:root body .container{padding:12px!important;gap:13px!important;border-radius:0 0 18px 18px!important}html:root body #currentWeatherSection .weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html:root body #currentWeatherSection .weather-grid .w-item:first-child{grid-column:1/-1!important;grid-row:auto!important;min-height:170px!important;align-items:center!important;text-align:center!important}html:root body #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(4rem,17vw,6rem)!important}}
 </style>
 <script>(function(){var s=document.createElement('script');s.src='petra-warnings.js?v='+Math.floor(Date.now()/300000);document.body.appendChild(s);})();</script>
 </body></html>

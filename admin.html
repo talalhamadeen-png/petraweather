@@ -69,7 +69,7 @@ button.ghost{box-shadow:none}button:focus-visible,input:focus-visible,select:foc
 </head>
 <body>
 <h1>لوحة مشرف فريق طقس البتراء</h1>
-<p class="sub">نشر تحذيرات سلطة إقليم البترا (حالة الجو) على الموقع &middot; الإصدار 5.2.0</p>
+<p class="sub">نشر تحذيرات سلطة إقليم البترا (حالة الجو) على الموقع &middot; الإصدار 5.3.0</p>
 
 <div class="card" id="setup" hidden>
   <h2>الدخول (مرة واحدة على هذا الجهاز)</h2>
@@ -126,25 +126,20 @@ button.ghost{box-shadow:none}button:focus-visible,input:focus-visible,select:foc
   </div>
 
   <div class="card rf-card" id="rfCard">
-    <h2>إدارة كميات الأمطار المسجلة خلال آخر 24 ساعة</h2>
-    <p class="help" style="margin:0 0 4px">القراءة الميدانية تحلّ محل تقدير النموذج في مؤشر "آخر 24 ساعة" لمدة 24 ساعة من وقت اعتمادها، ثم يعود الموقع للبيانات التلقائية. لا تُضاف إلى المجموع الموسمي تلقائياً.</p>
-    <label for="rfMm">كمية الأمطار (ملم)</label>
-    <input id="rfMm" type="number" inputmode="decimal" step="0.1" min="0" max="500" placeholder="مثال: 4.5">
-    <button id="rfSave" type="button">اعتماد وحفظ القراءة</button>
-    <div class="msg" id="rfMsg"></div>
-    <div class="kv" id="rfKv">
-      <b>آخر قراءة ميدانية:</b><span id="rfLast">لا توجد</span>
-      <b>وقت التسجيل:</b><span id="rfAt">--</span>
-      <b>صالحة حتى:</b><span id="rfExp">--</span>
-      <b>المعروض في الموقع:</b><span id="rfSrc">--</span>
+    <h2>إضافة كمية أمطار يومية (إدخال يدوي)</h2>
+    <p class="help" style="margin:0 0 4px">تُسجّل كميات الأمطار يدويًا فقط. أدخل مجموع اليوم المقاس ميدانيًا؛ لا تُستخدم تقديرات النماذج في لوحة الأمطار. إذا أُدخل تاريخ مسجل سابقًا فسيتم تحديث قراءته.</p>
+    <div class="row">
+      <div><label for="rfDailyDate">تاريخ القراءة</label><input id="rfDailyDate" type="date" required></div>
+      <div><label for="rfDailyMm">كمية الأمطار (ملم)</label><input id="rfDailyMm" type="number" inputmode="decimal" step="0.1" min="0" max="500" placeholder="مثال: 4.5" required></div>
     </div>
-    <button id="rfCancel" type="button" class="d2">إلغاء القراءة اليدوية والعودة إلى البيانات التلقائية</button>
-    <div class="rlog" id="rfLog" hidden></div>
+    <button id="rfDailySave" type="button">حفظ القراءة اليومية</button>
+    <div class="msg" id="rfDailyMsg"></div>
+    <div class="kv"><b>المجموع الموسمي الحالي:</b><span id="rfManualTotal">--</span><b>آخر قراءة يومية:</b><span id="rfManualLatest">لا توجد قراءات يومية</span></div>
+    <div class="rlog" id="rfDailyRecords" hidden></div>
   </div>
-
   <div class="card rf-card" id="rfSeasonCard">
     <h2>اعتماد المجموع الموسمي (منفصل عن قراءة 24 ساعة)</h2>
-    <p class="help" style="margin:0 0 4px">أدخل المجموع التراكمي الميداني للموسم عند أخذ قياس. يعتمده الموقع كأساس ثم يضيف عليه الهطول الساعي بعد وقت الاعتماد فقط، فلا تتكرر الكميات.</p>
+    <p class="help" style="margin:0 0 4px">أدخل المجموع التراكمي الميداني المعتمد حتى التاريخ والوقت المحددين. تُضاف إليه القراءات اليومية اليدوية المسجلة بعد تاريخ الأساس فقط؛ قراءة يوم الأساس مشمولة في المجموع المعتمد.</p>
     <div class="row">
       <div><label for="rfSeasonMm">المجموع الموسمي (ملم)</label><input id="rfSeasonMm" type="number" inputmode="decimal" step="0.1" min="0" max="3000"></div>
       <div><label for="rfAvg">المعدل الموسمي (ملم)</label><input id="rfAvg" type="number" inputmode="decimal" step="0.1" min="1" max="3000"></div>
@@ -320,43 +315,35 @@ button.ghost{box-shadow:none}button:focus-visible,input:focus-visible,select:foc
   function logPush(o,entry){o.log=(Array.isArray(o.log)?o.log:[]);o.log.unshift(entry);o.log=o.log.slice(0,30);}
   function rfRender(){
     if(!rf) return;
-    var m=rf.manual24h, valid=m&&Number.isFinite(+m.mm)&&toMs(m.expiresAt)>Date.now();
-    $('rfLast').innerHTML=m&&Number.isFinite(+m.mm)?nf(m.mm)+' ملم <span class="chip '+(valid?'on':'off')+'">'+(valid?'فعّالة':'منتهية')+'</span>':'لا توجد';
-    $('rfAt').textContent=m?when(m.at):'--'; $('rfExp').textContent=m?when(m.expiresAt):'--';
-    $('rfSrc').textContent=valid?'قراءة ميدانية معتمدة':'تقدير تلقائي (Open-Meteo)';
-    $('rfCancel').disabled=!valid;
+    if(!$('rfDailyDate').value) $('rfDailyDate').value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Amman'});
+    var list=Array.isArray(rf.manualDaily)?rf.manualDaily:[], baseDay=String(rf.baselineAt||'').slice(0,10);
+    var added=list.reduce(function(sum,x){return sum+(x&&x.date>baseDay&&Number.isFinite(+x.mm)?+x.mm:0);},0);
+    $('rfManualTotal').textContent=nf((Number.isFinite(+rf.baselineMm)?+rf.baselineMm:0)+added)+' ملم';
+    var sorted=list.slice().filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(+x.mm);}).sort(function(a,b){return a.date.localeCompare(b.date);});
+    var latest=sorted.length?sorted[sorted.length-1]:null;
+    $('rfManualLatest').textContent=latest?latest.date+' · '+nf(+latest.mm)+' ملم':'لا توجد قراءات يومية';
+    var host=$('rfDailyRecords'); host.textContent=''; host.hidden=!sorted.length;
+    if(sorted.length){var head=document.createElement('b');head.textContent='القراءات اليومية الأخيرة';host.appendChild(head);sorted.slice(-14).reverse().forEach(function(x){var row=document.createElement('div');row.textContent=x.date+' · '+nf(+x.mm)+' ملم';host.appendChild(row);});}
     $('rfBase').textContent=Number.isFinite(+rf.baselineMm)?nf(rf.baselineMm)+' ملم (المعدل '+nf(rf.seasonAverageMm)+' ملم)':'--';
     $('rfBaseAt').textContent=when(rf.baselineAt);
     if(!$('rfSeasonMm').value&&Number.isFinite(+rf.baselineMm)) $('rfSeasonMm').value=rf.baselineMm;
     if(!$('rfAvg').value&&Number.isFinite(+rf.seasonAverageMm)) $('rfAvg').value=rf.seasonAverageMm;
-    var L=$('rfLog'); L.textContent='';
-    var lg=Array.isArray(rf.log)?rf.log.slice(0,5):[]; L.hidden=!lg.length;
-    if(lg.length){var h=document.createElement('b');h.textContent='آخر العمليات';L.appendChild(h);lg.forEach(function(x){var d=document.createElement('div');d.textContent=when(x.at)+' · '+(x.action==='manual24h'?'اعتماد قراءة 24 ساعة '+nf(x.mm)+' ملم':x.action==='cancel24h'?'إلغاء القراءة اليدوية':x.action==='season'?'اعتماد المجموع الموسمي '+nf(x.mm)+' ملم':x.action);L.appendChild(d);});}
-  }
-  async function rfOpen(){ try{ await rfGet(); rfRender(); }catch(e){ say('rfMsg',e&&e.code==='notfound'?'ملف rainfall.json غير موجود في المستودع. ارفعه أولاً.':errText(e),'err'); } }
+    var L=$('rfLog'); L.textContent=''; var lg=Array.isArray(rf.log)?rf.log.slice(0,8):[]; L.hidden=!lg.length;
+    if(lg.length){var h=document.createElement('b');h.textContent='آخر العمليات';L.appendChild(h);lg.forEach(function(x){var d=document.createElement('div');d.textContent=when(x.at)+' · '+(x.action==='manualDaily'?'قراءة يومية '+(x.date||'')+' · '+nf(+x.mm)+' ملم':x.action==='season'?'اعتماد المجموع الموسمي '+nf(x.mm)+' ملم':x.action);L.appendChild(d);});}
+  }  async function rfOpen(){ try{ await rfGet(); rfRender(); }catch(e){ say('rfMsg',e&&e.code==='notfound'?'ملف rainfall.json غير موجود في المستودع. ارفعه أولاً.':errText(e),'err'); } }
   function rfNum(id,min,max){var v=parseFloat($(id).value);return (isFinite(v)&&v>=min&&v<=max)?Math.round(v*10)/10:null;}
-  $('rfSave').addEventListener('click',async function(){
-    var mm=rfNum('rfMm',0,500); if(mm===null){say('rfMsg','أدخل كمية صحيحة بين 0 و500 ملم.','err');return;}
-    var btn=$('rfSave'); btn.disabled=true; say('rfMsg','جاري الحفظ...');
+  $('rfDailySave').addEventListener('click',async function(){
+    var date=$('rfDailyDate').value, mm=rfNum('rfDailyMm',0,500), today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Amman'});
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today||!Number.isFinite(Date.parse(date+'T00:00:00'))){say('rfDailyMsg','اختر تاريخًا صحيحًا ليس في المستقبل.','err');return;}
+    if(mm===null){say('rfDailyMsg','أدخل كمية صحيحة بين 0 و500 ملم.','err');return;}
+    var b=$('rfDailySave'); b.disabled=true; say('rfDailyMsg','جاري حفظ القراءة اليدوية...');
     try{
-      var now=Date.now();
-      await rfWrite(function(o){o.manual24h={mm:mm,at:amman(now),expiresAt:amman(now+24*3600000)};logPush(o,{at:amman(now),action:'manual24h',mm:mm});},'اعتماد قراءة أمطار ميدانية '+mm+' ملم');
-      $('rfMm').value=''; say('rfMsg','تم الاعتماد والحفظ. تظهر القراءة لزوار الموقع خلال دقيقة أو دقيقتين.','ok'); rfRender();
-    }catch(e){ say('rfMsg',e&&e.code==='conflict'?'تعارض في الحفظ، أعد المحاولة.':errText(e),'err'); }
-    btn.disabled=false;
-  });
-  var cArmed=false,cT;
-  $('rfCancel').addEventListener('click',async function(){
-    var b=$('rfCancel');
-    if(!cArmed){cArmed=true;b.textContent='اضغط مرة ثانية للتأكيد';cT=setTimeout(function(){cArmed=false;b.textContent='إلغاء القراءة اليدوية والعودة إلى البيانات التلقائية';},4000);return;}
-    clearTimeout(cT);cArmed=false;b.textContent='إلغاء القراءة اليدوية والعودة إلى البيانات التلقائية';b.disabled=true;say('rfMsg','جاري الإلغاء...');
-    try{
-      var now=Date.now();
-      await rfWrite(function(o){o.manual24h=null;logPush(o,{at:amman(now),action:'cancel24h'});},'إلغاء قراءة الأمطار اليدوية');
-      say('rfMsg','تم الإلغاء. الموقع يعرض الآن البيانات التلقائية.','ok'); rfRender();
-    }catch(e){ say('rfMsg',e&&e.code==='conflict'?'تعارض في الحفظ، أعد المحاولة.':errText(e),'err'); b.disabled=false; }
-  });
-  var sArmed=false,sT;
+      var now=Date.now(), replace=Array.isArray(rf.manualDaily)&&rf.manualDaily.some(function(x){return x&&x.date===date;});
+      await rfWrite(function(o){o.manualDaily=Array.isArray(o.manualDaily)?o.manualDaily:[];var i=o.manualDaily.findIndex(function(x){return x&&x.date===date;});var rec={date:date,mm:mm,at:amman(now)};if(i>=0)o.manualDaily[i]=rec;else o.manualDaily.push(rec);o.manualDaily.sort(function(a,b){return a.date.localeCompare(b.date);});logPush(o,{at:amman(now),action:'manualDaily',date:date,mm:mm,mode:i>=0?'replace':'add'});},(replace?'تحديث':'إضافة')+' قراءة أمطار يدوية ليوم '+date+' · '+mm+' ملم');
+      $('rfDailyMm').value=''; say('rfDailyMsg','تم حفظ القراءة اليومية يدويًا. إذا كان التاريخ مسجلًا فقد تم تحديثه.','ok'); rfRender();
+    }catch(e){say('rfDailyMsg',e&&e.code==='conflict'?'تعارض في الحفظ، أعد المحاولة.':errText(e),'err');}
+    b.disabled=false;
+  });  var sArmed=false,sT;
   $('rfSeasonSave').addEventListener('click',async function(){
     var b=$('rfSeasonSave'), v=rfNum('rfSeasonMm',0,3000), av=rfNum('rfAvg',1,3000);
     if(v===null||av===null){say('rfSeasonMsg','أدخل مجموعاً ومعدلاً صحيحين.','err');return;}
