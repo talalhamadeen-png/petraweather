@@ -48,6 +48,7 @@ button:disabled{opacity:.55}
 .kv b{color:var(--muted);font-weight:600}.kv span{font-weight:700;word-break:break-word}
 .chip{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:#64748b}.chip.on{background:#0369a1}.chip.off{background:#b45309}
 .rlog{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.8}.rlog div{padding:3px 0;border-top:1px dashed var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rain-edit-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rain-edit-row span{flex:1}.rain-edit-row button{padding:5px 10px;min-height:36px}.rain-edit-row button.e{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}.rain-edit-row button.d{background:transparent;color:var(--danger);border:1px solid var(--danger);box-shadow:none}
 button.d2{background:transparent;color:var(--danger);border:1px solid var(--danger)}
 [hidden]{display:none!important}
 :root{--bg:#0a1422;--card:#132237;--text:#edf4fa;--muted:#a8bacb;--line:rgba(154,183,207,.2);--gold:#d6a56b;--danger:#ef766a;--ok:#69cf9c;color-scheme:dark}
@@ -127,19 +128,21 @@ button.ghost{box-shadow:none}button:focus-visible,input:focus-visible,select:foc
 
   <div class="card rf-card" id="rfCard">
     <h2>إضافة كمية أمطار يومية (إدخال يدوي)</h2>
-    <p class="help" style="margin:0 0 4px">تُسجّل كميات الأمطار يدويًا فقط. أدخل مجموع اليوم المقاس ميدانيًا؛ لا تُستخدم تقديرات النماذج في لوحة الأمطار. إذا أُدخل تاريخ مسجل سابقًا فسيتم تحديث قراءته.</p>
+    <p class="help" style="margin:0 0 4px">تُسجّل كميات الأمطار يدويًا فقط. اختر مدة ظهور القراءة على الصفحة؛ انتهاء الظهور يخفي القراءة اليومية فقط ولا يحذفها من المجموع الموسمي. يمكنك تعديل القراءة أو حذفها من القائمة.</p>
     <div class="row">
       <div><label for="rfDailyDate">تاريخ القراءة</label><input id="rfDailyDate" type="date" required></div>
       <div><label for="rfDailyMm">كمية الأمطار (ملم)</label><input id="rfDailyMm" type="number" inputmode="decimal" step="0.1" min="0" max="500" placeholder="مثال: 4.5" required></div>
     </div>
-    <button id="rfDailySave" type="button">حفظ القراءة اليومية</button>
+    <label for="rfDailyVisibility">مدة ظهور القراءة اليومية في الموقع</label>
+    <select id="rfDailyVisibility"><option value="1">يوم واحد</option><option value="3">3 أيام</option><option value="7" selected>7 أيام</option><option value="14">14 يوماً</option><option value="30">30 يوماً</option><option value="0">دائماً</option></select>
+    <div class="two"><button id="rfDailySave" type="button">حفظ القراءة اليومية</button><button id="rfDailyCancel" class="ghost" type="button" hidden>إلغاء التعديل</button></div>
     <div class="msg" id="rfDailyMsg"></div>
-    <div class="kv"><b>المجموع الموسمي الحالي:</b><span id="rfManualTotal">--</span><b>آخر قراءة يومية:</b><span id="rfManualLatest">لا توجد قراءات يومية</span></div>
+    <div class="kv"><b>المجموع الموسمي المسجل حتى تاريخه:</b><span id="rfManualTotal">--</span><b>المتبقي للوصول إلى المعدل الموسمي:</b><span id="rfSeasonRemaining">--</span><b>آخر قراءة يومية ظاهرة:</b><span id="rfManualLatest">لا توجد قراءات يومية</span></div>
     <div class="rlog" id="rfDailyRecords" hidden></div>
   </div>
   <div class="card rf-card" id="rfSeasonCard">
     <h2>اعتماد المجموع الموسمي (منفصل عن قراءة 24 ساعة)</h2>
-    <p class="help" style="margin:0 0 4px">أدخل المجموع التراكمي الميداني المعتمد حتى التاريخ والوقت المحددين. تُضاف إليه القراءات اليومية اليدوية المسجلة بعد وقت الأساس المعتمد؛ تُضاف قراءة اليوم نفسه إذا سُجلت بعد وقت اعتماد الأساس.</p>
+    <p class="help" style="margin:0 0 4px">أدخل المجموع التراكمي الميداني المعتمد حتى الآن ومتوسط الموسم. يُحفظ الاعتماد بضغطة واحدة، ثم يعاد حساب المسجل حتى تاريخه والمتبقي للوصول إلى المعدل من سجل القراءات اليومية.</p>
     <div class="row">
       <div><label for="rfSeasonMm">المجموع الموسمي (ملم)</label><input id="rfSeasonMm" type="number" inputmode="decimal" step="0.1" min="0" max="3000"></div>
       <div><label for="rfAvg">المعدل الموسمي (ملم)</label><input id="rfAvg" type="number" inputmode="decimal" step="0.1" min="1" max="3000"></div>
@@ -206,7 +209,7 @@ button.ghost{box-shadow:none}button:focus-visible,input:focus-visible,select:foc
 
   function errText(e){
     switch(e&&e.code){
-      case 'auth': return 'الرمز غير صالح أو لا يملك صلاحية الكتابة. أنشئ رمزاً جديداً بصلاحية Contents: Read and write.';
+      case 'auth': return 'رفض GitHub الحفظ (401/403). تحقق من صلاحية الرمز Contents: Read and write، ومنح الرمز وصولاً لمستودع petraweather.';
       case 'notfound': return 'ملف warnings.json غير موجود في المستودع. ارفعه أولاً.';
       case 'conflict': return 'الملف تغيّر من مكان آخر. جاري إعادة التحميل، أعد المحاولة.';
       case 'parse': return 'ملف warnings.json فيه خطأ في الصياغة. صحّحه من GitHub أولاً.';
@@ -323,12 +326,13 @@ button.ghost{box-shadow:none}button:focus-visible,input:focus-visible,select:foc
     if(!$('rfDailyDate').value) $('rfDailyDate').value=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Amman'});
     var list=Array.isArray(rf.manualDaily)?rf.manualDaily:[], baseAt=String(rf.baselineAt||''), baseDay=baseAt.slice(0,10);
     var added=list.reduce(function(sum,x){return sum+(x&&(x.date>baseDay||(x.date===baseDay&&String(x.at||'')>baseAt))&&Number.isFinite(+x.mm)?+x.mm:0);},0);
-    $('rfManualTotal').textContent=nf((Number.isFinite(+rf.baselineMm)?+rf.baselineMm:0)+added)+' ملم';
+    var currentTotal=(Number.isFinite(+rf.baselineMm)?+rf.baselineMm:0)+added, avgValue=Number.isFinite(+rf.seasonAverageMm)?+rf.seasonAverageMm:0;
+    $('rfManualTotal').textContent=nf(currentTotal)+' ملم'; $('rfSeasonRemaining').textContent=nf(Math.max(0,avgValue-currentTotal))+' ملم';
     var sorted=list.slice().filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(+x.mm);}).sort(function(a,b){return a.date.localeCompare(b.date);});
-    var latest=sorted.length?sorted[sorted.length-1]:null;
+    var activeSorted=sorted.filter(rfVisibilityActive), latest=activeSorted.length?activeSorted[activeSorted.length-1]:null;
     $('rfManualLatest').textContent=latest?latest.date+' · '+nf(+latest.mm)+' ملم':'لا توجد قراءات يومية';
     var host=$('rfDailyRecords'); host.textContent=''; host.hidden=!sorted.length;
-    if(sorted.length){var head=document.createElement('b');head.textContent='القراءات اليومية الأخيرة';host.appendChild(head);sorted.slice(-14).reverse().forEach(function(x){var row=document.createElement('div');row.textContent=x.date+' · '+nf(+x.mm)+' ملم';host.appendChild(row);});}
+    if(sorted.length){var head=document.createElement('b');head.textContent='القراءات اليومية (التعديل أو الحذف)';host.appendChild(head);sorted.slice().reverse().forEach(function(x){var row=document.createElement('div');row.className='rain-edit-row';var info=document.createElement('span');var duration=x.visibleDays===undefined||+x.visibleDays===0?'دائماً':x.visibleDays+' يوم';info.textContent=x.date+' · '+nf(+x.mm)+' ملم · الظهور: '+duration;row.appendChild(info);var edit=document.createElement('button');edit.type='button';edit.className='e';edit.textContent='تعديل';edit.addEventListener('click',function(){ rfEditingDate=x.date;$('rfDailyDate').value=x.date;$('rfDailyMm').value=x.mm;$('rfDailyVisibility').value=String(x.visibleDays===undefined?0:x.visibleDays);$('rfDailySave').textContent='حفظ تعديل القراءة';$('rfDailyCancel').hidden=false;$('rfDailyMsg').textContent='عدّل الكمية أو مدة الظهور ثم احفظ.';$('rfDailyDate').focus();});row.appendChild(edit);var del=document.createElement('button');del.type='button';del.className='d';del.textContent='حذف';del.addEventListener('click',async function(){if(!window.confirm('حذف قراءة '+x.date+' ('+nf(+x.mm)+' ملم)؟ سيعاد حساب المجموع الموسمي.'))return;del.disabled=true;say('rfDailyMsg','جاري حذف القراءة...');try{var now=Date.now();await rfWrite(function(o){o.manualDaily=(Array.isArray(o.manualDaily)?o.manualDaily:[]).filter(function(y){return !(y&&y.date===x.date);});logPush(o,{at:amman(now),action:'manualDailyDelete',date:x.date,mm:+x.mm});},'حذف قراءة الأمطار اليومية '+x.date);say('rfDailyMsg','تم حذف القراءة وإعادة حساب المجموع.','ok');rfRender();}catch(e){say('rfDailyMsg',rfErrorText(e),'err');del.disabled=false;}});row.appendChild(del);host.appendChild(row);});}
     $('rfBase').textContent=Number.isFinite(+rf.baselineMm)?nf(rf.baselineMm)+' ملم (المعدل '+nf(rf.seasonAverageMm)+' ملم)':'--';
     $('rfBaseAt').textContent=when(rf.baselineAt);
     if(!$('rfSeasonMm').value&&Number.isFinite(+rf.baselineMm)) $('rfSeasonMm').value=rf.baselineMm;
@@ -337,27 +341,31 @@ button.ghost{box-shadow:none}button:focus-visible,input:focus-visible,select:foc
     if(lg.length){var h=document.createElement('b');h.textContent='آخر العمليات';L.appendChild(h);lg.forEach(function(x){var d=document.createElement('div');d.textContent=when(x.at)+' · '+(x.action==='manualDaily'?'قراءة يومية '+(x.date||'')+' · '+nf(+x.mm)+' ملم':x.action==='season'?'اعتماد المجموع الموسمي '+nf(x.mm)+' ملم':x.action);L.appendChild(d);});}
   }  async function rfOpen(){ try{ await rfGet(); rfRender(); }catch(e){ say('rfMsg',e&&e.code==='notfound'?'ملف rainfall.json غير موجود في المستودع. ارفعه أولاً.':errText(e),'err'); } }
   function rfErrorText(e){return e&&e.code==='uncertain'?'تعذر تأكيد نتيجة الحفظ. أعد تحميل اللوحة وافحص سجل القراءات قبل إعادة المحاولة.':errText(e);}  function rfNum(id,min,max){var v=parseFloat($(id).value);return (isFinite(v)&&v>=min&&v<=max)?Math.round(v*10)/10:null;}
+  function rfVisibilityActive(x){var days=Number(x&&x.visibleDays);if(!Number.isFinite(days)||days<=0)return true;var start=toMs(x.updatedAt||x.at||x.date+'T23:59');return !!start&&Date.now()<start+days*86400000;}
+  var rfEditingDate=null;
+  function rfCancelEdit(){rfEditingDate=null;$('rfDailyMm').value='';$('rfDailySave').textContent='حفظ القراءة اليومية';$('rfDailyCancel').hidden=true;say('rfDailyMsg','');}
+  $('rfDailyCancel').addEventListener('click',rfCancelEdit);
   $('rfDailySave').addEventListener('click',async function(){
     var date=$('rfDailyDate').value, mm=rfNum('rfDailyMm',0,500), today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Amman'});
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today||!Number.isFinite(Date.parse(date+'T00:00:00'))){say('rfDailyMsg','اختر تاريخًا صحيحًا ليس في المستقبل.','err');return;}
     if(mm===null){say('rfDailyMsg','أدخل كمية صحيحة بين 0 و500 ملم.','err');return;}
+    if(Array.isArray(rf&&rf.manualDaily)&&rf.manualDaily.some(function(x){return x&&x.date===date&&x.date!==rfEditingDate;})){say('rfDailyMsg','يوجد تسجيل لهذا التاريخ؛ اختره من قائمة القراءات لتعديله.','err');return;}
     var b=$('rfDailySave'); b.disabled=true; say('rfDailyMsg','جاري حفظ القراءة اليدوية...');
     try{
-      var now=Date.now(), replace=Array.isArray(rf.manualDaily)&&rf.manualDaily.some(function(x){return x&&x.date===date;});
-      await rfWrite(function(o){o.manualDaily=Array.isArray(o.manualDaily)?o.manualDaily:[];var i=o.manualDaily.findIndex(function(x){return x&&x.date===date;});var rec={date:date,mm:mm,at:amman(now)};if(i>=0)o.manualDaily[i]=rec;else o.manualDaily.push(rec);o.manualDaily.sort(function(a,b){return a.date.localeCompare(b.date);});logPush(o,{at:amman(now),action:'manualDaily',date:date,mm:mm,mode:i>=0?'replace':'add'});},(replace?'تحديث':'إضافة')+' قراءة أمطار يدوية ليوم '+date+' · '+mm+' ملم');
-      $('rfDailyMm').value=''; say('rfDailyMsg','تم حفظ القراءة اليومية يدويًا. إذا كان التاريخ مسجلًا فقد تم تحديثه.','ok'); rfRender();
+      var now=Date.now(), days=parseInt($('rfDailyVisibility').value,10)||0, replaceDate=rfEditingDate||date, replace=Array.isArray(rf.manualDaily)&&rf.manualDaily.some(function(x){return x&&x.date===replaceDate;});
+      await rfWrite(function(o){o.manualDaily=Array.isArray(o.manualDaily)?o.manualDaily:[];var i=o.manualDaily.findIndex(function(x){return x&&x.date===replaceDate;});var old=i>=0?o.manualDaily[i]:null;var rec={date:date,mm:mm,at:old&&old.date===date&&old.at?old.at:amman(now),updatedAt:amman(now),visibleDays:days};if(i>=0)o.manualDaily.splice(i,1);var j=o.manualDaily.findIndex(function(x){return x&&x.date===date;});if(j>=0)o.manualDaily[j]=rec;else o.manualDaily.push(rec);o.manualDaily.sort(function(a,b){return a.date.localeCompare(b.date);});logPush(o,{at:amman(now),action:'manualDaily',date:date,mm:mm,mode:replace?'replace':'add',visibleDays:days});},(replace?'تحديث':'إضافة')+' قراءة أمطار يدوية ليوم '+date+' · '+mm+' ملم');
+      rfEditingDate=null;$('rfDailyMm').value='';$('rfDailySave').textContent='حفظ القراءة اليومية';$('rfDailyCancel').hidden=true;say('rfDailyMsg','تم حفظ القراءة اليومية يدويًا. المجموع الموسمي يُحدّث من السجل.','ok'); rfRender();
     }catch(e){say('rfDailyMsg',e&&e.code==='conflict'?'تعارض في الحفظ، أعد المحاولة.':rfErrorText(e),'err');}
     b.disabled=false;
-  });  var sArmed=false,sT;
+  });
   $('rfSeasonSave').addEventListener('click',async function(){
     var b=$('rfSeasonSave'), v=rfNum('rfSeasonMm',0,3000), av=rfNum('rfAvg',1,3000);
     if(v===null||av===null){say('rfSeasonMsg','أدخل مجموعاً ومعدلاً صحيحين.','err');return;}
-    if(!sArmed){sArmed=true;b.textContent='اضغط مرة ثانية لاعتماد '+nf(v)+' ملم';sT=setTimeout(function(){sArmed=false;b.textContent='اعتماد المجموع الموسمي الآن';},5000);return;}
-    clearTimeout(sT);sArmed=false;b.textContent='اعتماد المجموع الموسمي الآن';b.disabled=true;say('rfSeasonMsg','جاري الحفظ...');
+    b.disabled=true;say('rfSeasonMsg','جاري حفظ واعتماد المجموع الموسمي...');
     try{
       var now=Date.now();
       await rfWrite(function(o){o.baselineMm=v;o.baselineAt=amman(now);o.seasonAverageMm=av;logPush(o,{at:amman(now),action:'season',mm:v});},'اعتماد المجموع الموسمي '+v+' ملم');
-      say('rfSeasonMsg','تم اعتماد المجموع الموسمي. ستُضاف القراءات اليومية اليدوية بعد وقت الأساس المعتمد.','ok'); rfRender();
+      say('rfSeasonMsg','تم حفظ واعتماد المجموع الموسمي. أُعيد حساب المسجل حتى اليوم والمتبقي من المعدل.','ok'); rfRender();
     }catch(e){ say('rfSeasonMsg',e&&e.code==='conflict'?'تعارض في الحفظ، أعد المحاولة.':rfErrorText(e),'err'); }
     b.disabled=false;
   });
