@@ -11,11 +11,21 @@
   "manualDaily": [
     {
       "date": "2026-12-05",
-      "mm": 5,
-      "at": "2026-12-05T17:56"
+      "mm": 0,
+      "at": "2026-12-05T17:56",
+      "updatedAt": "2026-12-05T18:41",
+      "visibleDays": 0
     }
   ],
   "log": [
+    {
+      "at": "2026-12-05T18:41",
+      "action": "manualDaily",
+      "date": "2026-12-05",
+      "mm": 0,
+      "mode": "replace",
+      "visibleDays": 0
+    },
     {
       "at": "2026-12-05T17:56",
       "action": "manualDaily",
