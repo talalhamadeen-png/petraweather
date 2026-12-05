@@ -8,8 +8,21 @@
   "baselineMm": 17,
   "baselineAt": "2026-12-05T17:51",
   "manual24h": null,
-  "manualDaily": [],
+  "manualDaily": [
+    {
+      "date": "2026-12-05",
+      "mm": 5,
+      "at": "2026-12-05T17:56"
+    }
+  ],
   "log": [
+    {
+      "at": "2026-12-05T17:56",
+      "action": "manualDaily",
+      "date": "2026-12-05",
+      "mm": 5,
+      "mode": "add"
+    },
     {
       "at": "2026-12-05T17:51",
       "action": "season",
