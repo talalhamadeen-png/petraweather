@@ -425,6 +425,7 @@ body.dark-mode footer{background:rgba(15,23,42,.94)!important;color:#a8b7ca!impo
 body.dark-mode input,body.dark-mode select,body.dark-mode textarea{background:#111c2e!important;color:#e5edf7!important;border-color:#40516a!important}
 body.dark-mode .notification-status,body.dark-mode .location-status{color:#b8c7da!important}
 
+
 </style>
 <!-- WASM Weather-inspired visual redesign; all original sections and scripts retained -->
 <style id="wasm-inspired-theme">
@@ -571,6 +572,7 @@ a{transition:color .15s ease,background .15s ease}
   .forecast-table{font-size:.82rem!important}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 <style id="rainfall-totals-style">
 .rainfall-totals-panel{
@@ -606,6 +608,7 @@ a{transition:color .15s ease,background .15s ease}
  .rainfall-footer{display:block}
  .rainfall-footer span{display:block;margin-top:4px}
 }
+
 </style>
 <style id="thmanyah-font-theme">
 
@@ -621,6 +624,7 @@ h1,h2,h3,h4,h5,h6,.panel-title,.rainfall-stat-label,.rainfall-value,.gfs-live-ba
 body{font-weight:400}
 h1,h2,h3,h4,h5,h6{font-weight:700}
 button,.gps-btn,.gfs-open-link,.direct-link-btn,.social-btn{font-weight:600}
+
 </style>
 <style id="english-digits-numeric-date">
 /* Use Western digits throughout the site while retaining Arabic text direction. */
@@ -632,6 +636,7 @@ body, body *{
 #gfsMeta, #dataUpdatedAt, #observationTime, #rainfallUpdatedAt {
   font-variant-numeric: lining-nums tabular-nums;
 }
+
 </style>
 <style id="force-green-dot-pulse">
 @keyframes petraGreenPulse {
@@ -660,6 +665,7 @@ body, body *{
   .rainfall-totals-panel .rainfall-status i,
   .rainfall-status i { animation:petraGreenPulse 1.2s ease-in-out infinite !important; }
 }
+
 </style>
 <style id="numeric-forecast-date-style">
   .forecast-date, .day-date, .hour-date, .daily-date, .hourly-date,
@@ -669,6 +675,7 @@ body, body *{
     direction: ltr;
     unicode-bidi: isolate;
   }
+
 </style>
 <style id="official-cap-warning-style">
 .bulletin-warning-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;align-items:stretch;margin-bottom:14px;grid-column:1/-1;min-width:0}
@@ -689,12 +696,14 @@ body.dark-mode .official-cap-warning h2,body.dark-mode .cap-warning-item h3{colo
 body.dark-mode .cap-warning-source,body.dark-mode .cap-warning-footer,body.dark-mode .cap-warning-meta{color:#d6c69e!important}
 body.dark-mode .cap-warning-item{background:#302817;border-color:#59451c}
 @media(max-width:940px){.bulletin-warning-grid{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <style id="weather-notifications-style">
 .notification-subscribe-panel{border:1px solid rgba(33,163,102,.28)!important;background:linear-gradient(145deg,#f7fffb,#eef8f4)!important;color:#17372b!important}
 .notification-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.notification-eyebrow{font-size:.68rem;letter-spacing:.12em;font-weight:900;color:#16804a;margin:0 0 4px}.notification-panel-head h2{margin-top:0;color:#14532d!important}.notification-intro{font-size:.9rem;line-height:1.7;color:#476456;margin:0 0 12px}.notification-bell{font-size:2rem;background:#e0f5e8;border-radius:14px;padding:9px}.notification-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.notification-options label{display:flex;align-items:flex-start;gap:8px;border:1px solid #d5e9dd;background:#fff;border-radius:10px;padding:11px;font-size:.86rem;line-height:1.5}.notification-options input{accent-color:#16804a;margin-top:4px;flex:0 0 auto}.notification-actions{display:flex;flex-wrap:wrap;gap:8px}.notification-actions button{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}.notification-primary{background:#16804a;color:white}.notification-secondary{background:#e5eee8;color:#17412c}.notification-status{font-size:.85rem;font-weight:700;color:#315b43;margin:11px 0 5px}.notification-disclaimer{font-size:.76rem;line-height:1.65;color:#64796d;margin:7px 0 0}.notification-subscribe-panel button:focus-visible,.notification-options input:focus-visible{outline:3px solid #86efac;outline-offset:2px}
 @media(max-width:560px){.notification-options{grid-template-columns:1fr}.notification-actions button{flex:1 1 100%}.notification-bell{font-size:1.5rem;padding:7px}}
 body.dark-mode .notification-subscribe-panel{background:#10251d!important;color:#e8fff0!important}body.dark-mode .notification-options label{background:#142c22;color:#e8fff0;border-color:#315641}body.dark-mode .notification-intro,body.dark-mode .notification-disclaimer{color:#b1cdbb}
+
 </style>
 
 <style id="compact-weather-notification-banner">
@@ -716,6 +725,7 @@ body.dark-mode .notification-subscribe-panel{background:#10251d!important;color:
 #weatherNotificationPanel .notify-icon{display:inline-flex;align-items:center;justify-content:center;width:1.35em;min-width:1.35em;font-size:1.08em;margin-inline-end:3px}
 @media(max-width:800px){#weatherNotificationPanel .notification-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){#weatherNotificationPanel.notification-subscribe-panel{padding:10px!important}#weatherNotificationPanel .notification-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#weatherNotificationPanel .notification-options label{padding:6px;font-size:.72rem;min-height:36px}#weatherNotificationPanel .notification-panel-head h2{font-size:.98rem!important}#weatherNotificationPanel .notification-intro{font-size:.74rem}#weatherNotificationPanel .notification-actions button{flex:1 1 auto;padding:8px 9px;font-size:.74rem}}
+
 </style>
 <style id="petra-responsive-search-upgrade">
 :root{--petra-content-max:1280px}
@@ -734,6 +744,7 @@ main,.container,.page-container,.content,.main-content{width:min(100% - 32px,var
 .jo-city-picker button{border:1px solid rgba(33,163,102,.25);background:rgba(33,163,102,.08);color:inherit;padding:7px 11px;border-radius:999px;cursor:pointer;font:inherit;font-size:12px}
 .jo-city-picker button:hover{background:rgba(33,163,102,.17)}
 .jo-location-status{font-size:12px;margin-top:7px;min-height:1em}
+
 </style>
 <style id="petra-location-search-dropdown">
 #locationSearch, input[type="search"], .location-search input {
@@ -759,6 +770,7 @@ main,.container,.page-container,.content,.main-content{width:min(100% - 32px,var
 .petra-location-option small{font-size:11px;opacity:.68;white-space:nowrap}
 .petra-nearby-title{padding:9px 13px 5px;font-size:11px;font-weight:700;opacity:.7;background:rgba(120,130,125,.06)}
 .petra-search-status{font-size:12px;padding:9px 13px;opacity:.8}
+
 </style>
 <style id="live-blink-style">
 .live-blink{
@@ -785,6 +797,7 @@ main,.container,.page-container,.content,.main-content{width:min(100% - 32px,var
 }
 .gfs-forecast-panel .gfs-forecast-header>div{flex:1;min-width:220px}
 .gfs-forecast-panel .gfs-open-link{white-space:nowrap}
+
 </style>
 <style id="petraweather-clean-layout">
 
@@ -820,6 +833,7 @@ footer{max-width:1240px!important;margin:12px auto 0!important;padding:16px!impo
 @media(max-width:940px){.container{grid-template-columns:minmax(0,1fr)!important;width:calc(100% - 24px)!important;gap:12px!important}.container>main,.container>aside{grid-column:1!important;grid-row:auto!important}.container>aside{display:grid!important;grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:620px){header,#mainHeader{width:calc(100% - 16px)!important;margin:10px auto!important;padding:19px 13px!important;border-radius:17px!important}.container{width:calc(100% - 16px)!important}.panel,.weather-now-box,.early-warning-box,.social-footer-box{padding:14px!important;border-radius:14px!important;margin-bottom:12px!important}.location-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;padding:10px!important}.location-search-wrap{grid-column:1/-1!important}.location-toolbar select{grid-column:1/-1!important}.location-toolbar button{font-size:.84rem!important;padding:9px 7px!important;white-space:normal!important}.gfs-live-panel,.gfs-forecast-panel{padding:12px!important}.gfs-live-card{grid-template-columns:44px minmax(0,1fr)!important;padding:11px!important;gap:9px!important}.gfs-brand-icon{width:42px!important;height:42px!important}.gfs-open-link{grid-column:1/-1!important;width:100%!important}.alerts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:360px){.alerts-grid{grid-template-columns:minmax(0,1fr)!important}.location-toolbar{grid-template-columns:minmax(0,1fr)!important}.location-search-wrap{grid-column:1!important}}
+
 </style><style id="arabic-live-cap-banner-style">
 .official-cap-warning{border:1px solid #e8b4a5!important;border-top:4px solid #c62828!important;background:linear-gradient(145deg,#fffafa,#fff0ed)!important;color:#452323!important}
 .official-cap-warning h2{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#8d1b1b!important;border-bottom-color:#f1c6bf!important}
@@ -864,6 +878,7 @@ body.dark-mode .official-cap-warning h2,body.dark-mode .cap-warning-item h3{colo
 body.dark-mode .cap-warning-item{background:#321e20;border-color:#6b3030}
 body.dark-mode .cap-warning-meta,body.dark-mode .cap-warning-footer{color:#d5b4b4!important}
 @media(prefers-reduced-motion:reduce){.cap-live-badge{animation:none}}
+
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script src="push-config.js"></script>
@@ -928,6 +943,7 @@ body.dark-mode .w-item, body.dark-mode .hourly-item { color:#f1f5f9 !important; 
 body.dark-mode .theme-toggle, body.dark-mode #themeToggle {
   color:#ffffff !important; border-color:#94a3b8 !important;
 }
+
 </style>
 
 
@@ -960,6 +976,7 @@ input::placeholder,textarea::placeholder { color:#647985 !important; }
 .official-cap-warning { color:#463715 !important; }
 /* Preserve intentionally dark night-hour cards for legibility. */
 .hourly-item.nighttime,.hourly-item.night-hour { color:#fff !important; }
+
 </style>
 
 
@@ -983,6 +1000,7 @@ input::placeholder,textarea::placeholder { color:#647985 !important; }
 @keyframes petraForecastIconFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
 @media(max-width:600px){#tenDayForecastPanel .forecast-table th{padding:10px 8px!important;font-size:.78rem!important}#tenDayForecastPanel .forecast-table td{padding:10px 8px!important}#tenDayForecastPanel .forecast-weather-icon{font-size:2.45rem!important}#tenDayForecastPanel .temp-high,#tenDayForecastPanel .temp-low{font-size:1.08rem!important}}
 @media(prefers-reduced-motion:reduce){#tenDayForecastPanel .forecast-weather-icon{animation:none!important}}
+
 </style>
 
 <style id="petra-reference-redesign">
@@ -1090,6 +1108,7 @@ footer{background:#081523!important;color:#b8cadd!important;border-color:#193750
  .alerts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .alert-card .title{font-size:.7rem!important}
 }
+
 </style>
 <style id="petra-redesign-v2">
 /* ============ Petra Weather — Redesign v2 (visual layer only; content & logic untouched) ============
@@ -1251,6 +1270,7 @@ html body footer{
  html body .w-item strong{font-size:1.15rem!important}
 }
 @media(prefers-reduced-motion:reduce){html body *{transition:none!important}}
+
 </style>
 <style id="petra-redesign-v3">
 /* ===== Petra Weather v3 — dashboard layout matching the approved reference ===== */
@@ -1349,6 +1369,7 @@ html body header#mainHeader h1{white-space:nowrap}
 @media(max-width:620px){html body header#mainHeader h1{white-space:normal}}
 html body #tenDayForecastPanel .forecast-rain-chance{font-size:.66rem!important;line-height:1.3}
 html body .container .location-toolbar{order:4}
+
 </style>
 <style id="petra-redesign-v4">
 /* ===== v4: compact sizing, forecast on top, tomorrow box, live weather scene ===== */
@@ -1533,6 +1554,7 @@ html body #petraRainViewerPanel h2,html body #petraLightningMapPanel h2{font-siz
  .tmr-slot{flex:0 0 64px!important}
  html body #tenDayForecastPanel>p{display:none}
 }
+
 </style>
 <style id="petra-redesign-v5">
 /* ===== v5: requested order: bulletin → current weather → hourly → 10-day → rest ===== */
@@ -1570,6 +1592,7 @@ html body #hourlyForecast .hourly-rain{font-size:.74rem;color:#7dd3fc!important}
 /* sun / moon beside the temperature */
 .wx-sun,.wx-moon{top:38%!important;left:9%!important}
 @media(max-width:760px){.wx-sun,.wx-moon{top:150px!important;left:7%!important}}
+
 </style><style id="petra-location-alerts-ui">
 /* location search dropdown (Jordan only) */
 #petraLocationDropdown{display:none;position:absolute;z-index:60;top:calc(100% + 6px);right:0;left:0;max-height:340px;overflow:auto;background:#0b1a33;border:1px solid #1f3a63;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.5);padding:6px}
@@ -1620,6 +1643,7 @@ html body .container .gfs-live-panel{order:14!important}
 html body #zoomEarthSatellitePanel{order:15!important}
 html body #sat24StormPanel{order:16!important}
 html body .container .social-footer-box{order:17!important}
+
 </style>
 <style id="petra-redesign-v6">
 /* ===== v6: compact animated weather box + prayer times, animated hour/day cards, numeric dates, cleanup ===== */
@@ -1747,6 +1771,7 @@ html body #tenDayForecastPanel .forecast-table tr{gap:2px!important;padding:9px 
 html body #tenDayForecastPanel .forecast-table td.forecast-wind-cell{font-size:.6rem!important}
 /* --- remove helper text under maps and the source notes in the hazard box --- */
 html body #petraRainViewerPanel>p,html body #petraLightningMapPanel>p,html body .early-warning-box>.alert-note{display:none!important}
+
 </style>
 <style id="petra-redesign-v7">
 html body #disableWeatherNotifications{background:rgba(239,68,68,.14)!important;color:#ff4d5e!important;border:1.5px solid #ef4444!important;font-weight:800}
@@ -1754,6 +1779,7 @@ html body #disableWeatherNotifications:hover{background:rgba(239,68,68,.24)!impo
 html body #testWeatherNotification{background:linear-gradient(135deg,#2f80ed,#1d5fd1)!important;color:#fff!important;border:0!important;font-weight:800;box-shadow:0 6px 16px rgba(47,128,237,.35)}
 html body #testWeatherNotification:hover{filter:brightness(1.1)}
 html body .notification-status{font-weight:700}
+
 </style><style>
 
 /* ===== hour-by-hour rain themes: light / moderate / heavy ===== */
@@ -1784,6 +1810,7 @@ html body .hourly-item[data-kind="rain"][data-rain="heavy"] .rain-lvl{background
 html body [data-kind="rain"]:not(.hourly-item)::before{background-image:radial-gradient(ellipse 1.3px 4px at 10px 12px,rgba(190,225,255,.85),rgba(190,225,255,0) 100%),radial-gradient(ellipse 1.1px 3.4px at 26px 32px,rgba(190,225,255,.65),rgba(190,225,255,0) 100%)!important;background-size:32px 52px,38px 60px!important;animation:dropsGen 1.4s linear infinite!important}
 @keyframes dropsGen{to{background-position:0 52px,0 120px}}
 .wx-drop{width:3px!important;height:12px!important;border-radius:50% 50% 50% 50%/72% 72% 28% 28%!important;background:linear-gradient(180deg,rgba(210,235,255,0),rgba(215,238,255,.95))!important}
+
 </style>
 <style id="petra-detailed-bulletin-css">
 html body #detailedBulletin{order:5;grid-column:span 6}
@@ -1807,6 +1834,7 @@ html body #detailedBulletin .db-days p{margin:3px 0 0;font-size:.8rem;line-heigh
 html body #detailedBulletin .db-notes li{background:rgba(250,204,21,.09);border:1px solid rgba(250,204,21,.25);border-radius:10px;padding:7px 10px;font-size:.82rem;line-height:1.7}
 html body #detailedBulletin .db-foot{margin-top:10px;font-size:.7rem;opacity:.65;border-top:1px solid rgba(148,163,184,.2);padding-top:7px}
 @media(max-width:700px){html body #detailedBulletin .db-slots{grid-template-columns:1fr}html body #detailedBulletin{grid-column:1/-1}}
+
 </style>
 <style id="petra-weather-news-css">
 html body #weatherNewsPanel{order:7;grid-column:1/-1}
@@ -1826,6 +1854,7 @@ html body #weatherNewsPanel .wn-title{font-size:.88rem;line-height:1.7;font-weig
 html body #weatherNewsPanel .wn-meta{font-size:.72rem;color:#9fc4ff}
 html body #weatherNewsPanel .wn-foot{margin-top:8px;font-size:.68rem;opacity:.6}
 @media(max-width:700px){html body #weatherNewsPanel .wn-items{grid-template-columns:1fr}}
+
 </style>
 
 </head>
@@ -2839,6 +2868,7 @@ body.dark-mode .gfs-live-badge, body.dark-mode .live-badge, body.dark-mode .badg
   background: #3b1720 !important; color: #fecaca !important; border-color: #fb7185 !important;
 }
 body.dark-mode .hourly-rain { background: #12324b !important; color: #bae6fd !important; }
+
 </style>
 
 
@@ -2884,6 +2914,7 @@ a:hover{color:#bae6fd}
 ::selection{background:#075985;color:#fff}
 @media(max-width:620px){.container{border-radius:18px!important}.panel,.weather-now-box,.early-warning-box,.social-footer-box{border-radius:15px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 
 
@@ -2903,6 +2934,7 @@ body .radar-frame-container,body #petraRainViewerPanel{color:#f8fafc!important}
 #petraRadarMap{background:#eaf1f3!important;isolation:isolate}
 #petraRadarRefresh:disabled{opacity:.65;cursor:wait}
 @media(max-width:620px){#petraRadarMap{height:320px!important;min-height:280px!important}}
+
 </style>
 
 <style id="petra-final-contrast-fix">
@@ -2917,6 +2949,7 @@ body .radar-frame-container,body #petraRainViewerPanel{color:#f8fafc!important}
 #petraLightningMapPanel h2, #petraLightningMapPanel p { color:#e2e8f0 !important; }
 /* Avoid low-contrast muted text throughout the site. */
 body .weather-details-text, body .w-item, body .hourly-item, body .alert-card, body .forecast-table, body .link-list a, body .notification-subscribe-panel { color:#e2e8f0; }
+
 </style>
 <style id="petra-new-sky-light-theme">
 /* New Petra Weather theme: clear sky / professional meteorological dashboard. Visual CSS only. */
@@ -3010,6 +3043,7 @@ a{color:#7dd3fc!important}a:hover{color:#bae6fd!important}
 #petraLightningMapPanel h2,#petraLightningMapPanel p{color:#d5e8f8!important}
 ::selection{background:#17658a;color:#fff}
 
+
 </style>
 
 
@@ -3030,6 +3064,7 @@ a{color:#7dd3fc!important}a:hover{color:#bae6fd!important}
 .psd-alert-links a{display:inline-block;background:#172b40;border:1px solid #3a506a;color:#9fe2ff!important;border-radius:8px;padding:7px 9px;font-size:.74rem;text-decoration:none}
 .psd-alert-footer{color:#aebfd0!important;font-size:.7rem;line-height:1.7;border-top:1px solid #344a62;padding-top:9px;margin-top:10px}
 @media(max-width:940px){.bulletin-warning-grid{grid-template-columns:minmax(0,1fr)!important}}
+
 </style>
 <style id="petra-final-dark-high-contrast-fix">
 :root{color-scheme:dark!important;--petra-bg:#070d16;--petra-card:#101a29;--petra-inner:#162337;--petra-border:#33465d;--petra-text:#f0f6ff;--petra-muted:#c2cfdf}
@@ -3079,6 +3114,7 @@ a{color:#7dd3fc!important}a:hover{color:#bae6fd!important}
 body [style*="background:#fff"],body [style*="background: #fff"],body [style*="background:#ffffff"],body [style*="background: #ffffff"],body [style*="background: white"],body [style*="background-color:#fff"],body [style*="background-color: #fff"]{background-color:#101a29!important;color:#edf6ff!important;border-color:#344a62!important}
 ::selection{background:#17658a;color:#fff}
 @media(max-width:620px){.container{border-radius:16px!important}.panel,.weather-now-box,.early-warning-box,.social-footer-box{border-radius:14px!important}#petraRadarMap{height:320px!important;min-height:280px!important}}
+
 </style>
 
 <style id="psd-compact">
@@ -3097,6 +3133,7 @@ html body #psdPublicSafetyAlerts .psd-c-tags{display:flex;flex-wrap:wrap;gap:4px
 html body #psdPublicSafetyAlerts .psd-c-tags span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:1px 8px;font-size:.68rem;font-weight:700}
 html body #psdPublicSafetyAlerts .psd-alert-links{margin-top:6px!important;gap:5px!important}
 html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;font-size:.68rem!important}
+
 </style>
 <script id="petra-psd-alerts-loader">
 (function(){
@@ -3147,6 +3184,7 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
 #psdPublicSafetyAlerts.warning-state-red .psd-alert-links a,#psdPublicSafetyAlerts.warning-state-green .psd-alert-links a{background:#0004!important;border-color:#ffffff88!important;color:#fff!important;font-weight:900!important}
 #officialCapWarning.warning-state-red .cap-live-badge{background:#fff!important;color:#991b1b!important}
 @media(prefers-reduced-motion:reduce){#officialCapWarning.warning-state-red,#psdPublicSafetyAlerts.warning-state-red.warning-state-red{animation:none!important}}
+
 </style>
 
 <style id="petra-reference-design-final">
@@ -3181,6 +3219,7 @@ a{color:#7ddcff!important}a:hover{color:#c3f1ff!important}
 .direct-link-btn{background:linear-gradient(135deg,#eaa34b,#c94d34)!important;color:#fff!important}
 @media(max-width:940px){.container{grid-template-columns:minmax(0,1fr)!important}.bulletin-warning-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:620px){#mainHeader{min-height:0!important;flex-wrap:wrap!important;justify-content:center!important;text-align:center!important;padding:20px 12px!important}#mainHeader .site-logo{width:66px!important;height:66px!important}#mainHeader>h1,#mainHeader>p,#mainHeader>.date-badge{width:100%!important;text-align:center!important}.bulletin-warning-grid{grid-template-columns:minmax(0,1fr)!important}.container{padding:9px!important;gap:10px!important}#officialCapWarning,#psdPublicSafetyAlerts{min-height:0!important}}
+
 </style>
 
 
@@ -3238,6 +3277,7 @@ header,#mainHeader{border-radius:0!important}
 #officialCapWarning.warning-state-red .cap-warning-status,#officialCapWarning.warning-state-green .cap-warning-status,#psdPublicSafetyAlerts.warning-state-red .psd-alert-status,#psdPublicSafetyAlerts.warning-state-green .psd-alert-status{background:#001b10aa!important;border:1px solid #ffffff66!important;color:#fff!important;font-weight:900!important}
 @keyframes petraWarningBlink{0%,100%{box-shadow:0 0 0 0 #ff334f33,0 8px 24px #0005;filter:brightness(1)}50%{box-shadow:0 0 0 4px #ff334f88,0 0 22px #ff334f66;filter:brightness(1.14)}}
 @media(prefers-reduced-motion:reduce){#officialCapWarning.warning-state-red,#psdPublicSafetyAlerts.warning-state-red{animation:none!important}}
+
 </style>
 
 \n<style id="petra-mobile-first-layout">
@@ -3280,6 +3320,7 @@ body{margin:0!important;overflow-x:hidden!important;}
 .cap-map-btn:hover{background:rgba(255,255,255,.2)}
 .cap-map-canvas{height:260px;border-radius:12px;overflow:hidden;margin-top:10px;background:#0b1626}
 .cap-map-note{margin:6px 0 0;font-size:.8rem;opacity:.85}
+
 </style>
 
 <script id="petra-location-manager">
@@ -3862,6 +3903,7 @@ html body #weatherNewsPanel .wn-items{display:grid!important;grid-template-colum
 html body #weatherNewsPanel .wn-live{font-size:.7rem!important;white-space:nowrap;border:1px solid #3989a7!important;background:#123b4c!important;color:#bdeeff!important;padding:4px 8px!important;border-radius:999px!important}
 html body #weatherNewsPanel .wn-status{background:#162337!important;border:1px solid #3a506a!important;border-radius:9px!important;padding:3px 8px!important;opacity:1!important}
 html body #weatherNewsPanel .wn-item{background:#162337!important;border:1px solid #3a506a!important;border-right:4px solid #38bdf8!important;border-radius:10px!important}
+
 </style>
 <style id="unified-bulletin-css">
 html body #detailedBulletin{order:1!important;grid-column:1/-1!important;grid-row:auto!important;padding:0!important;overflow:hidden!important;border-radius:18px!important;background:#0b1b2d!important;border:1px solid #1b4961!important;box-shadow:0 10px 30px #0006!important;align-self:start!important}
@@ -3891,8 +3933,10 @@ html body #detailedBulletin .live-data-meta{padding:0 16px 12px;font-size:.7rem;
 html body #psdPublicSafetyAlerts,html body #weatherNewsPanel{grid-column:1/-1!important;grid-row:auto!important}
 html body #psdPublicSafetyAlerts{order:6!important}html body #weatherNewsPanel{order:7!important}
 @media(max-width:560px){html body #detailedBulletin .ub-hero{padding:14px 12px 70px}html body #detailedBulletin .ub-reg .ub-t{font-size:1.1rem}html body #detailedBulletin .ub-reg .ub-c{font-size:.7rem}}
+
 </style>
-<style id="wn-compact">html body #weatherNewsPanel{padding:10px 12px!important}html body #weatherNewsPanel h2{font-size:1rem!important;margin:0 0 6px!important}html body #weatherNewsPanel .wn-status{font-size:.7rem!important;margin:0 0 6px!important}html body #weatherNewsPanel .wn-items{gap:6px!important}html body #weatherNewsPanel .wn-item{padding:7px 10px!important}html body #weatherNewsPanel .wn-title{font-size:.86rem!important;line-height:1.6!important;display:block}html body #weatherNewsPanel .wn-det{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:4px;background:#ffffff12;border:1px solid #ffffff22;border-radius:8px;padding:3px 8px;font-size:.7rem}html body #weatherNewsPanel .wn-det b{font-weight:700;opacity:.9}html body #weatherNewsPanel .wn-det em{font-style:normal;background:#43c8f526;border-radius:999px;padding:0 7px}</style>
+<style id="wn-compact">html body #weatherNewsPanel{padding:10px 12px!important}html body #weatherNewsPanel h2{font-size:1rem!important;margin:0 0 6px!important}html body #weatherNewsPanel .wn-status{font-size:.7rem!important;margin:0 0 6px!important}html body #weatherNewsPanel .wn-items{gap:6px!important}html body #weatherNewsPanel .wn-item{padding:7px 10px!important}html body #weatherNewsPanel .wn-title{font-size:.86rem!important;line-height:1.6!important;display:block}html body #weatherNewsPanel .wn-det{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:4px;background:#ffffff12;border:1px solid #ffffff22;border-radius:8px;padding:3px 8px;font-size:.7rem}html body #weatherNewsPanel .wn-det b{font-weight:700;opacity:.9}html body #weatherNewsPanel .wn-det em{font-style:normal;background:#43c8f526;border-radius:999px;padding:0 7px}
+</style>
 <script id="unified-bulletin-js">
 (function(){
  var box=document.getElementById('detailedBulletin'),wrap=document.getElementById('ubRegions');if(!box||!wrap)return;
@@ -4140,6 +4184,59 @@ html[data-theme="light"]:root .rf-chip{color:#075985!important;background:rgba(1
 /* ===== 5.2.0: مساحات لمس 44px لما تبقّى ===== */
 html:root #pwSection .pw-meta a{display:inline-flex;align-items:center;min-height:var(--h-control)}
 html:root .lp-ac button{min-height:var(--h-control)}
+
+/* ===== Petra Weather visual system refresh ===== */
+:root{--c-canvas:#08111e;--c-canvas-2:#0b1727;--c-surface:rgba(19,34,53,.94);--c-surface-2:rgba(13,26,43,.96);--c-edge:rgba(148,180,207,.18);--c-edge-2:rgba(148,180,207,.30);--c-action:#087da8;--c-action-2:#075c86;--shadow-card:0 18px 48px rgba(1,8,18,.25),inset 0 1px 0 rgba(255,255,255,.04)}
+html:root body{background:radial-gradient(ellipse at 50% -14%,rgba(15,116,158,.24),transparent 55%),linear-gradient(180deg,#08111e 0%,#0b1727 55%,#0a1422 100%)!important;background-attachment:fixed!important}
+html:root header{max-width:1320px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px 28px;border:1px solid rgba(210,179,139,.22);border-bottom:1px solid rgba(210,179,139,.32);border-radius:26px 26px 0 0;background:linear-gradient(180deg,rgba(4,12,22,.38),rgba(4,12,22,.78)),url('hero-petra.jpg') center 48%/cover!important;box-shadow:0 22px 55px rgba(0,0,0,.23),inset 0 -60px 70px -45px #08111e}
+html:root header:before{background:linear-gradient(110deg,rgba(4,12,22,.14),transparent 55%,rgba(4,12,22,.22))}
+html:root .site-logo{width:76px;height:76px;border:2px solid rgba(235,199,150,.9);box-shadow:0 10px 35px rgba(0,0,0,.36)}
+html:root #mainHeader h1{letter-spacing:0;text-shadow:0 3px 24px rgba(0,0,0,.62)}
+html:root #mainHeader p{max-width:42rem;color:#e5edf5!important;font-weight:500;text-wrap:balance}
+html:root .date-badge{padding:8px 16px;color:#f8fafc;background:rgba(7,18,31,.72)!important;border-color:rgba(226,232,240,.22)!important}
+html:root .container{max-width:1320px;background:rgba(8,17,30,.88);border-color:rgba(148,180,207,.12);padding:clamp(14px,2.4vw,30px);gap:18px;box-shadow:0 24px 65px rgba(0,0,0,.22)}
+html:root .panel,html:root .location-toolbar,html:root .early-warning-box,html:root .social-footer-box,html:root #detailedBulletin,html:root #psdPublicSafetyAlerts,html:root #weatherNewsPanel,html:root #weatherNotificationPanel,html:root #rainfallTotalsPanel,html:root #tenDayForecastPanel,html:root #windySatellitePanel,html:root #zoomEarthSatellitePanel,html:root #sat24StormPanel{padding:clamp(16px,2vw,24px);border-radius:20px!important;backdrop-filter:blur(16px) saturate(1.08);box-shadow:0 14px 38px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035)!important}
+html:root .panel h2,html:root .location-toolbar h2,html:root .early-warning-box h2{padding-bottom:12px;border-bottom-color:rgba(125,211,252,.22);gap:10px}
+html:root #currentWeatherSection{position:relative;overflow:hidden;padding:clamp(18px,3vw,32px);border-radius:22px!important;background:radial-gradient(440px 270px at 8% 0%,rgba(217,162,104,.16),transparent 68%),linear-gradient(135deg,#0d4261 0%,#102c47 48%,#14263b 100%)!important;border:1px solid rgba(125,211,252,.24)!important;box-shadow:0 20px 48px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08)!important}
+html:root #currentWeatherSection h3{font-size:var(--t-h2);color:#f6f8fb!important;margin-bottom:14px}
+html:root #currentWeatherSection .weather-details-text{background:rgba(5,19,33,.26);border-color:rgba(226,232,240,.13);color:#e7f0f6;padding:12px 15px}
+html:root #currentWeatherSection .weather-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+html:root #currentWeatherSection .weather-grid .w-item{display:flex;flex-direction:column;justify-content:center;min-height:94px;background:rgba(5,18,31,.23);border:1px solid rgba(226,232,240,.12);box-shadow:none;border-radius:15px;padding:14px 12px}
+html:root #currentWeatherSection .weather-grid .w-item:first-child{grid-column:span 2;grid-row:span 2;align-items:flex-start;text-align:right;min-height:200px;background:linear-gradient(145deg,rgba(12,115,159,.52),rgba(7,31,52,.55));border-color:rgba(125,211,252,.23)}
+html:root #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(3.8rem,9vw,6.5rem);line-height:1.05;letter-spacing:-.045em;color:#fff!important}
+html:root #currentWeatherSection .w-item span{font-size:.88rem;color:#bfd4e2!important}
+html:root #currentWeatherSection .w-item strong{font-size:1.15rem;color:#f7fbff!important}
+html:root #currentWeatherSection .weather-grid>.w-extras{grid-column:1/-1}
+html:root .location-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+html:root .location-toolbar .location-search-wrap{min-width:0}
+html:root .location-toolbar .location-status{grid-column:1/-1;margin:0}
+html:root .location-toolbar .jordan-places-panel{grid-column:1/-1}
+html:root .hourly-scroll{gap:12px;padding:8px 2px 14px;scroll-snap-type:x proximity}
+html:root .hourly-item{scroll-snap-align:start;min-width:94px;padding:14px 10px;border-radius:16px;background:rgba(7,20,34,.52);border-color:var(--c-edge)}
+html:root .rainfall-stats{gap:12px}
+html:root .rainfall-stat{min-height:150px;border-radius:18px;border:1px solid rgba(148,180,207,.16);box-shadow:none}
+html:root .rainfall-stat-24h{background:linear-gradient(145deg,rgba(8,106,144,.34),rgba(10,33,51,.62))!important}
+html:root .rainfall-stat-season{background:linear-gradient(145deg,rgba(210,145,64,.18),rgba(42,34,31,.34))!important}
+html:root .rainfall-stat-today{background:linear-gradient(145deg,rgba(44,111,91,.22),rgba(15,38,40,.42))!important}
+html:root .rf-card{background:rgba(5,17,29,.42);border-radius:17px}
+html:root .bulletin-warning-grid{gap:16px}
+html:root .ub-hero{border-radius:17px}
+html:root .alert-card{border-radius:16px}
+html:root footer{max-width:1320px;color:#aebdcb;background:rgba(8,17,30,.9);border-color:var(--c-edge);border-radius:0 0 22px 22px}
+html:root :is(button,a,input,select,textarea){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+html:root :is(button,a):focus-visible,html:root :is(input,select,textarea):focus-visible{outline:3px solid #68c9ef!important;outline-offset:3px!important}
+html[data-theme="light"]:root body{background:radial-gradient(ellipse at 50% -14%,rgba(37,133,171,.14),transparent 55%),linear-gradient(180deg,#eaf1f7,#e2ebf3)!important}
+html[data-theme="light"]:root .container{background:rgba(234,241,247,.82);border-color:rgba(15,38,60,.1)}
+html[data-theme="light"]:root #currentWeatherSection{background:linear-gradient(135deg,#d9eef6,#c8e1ed 50%,#d9e6ef)!important;border-color:rgba(7,89,133,.2)!important}
+html[data-theme="light"]:root #currentWeatherSection h3,html[data-theme="light"]:root #currentWeatherSection .weather-details-text,html[data-theme="light"]:root #currentWeatherSection .w-item strong{color:#10283d!important}
+html[data-theme="light"]:root #currentWeatherSection .weather-details-text{background:rgba(255,255,255,.55);border-color:rgba(15,38,60,.12)}
+html[data-theme="light"]:root #currentWeatherSection .weather-grid .w-item{background:rgba(255,255,255,.56);border-color:rgba(15,38,60,.1)}
+html[data-theme="light"]:root #currentWeatherSection .weather-grid .w-item:first-child{background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(204,230,239,.82))}
+html[data-theme="light"]:root #currentWeatherSection .w-item span{color:#425d70!important}
+html[data-theme="light"]:root .hourly-item,html[data-theme="light"]:root .rf-card{background:rgba(255,255,255,.7)}
+@media(max-width:700px){html:root header{min-height:260px;padding:24px 14px;border-radius:18px 18px 0 0}html:root .site-logo{width:66px;height:66px}html:root .container{padding:12px;gap:13px}html:root .location-toolbar{grid-template-columns:1fr}html:root .location-toolbar .location-status,html:root .location-toolbar .jordan-places-panel{grid-column:auto}html:root #currentWeatherSection .weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html:root #currentWeatherSection .weather-grid .w-item:first-child{grid-column:1/-1;grid-row:auto;min-height:170px;align-items:center;text-align:center}html:root #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(4rem,17vw,6rem)}html:root .rainfall-head{align-items:flex-start;gap:10px}html:root .rainfall-status{white-space:nowrap}}
+@media(max-width:380px){html:root .container{padding:9px}html:root .panel,html:root .location-toolbar,html:root .weather-now-box{padding:14px}html:root .rainfall-stats{grid-template-columns:1fr}html:root .rainfall-stat{min-height:118px}}
+@media(prefers-reduced-motion:reduce){html:root :is(button,a,input,select,textarea){transition:none!important}}
 </style>
 <script>(function(){var s=document.createElement('script');s.src='petra-warnings.js?v='+Math.floor(Date.now()/300000);document.body.appendChild(s);})();</script>
 </body></html>
