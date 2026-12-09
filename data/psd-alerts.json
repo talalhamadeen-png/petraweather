@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T07:58:00.583Z",
+ "updatedAt": "2026-12-09T23:15:52.881Z",
  "ok": true,
  "source": "psd.gov.jo",
  "items": [
@@ -9,20 +9,13 @@
    "summary": "",
    "date": "٠٨‏/١٢‏/٢٠٢٦، ٢٠:٣٣",
    "publishedAt": "2026-12-08T17:33:20.000Z"
-  },
-  {
-   "title": "مديرية الأمن العام تجدد تحذيراتها من الأحوال الجوية وتدعو لأخذ الاحتياطات اللازمة",
-   "url": "https://news.google.com/rss/articles/CBMiggVBVV95cUxQOHc2X0VweExVZFpaWG1HNHRpb09QOThBbGRtMzRGZDFQOUZpd0ZRX3VFZXVIblVoUTE5bkZvSS12eHdJd2tRWnJQWDBSZUtaSEtYVVNfZmxVRE5BQlZTeVRhWnNuenZrSjJ4M1FxOHFRQmJ2V2dPRmpRQ2ZSejQwemxucUpQM09QaFNiYm9Hak9TWEVlMFlOd0QwdldVdkU3MS1Kc01ad2tsVG4wV19hZVpJZlN3VFdWNXNlWlRINF8zWjU3ZDR6RG9jc0o4SVBiUVMyREVVT245amF3WUlId2dxT0JPcXhlbjZQQUFMczBRYTRoMDNXVWFEbXR6S3pScmNpYVEzMTJXbUp6cHlyZWVQQ3FhaE55WEtwemx2Z2JBRXJ5eVVLYjhhWVVUanFqYnBOTTNlOGpBQzVnajZrajZsRHdQSXNiSEQ5aTFGT2c1X2t0djR1ZHprZ28xSi1mQnVoYnF4M3VaZ2dmbV9BLTZacDRac25MVEhhcHZiM2RlWTEyX0c0eXRPUERjSllEai11aUgySVltbzZ0RGZNSXlveGRTaUtjVXF5bXpLS0tnUE1fMHJwN2FvOFJsMTVwTW16dDhCTXFuRVhIMHBkT3NRZnVoZmg3RmE4a2ttUlk1Mi1kTlVUWVpvRFFmdHNTM1NEMFZ0T052QkVvM3NZSXRGNktPa1JYYk9XaXdXREZhQ3FJRnAtU0dxRnNqYXN3SnBFNG9mRDk2UUlpMXQ5bndPbTB1Y0JrbzN1dWNHVmpBdFdzNlBDMDhqLU9TWGxjdGcwbks2a3o5WU1UVl9Yekdpb09oNjZtV2k3ZGhscmxvQ0tVaW1rRHdsdmVmLWxucEE?oc=5",
-   "summary": "",
-   "date": "٠٦‏/١٢‏/٢٠٢٦، ١٨:٢٦",
-   "publishedAt": "2026-12-06T15:26:59.000Z"
   }
  ],
  "debug": {
   "pages": [
    {
     "url": "news:\"الأمن العام\" الأحوال الجوية",
-    "items": 25
+    "items": 24
    },
    {
     "url": "news:\"الأمن العام\" حالة الطرق",
@@ -38,7 +31,7 @@
    },
    {
     "url": "news:\"مديرية الأمن العام\" سيول",
-    "items": 29
+    "items": 25
    },
    {
     "url": "news:\"الأمن العام\" إغلاق طريق الطقس",
@@ -46,11 +39,11 @@
    },
    {
     "url": "news:site:petra.gov.jo الأمن العام الطقس",
-    "items": 4
+    "items": 5
    }
   ],
-  "anchors": 75,
-  "matched": 56,
+  "anchors": 71,
+  "matched": 52,
   "errors": [
    "fetch failed",
    "fetch failed"
