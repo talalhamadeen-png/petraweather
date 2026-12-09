@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T23:32:33.489Z",
+ "updatedAt": "2026-12-09T07:58:00.583Z",
  "ok": true,
  "source": "psd.gov.jo",
  "items": [
@@ -16,34 +16,13 @@
    "summary": "",
    "date": "٠٦‏/١٢‏/٢٠٢٦، ١٨:٢٦",
    "publishedAt": "2026-12-06T15:26:59.000Z"
-  },
-  {
-   "title": "الأمن يحذّر من المنخفض الجوي: سيول وضباب وغبار وانزلاقات",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9FSnF5LUUyZUk2clI5S21aX1dDVUh0N2RIbVdvNjFwNG1KN1BNTC1pMG9YNlZZeTZ2elF2VE0yOWNuVDVLUXNNV29OTUE3Y0dDQm9Z?oc=5",
-   "summary": "",
-   "date": "٠٦‏/١٢‏/٢٠٢٦، ٠٩:٥٢",
-   "publishedAt": "2026-12-06T06:52:47.000Z"
-  },
-  {
-   "title": "الأمن العام يحذر من اشتداد المنخفض الجوي وتشكل السيول ويدعو المواطنين لأخذ أقصى درجات الحيطة والحذر",
-   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE54S0VaMHlhRS1oS3BNZGczYzA4c0NWS2xhdEl0Q3V0M19XT3RNM293MVN4c0p1RUNhWWs4Z2dPT2h0Q1lTeGc?oc=5",
-   "summary": "",
-   "date": "٠٦‏/١٢‏/٢٠٢٦، ٠٨:٤٣",
-   "publishedAt": "2026-12-06T05:43:06.000Z"
-  },
-  {
-   "title": "\"الأمن العام\": العثور على جثة الفتاة الثانية التي جرفتها السيول",
-   "url": "https://news.google.com/rss/articles/CBMi_gNBVV95cUxNa05KX3ZhLXVhOGJTal8wRVlKWDh3QWpLLWxmNVVNLVhhYk45M3J0bVIxQWFSZGtFM3QxTU1VcXZXMU41ZDlEb0x1S21vbXhUZDJCUVpYNU9QLVVaOXNkbnZsSWF5RktkMDVMNWxLTmdZZTlFLXo0VHVlRVhLTjVoc0M2bncyWUxXaWo3cVFSckV0YWl1N2M0MnBKQ1hzVG5xU3BRUVhxSGZFQ3Q4WGU0SnlFVTZfRnZIdXVldndXM294bW1ZS3BldXRvYVV6TmlhU3c0eEd0SUZMUlNGUS16WUU3ZFIzNjBWYXFVM29pSFVLUnkwTzA4XzY2c1NJR3FMRDYyekl3SUYwdmNjOUFmUnMxa1lOTFFRQ2FtSkgwZEZ6ckhNVG0tNEtja3U0ODZxbVZpZVlmYk1lOFVzRzV6el9xb001eUtIREhueGdLVGFTcEpVMXl0eWJPUHVXZGdNNW9RY0hsWHNmRUdXYmY5dDJ1QlJySmtZVGxGNlBLWFpZQkhndmowOGV0YjJBc1lhYUJPZ0ZMMi1CUXpkbVlLcWljRkNZRmZXMGxtVF80WEdYSFI2VHA3eXc0d0s1REEtZkxZV0NWU0pNMDJ1MWZuWTZNajU5ZnljUFJNQ2x6TDBHbER0VkRHQVl0ZnNjRGhNelF6STljRkgzazl5TVE?oc=5",
-   "summary": "",
-   "date": "٠٦‏/١٢‏/٢٠٢٦، ٠٦:٤٣",
-   "publishedAt": "2026-12-06T03:43:54.000Z"
   }
  ],
  "debug": {
   "pages": [
    {
     "url": "news:\"الأمن العام\" الأحوال الجوية",
-    "items": 24
+    "items": 25
    },
    {
     "url": "news:\"الأمن العام\" حالة الطرق",
@@ -63,14 +42,14 @@
    },
    {
     "url": "news:\"الأمن العام\" إغلاق طريق الطقس",
-    "items": 7
+    "items": 5
    },
    {
     "url": "news:site:petra.gov.jo الأمن العام الطقس",
     "items": 4
    }
   ],
-  "anchors": 76,
+  "anchors": 75,
   "matched": 56,
   "errors": [
    "fetch failed",
