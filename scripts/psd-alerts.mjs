@@ -85,9 +85,10 @@ async function main(){
   items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
   for(const k of Object.keys(state.seen)){if(now-state.seen[k]>14*864e5&&state.seen[k]!==0)delete state.seen[k]}
   const ok=debug.pages.length>0;
-  const out={updatedAt:new Date().toISOString(),ok,source:'psd.gov.jo',items:items.slice(0,12),debug};
-  fs.writeFileSync(outPath,JSON.stringify(out,null,1));fs.writeFileSync(statePath,JSON.stringify(state));
   console.log(JSON.stringify(debug),'items',items.length);
-  if(!ok){console.error('No PSD page could be fetched.');process.exit(1)}
+  if(!ok){console.error('No official PSD / Petra source could be fetched. Keeping the last successful data file unchanged.');process.exit(1)}
+  const out={updatedAt:new Date().toISOString(),ok,source:'مديرية الأمن العام / وكالة الأنباء الأردنية',items:items.slice(0,12),debug};
+  fs.writeFileSync(outPath,JSON.stringify(out,null,1));fs.writeFileSync(statePath,JSON.stringify(state));
+
 }
 main().catch(e=>{console.error(e);process.exit(1)});
