@@ -1672,3 +1672,78 @@ html:root body .early-warning-box .alert-card .hazard-source{
  display:block!important;margin-top:2px!important;color:#64748b!important;
  font-size:.68rem!important;line-height:1.4!important;text-align:center!important;
 }
+
+
+/* ===== Petra Weather: accessible typography + high contrast (2026-12) ===== */
+html:root body,
+html:root body :is(button,input,select,textarea){
+  font-family:"Tajawal",Tahoma,Arial,sans-serif!important;
+}
+html:root body{font-size:17px!important;line-height:1.75!important;color:#172b3a!important}
+html:root body #mainHeader h1{font-size:clamp(2rem,5vw,3.1rem)!important;font-weight:900!important;line-height:1.3!important}
+html:root body #mainHeader p{font-size:clamp(1.05rem,2.6vw,1.3rem)!important;font-weight:800!important;line-height:1.6!important}
+html:root body :is(.panel h2,.early-warning-box h2,.location-toolbar h2,.pw-view-heading h2,.gfs-panel h2,.gfs-section h2,.gfs-forecast-panel h2){
+  font-size:clamp(1.35rem,3.1vw,1.85rem)!important;font-weight:900!important;line-height:1.45!important;color:#142b40!important;
+}
+html:root body :is(.panel h3,.early-warning-box h3,.social-footer-box h3){
+  font-size:clamp(1.18rem,2.7vw,1.5rem)!important;font-weight:900!important;line-height:1.5!important;color:#142b40!important;
+}
+html:root body :is(.panel p,.panel li,.early-warning-box p,.early-warning-box li,.weather-details-text,.notification-intro,.notification-status){
+  color:#263d50!important;font-size:clamp(1rem,2.2vw,1.12rem)!important;font-weight:700!important;line-height:1.8!important;
+}
+html:root body .early-warning-box .alerts-grid{align-items:stretch!important}
+html:root body .early-warning-box .alert-card{
+  background:linear-gradient(145deg,#fff,#f4f8fb)!important;
+  color:#172b3a!important;border-color:#c7d6e1!important;
+  font-size:1rem!important;line-height:1.65!important;
+}
+html:root body .early-warning-box .alert-card .title{
+  color:#123b58!important;font-size:clamp(1.02rem,2.5vw,1.22rem)!important;
+  font-weight:900!important;line-height:1.45!important;
+}
+html:root body .early-warning-box .alert-card .status{
+  color:#075c3b!important;font-size:clamp(.9rem,2.2vw,1.04rem)!important;
+  font-weight:900!important;line-height:1.45!important;
+}
+html:root body .early-warning-box .alert-card.alert-active .status,
+html:root body .early-warning-box .alert-card.alert-watch .status{
+  color:#9f1239!important;background:#fff0f2!important;border-color:#d61f45!important;
+}
+html:root body .early-warning-box .alert-card .distance{
+  color:#243b50!important;font-size:clamp(.95rem,2.2vw,1.08rem)!important;
+  font-weight:800!important;line-height:1.65!important;
+}
+html:root body .early-warning-box .alert-card .time,
+html:root body .early-warning-box .alert-card .hazard-times,
+html:root body .early-warning-box .alert-card .hazard-times span,
+html:root body .early-warning-box .alert-card .hazard-times b{
+  color:#344b5e!important;font-size:.9rem!important;font-weight:700!important;line-height:1.6!important;
+}
+/* Hide only the small model/source attribution beneath each hazard card. */
+html:root body .early-warning-box .alert-card .hazard-source{display:none!important}
+html:root body .rainfall-stat :is(strong,.value,.rainfall-value){font-size:clamp(1.8rem,4vw,2.7rem)!important;font-weight:900!important;color:#102b43!important}
+html:root body .rainfall-stat :is(span,small,.rainfall-stat-label){font-size:1.02rem!important;font-weight:800!important;color:#263d50!important}
+html:root body .w-item span{font-size:.95rem!important;font-weight:800!important;color:#334b60!important}
+html:root body .w-item strong{font-size:clamp(1.1rem,2.5vw,1.35rem)!important;font-weight:900!important;color:#102f49!important}
+html:root body .forecast-table{font-size:1rem!important}
+html:root body .forecast-table th,html:root body .forecast-table td{font-weight:800!important}
+html:root body .gfs-live,html:root body .live-badge,html:root body .badge-live{font-size:.95rem!important;font-weight:900!important}
+html:root body :is(.pw-text,.bul-body,.bul-p,.bul-li,.bul-tx){font-weight:700!important;line-height:1.85!important}
+html:root body :is(.pw-title,.bul-title,.bul-h){font-weight:900!important}
+html:root body :is(.gfs-heading,.gfs-title,.gfs-forecast-title){font-size:clamp(1.25rem,3vw,1.7rem)!important;font-weight:900!important}
+html:root body :is(.link-list a,.direct-link-btn,.social-btn,.wo-btn){font-size:1rem!important;font-weight:900!important}
+html:root body :is(.panel,.early-warning-box,.location-toolbar,.social-footer-box){overflow-wrap:anywhere}
+html:root body .early-warning-box .alert-card :is(.title,.status,.distance,.time){min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){
+  html:root body{font-size:16px!important}
+  html:root body #mainHeader h1{font-size:clamp(1.8rem,7vw,2.35rem)!important}
+  html:root body :is(.panel h2,.early-warning-box h2,.location-toolbar h2,.pw-view-heading h2){font-size:clamp(1.28rem,5vw,1.55rem)!important}
+  html:root body .early-warning-box .alert-card .title{font-size:1rem!important}
+  html:root body .early-warning-box .alert-card .status{font-size:.9rem!important}
+  html:root body .early-warning-box .alert-card .distance{font-size:.92rem!important}
+  html:root body .early-warning-box .alert-card .time{font-size:.82rem!important}
+  html:root body .rainfall-stat :is(strong,.value,.rainfall-value){font-size:clamp(1.7rem,8vw,2.25rem)!important}
+}
+@media(min-width:900px){
+  html:root body{font-size:18px!important}
+}
