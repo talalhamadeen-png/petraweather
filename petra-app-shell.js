@@ -13,7 +13,7 @@
  function init(){
   const body=document.body,container=$('.container'),main=$('.container>main');
   if(!container||!main||$('#pwMobileNav'))return;
-  try{if(!localStorage.getItem('petraTheme'))document.documentElement.setAttribute('data-theme','light')}catch(e){}
+  document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('petraTheme','light')}catch(e){}
   assign('.bulletin-warning-grid','home alerts');
   assign('#weatherNotificationPanel','alerts');
   assign('#weatherNewsPanel','alerts');
