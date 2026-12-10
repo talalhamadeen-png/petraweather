@@ -18,6 +18,7 @@
   const bulletinGrid=$('.bulletin-warning-grid');if(bulletinGrid)bulletinGrid.classList.add('pw-bulletin-grid');
   // Start with a strict home-page default so unclassified legacy sections cannot leak into other tabs.
   Array.from(main.children).forEach(el=>{if(!el.classList.contains('pw-view-heading'))el.setAttribute('data-pw-views','home')});
+  const aside=$('.container>aside');if(aside)Array.from(aside.children).forEach(el=>el.setAttribute('data-pw-views','home'));
   const bulletin=$('.bulletin-warning-grid');
   if(bulletin)Array.from(bulletin.children).forEach(el=>el.setAttribute('data-pw-views','home'));
   assign('#detailedBulletin','home');
