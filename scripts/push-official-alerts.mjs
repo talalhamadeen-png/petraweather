@@ -27,7 +27,7 @@ for(const x of Array.isArray(psd.items)?psd.items:[]){
  candidates.push({key,title:'🚨 تنبيه من مديرية الأمن العام',body:String(x.title).slice(0,220),url:x.url||'https://www.psd.gov.jo/ar-jo/',at});
 }
 async function send(x){
- const payload={app_id:APP_ID,target_channel:'push',included_segments:['Subscribed Users'],
+ const payload={app_id:APP_ID,target_channel:'push',filters:[{field:'tag',key:'t_psd',relation:'=',value:'1'}],
   headings:{ar:x.title,en:x.title},contents:{ar:x.body,en:x.body},url:x.url,
   web_push_topic:x.key.slice(0,64),ttl:24*3600};
  if(DRY){console.log('[dry-run]',x.title,x.body);return true}
