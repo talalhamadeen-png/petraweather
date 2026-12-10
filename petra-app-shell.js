@@ -45,6 +45,8 @@
   Array.from(main.children).forEach(el=>{if(!el.classList.contains('pw-view-heading'))el.setAttribute('data-pw-views','home')});
   const aside=$('.container>aside');if(aside)Array.from(aside.children).forEach(el=>el.setAttribute('data-pw-views','home'));
   if(bulletin){bulletin.setAttribute('data-pw-views','home alerts');Array.from(bulletin.children).forEach(el=>el.setAttribute('data-pw-views','home'));}
+  // The safety-alert card lives inside the shared bulletin grid; override its home default.
+  assign('#psdPublicSafetyAlerts','alerts');
   assign('#detailedBulletin','home');assign('#psdPublicSafetyAlerts','alerts');assign('#weatherNewsPanel','alerts');
   assign('#officialCapWarning','alerts');assign('#officialWeatherWarnings','alerts');assign('#weatherAlertsPanel','alerts');
   assign('.notification-subscribe-panel','alerts');assign('.psd-alert-panel','alerts');assign('#weatherNotificationPanel','alerts');
