@@ -1840,3 +1840,36 @@ html:root body :is(.panel,.early-warning-box,#psdPublicSafetyAlerts,#weatherNews
  html:root body #detailedBulletin :is(.db-slot,.db-days li,.db-notes li){padding:12px!important}
  html:root body #detailedBulletin .db-slot p,html:root body #detailedBulletin .db-days p{font-size:1rem!important;line-height:1.8!important}
 }
+
+
+/* HARD OVERRIDE: forecast cards shown in the mobile screenshots */
+html body #detailedBulletin .db-body .db-slot,
+html body #detailedBulletin .db-body .db-days li,
+html body #detailedBulletin .db-body .db-notes li{
+  background:#102a40!important;background-image:none!important;
+  color:#ffffff!important;border:1px solid #42617a!important;
+}
+html body #detailedBulletin .db-body .db-slot *,
+html body #detailedBulletin .db-body .db-days li *,
+html body #detailedBulletin .db-body .db-notes li *{
+  color:#ffffff!important;opacity:1!important;text-shadow:none!important;
+  font-weight:800!important;
+}
+html body #detailedBulletin .db-body .db-slot .db-t{
+  color:#ffd08a!important;font-size:1.15rem!important;font-weight:900!important;
+}
+html body #detailedBulletin .db-body .db-slot p,
+html body #detailedBulletin .db-body .db-days li p{
+  color:#ffffff!important;font-size:1rem!important;line-height:1.85!important;
+}
+html body #detailedBulletin .db-body .db-h{
+  color:#123b58!important;font-size:clamp(1.55rem,4vw,2rem)!important;font-weight:900!important;
+}
+html body #hourlyForecast .hourly-item{
+  background:#102a40!important;color:#fff!important;border:1px solid #42617a!important;
+}
+html body #hourlyForecast .hourly-item *{
+  color:#fff!important;font-weight:900!important;text-shadow:none!important;
+}
+html body #hourlyForecast .hourly-item .hourly-temp{font-size:1.5rem!important}
+html body #hourlyForecast .hourly-item .hourly-rain{color:#d9efff!important}
