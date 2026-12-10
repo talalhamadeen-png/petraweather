@@ -2,9 +2,9 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="5.4.1">
+<meta name="site-version" content="5.5.0">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{var __t=localStorage.getItem("petraTheme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
@@ -1911,13 +1911,13 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 @media(max-width:380px){html:root body .container,html:root body #mainHeader{width:calc(100% - 14px)!important}html:root body .rainfall-stats{grid-template-columns:1fr!important}html:root body .rainfall-stat:last-child{grid-column:auto!important}}
 @media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
 </style>
-  <link rel="stylesheet" href="petra-app-shell.css?v=2">
+  <link rel="stylesheet" href="petra-app-shell.css?v=3">
 </head>
 <body>
 <header id="mainHeader">
 <img alt="شعار فريق طقس البتراء" class="site-logo" onerror="this.style.display='none'" src="logo-petra-weather.png"/>
 <h1>☆☆ ⛈️ فريق طقس البتراء ⛈️ ☆☆</h1>
-<p>تابع أحوال الطقس في اللواء والمناطق المجاورة أولاً بأول</p>
+<p>منصة الرصد الجوي الميداني للواء البترا · متابعة الطقس والأمطار والتنبيهات الرسمية لحظة بلحظة</p>
 <div class="date-badge" id="siteDateBadge">📅 جارٍ تحديث التاريخ...</div>
 </header>
 <div class="container">
@@ -1938,7 +1938,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 </section><section class="panel" id="weatherNewsPanel" aria-live="polite" aria-labelledby="wnTitle"><h2 id="wnTitle">📰 أخبار الطقس <span class="wn-live">مباشر</span></h2><div id="wnStatus" class="wn-status" role="status">جارٍ تحميل الأخبار…</div><div id="wnItems" class="wn-items"></div></section></div><section aria-labelledby="weatherNotificationTitle" class="panel notification-subscribe-panel" id="weatherNotificationPanel">
 <div class="notification-panel-head">
 <div><p class="notification-eyebrow">WEATHER ALERTS</p><h2 id="weatherNotificationTitle">🔔 الاشتراك بتنبيهات الطقس</h2>
-<p class="notification-intro">اختر أنواع التنبيهات التي تهمك وفعّل الإشعارات مرة واحدة: ستصلك كإشعارات المتصفح بحسب موقعك المختار (GPS أو البحث)، ويُفحص الطقس كل دقيقة أثناء فتح الموقع.</p></div>
+<p class="notification-intro">اختر تنبيهات الطقس والأمن العام التي تهمك. بعد السماح بالإشعارات ستصل التنبيهات الرسمية والجوية إلى جهازك عبر خدمة الدفع حتى عند إغلاق المتصفح، بحسب دعم الجهاز والمتصفح.</p></div>
 <span aria-hidden="true" class="notification-bell">🔔</span>
 </div>
 <div class="notification-options">
@@ -1951,6 +1951,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 <label><input checked="" id="notifyHeavyRain" type="checkbox"/> <span class="notify-icon" aria-hidden="true">🌧️</span>أمطار غزيرة</label>
 <label><input checked="" id="notifyFlood" type="checkbox"/> <span class="notify-icon" aria-hidden="true">🌊</span>احتمال السيول (مؤشر هطول تراكمي)</label>
 <label><input checked="" id="notifySnow" type="checkbox"/> <span class="notify-icon" aria-hidden="true">❄️</span>الثلوج والانجماد</label>
+<label><input checked="" id="notifyPSD" type="checkbox"/> <span class="notify-icon" aria-hidden="true">🚔</span>تنبيهات الأمن العام والطرق الرسمية</label>
 </div>
 <div class="notification-actions"><button class="notification-primary" id="enableWeatherNotifications" type="button">تفعيل الإشعارات الفورية</button><button class="notification-secondary" id="testWeatherNotification" type="button">تجربة الإشعار</button><button class="notification-secondary" hidden="" id="disableWeatherNotifications" type="button">إيقاف التنبيهات</button></div>
 <p aria-live="polite" class="notification-status" id="notificationStatus" role="status">التنبيهات غير مفعّلة. اضغط على زر التفعيل واسمح بالإشعارات من المتصفح.</p>
@@ -1981,7 +1982,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 </div>
 <div class="rainfall-stats">
 <article class="rainfall-stat rainfall-stat-24h">
-<span class="rainfall-stat-label">كمية الأمطار المسجلة اليوم</span>
+<span class="rainfall-stat-label">كمية الأمطار خلال آخر 24 ساعة</span>
 <div class="rainfall-value"><strong id="rain24hValue">--</strong><span>ملم</span></div>
 <small id="rain24hMeta">بانتظار بيانات الهطول</small>
 </article>
@@ -2644,8 +2645,8 @@ document.addEventListener('DOMContentLoaded', function(){
  'use strict';
  var C=window.PetraAlertsCore; if(!C)return;
  var KEY='petraWeatherNotificationSettingsV2', SENT='petraAlertsSentV2', $=function(id){return document.getElementById(id)};
- var IDS={rain:'notifyRain',storm:'notifyStorm',wind:'notifyWind',frost:'notifyFrost',fog:'notifyFog',dust:'notifyDust',heavyrain:'notifyHeavyRain',flood:'notifyFlood',snow:'notifySnow'};
- var defaults={enabled:false,rain:true,storm:true,wind:true,frost:true,fog:true,dust:true,heavyrain:true,flood:true,snow:true};
+ var IDS={rain:'notifyRain',storm:'notifyStorm',wind:'notifyWind',frost:'notifyFrost',fog:'notifyFog',dust:'notifyDust',heavyrain:'notifyHeavyRain',flood:'notifyFlood',snow:'notifySnow',psd:'notifyPSD'};
+ var defaults={enabled:false,rain:true,storm:true,wind:true,frost:true,fog:true,dust:true,heavyrain:true,flood:true,snow:true,psd:true};
  var settings=Object.assign({},defaults);
  try{settings=Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('petraWeatherNotificationSettingsV1')||'{}'))}catch(e){}
  var loc={name:'البترا – وادي موسى',lat:30.3225,lon:35.4733};
@@ -4279,5 +4280,6 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 <script id="weathermaster-inspired-feed-order">
 (function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
 </script>
-<script src="petra-app-shell.js?v=2" defer></script>
+<script src="petra-rainfall.js?v=2" defer></script>
+<script src="petra-app-shell.js?v=3" defer></script>
 </body></html>
