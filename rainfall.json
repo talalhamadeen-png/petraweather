@@ -16,6 +16,11 @@
       "mm": 32
     },
     {
+      "at": "2026-12-10T21:39",
+      "action": "season",
+      "mm": 32
+    },
+    {
       "at": "2026-12-10T21:38",
       "action": "manualDailyDelete",
       "date": "2026-12-05",
