@@ -2710,3 +2710,16 @@ html:root body #gfsLivePanel :is(.gfs-dashboard-note,.gfs-status-text,.gfs-cycle
 html:root body #gfsLivePanel a:not(.gfs-open-link){
  color:#8edcff!important;
 }
+
+
+/* Seasonal rainfall hero — white, bold, high-contrast typography */
+html:root body #rainfallTotalsPanel .rainfall-hero,
+html:root body #rainfallTotalsPanel .rainfall-hero :is(div,span,strong,b,p,small,label){
+ color:#fff!important;
+ font-weight:900!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero :is(.rainfall-hero-number strong,#seasonProgressHeroPercent,.rainfall-hero-number span,.rainfall-hero-label,#rainCumulativeMeta,.rainfall-hero-caption,.rainfall-hero-target,.rainfall-hero-target b){
+ color:#fff!important;
+ font-weight:900!important;
+ text-shadow:0 1px 5px rgba(0,20,35,.22)!important;
+}
