@@ -2081,3 +2081,63 @@ html:root body #gfsLivePanel .gfs-dashboard-link{
  html:root body #gfsLivePanel .gfs-run-status{font-size:.9rem!important}
 }
 @media(prefers-reduced-motion:reduce){html:root body #gfsLivePanel *{animation:none!important;transition:none!important}}
+
+
+/* GFS header layout hotfix: prevent inherited narrow/vertical text layout */
+html:root body #gfsLivePanel .gfs-dashboard-head{
+ display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+ align-items:center!important;justify-content:flex-start!important;gap:14px!important;
+ width:100%!important;min-width:0!important;min-height:0!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-head > .gfs-brand-icon{
+ display:flex!important;flex:0 0 76px!important;width:76px!important;height:76px!important;
+ order:0!important;writing-mode:horizontal-tb!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-head > .gfs-dashboard-heading{
+ display:block!important;position:static!important;flex:1 1 220px!important;
+ width:auto!important;min-width:0!important;max-width:none!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+ writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ word-break:normal!important;overflow-wrap:normal!important;white-space:normal!important;
+ direction:rtl!important;text-align:right!important;transform:none!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-kicker{
+ display:block!important;width:auto!important;max-width:100%!important;
+ writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;
+ letter-spacing:1px!important;line-height:1.5!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-heading h2,
+html:root body #gfsLivePanel .gfs-dashboard-heading p{
+ display:block!important;width:auto!important;max-width:100%!important;height:auto!important;
+ writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;
+ transform:none!important;letter-spacing:normal!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-head > .gfs-live-badge{
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+ width:auto!important;height:auto!important;max-width:100%!important;
+ writing-mode:horizontal-tb!important;white-space:nowrap!important;
+}
+html:root body #gfsLivePanel .gfs-cycle-grid{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ width:100%!important;min-width:0!important;clear:both!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-note,
+html:root body #gfsLivePanel .gfs-run-status,
+html:root body #gfsLivePanel .gfs-dashboard-link{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+}
+@media(max-width:600px){
+ html:root body #gfsLivePanel .gfs-dashboard-head{gap:10px!important;align-items:center!important}
+ html:root body #gfsLivePanel .gfs-dashboard-head > .gfs-brand-icon{
+  flex-basis:56px!important;width:56px!important;height:56px!important
+ }
+ html:root body #gfsLivePanel .gfs-dashboard-head > .gfs-dashboard-heading{
+  flex:1 1 calc(100% - 70px)!important;min-width:0!important
+ }
+ html:root body #gfsLivePanel .gfs-dashboard-head > .gfs-live-badge{
+  flex:0 0 auto!important;margin-inline-start:66px!important
+ }
+}
