@@ -1873,3 +1873,76 @@ html body #hourlyForecast .hourly-item *{
 }
 html body #hourlyForecast .hourly-item .hourly-temp{font-size:1.5rem!important}
 html body #hourlyForecast .hourly-item .hourly-rain{color:#d9efff!important}
+
+
+/* ===== Contrast correction based on latest mobile screenshot ===== */
+/* Dark official-alert panel: every text node must be light, including heading and alert title. */
+html:root body #psdPublicSafetyAlerts{
+  background:#102a40!important;color:#f8fbff!important;
+  border-color:#58738a!important;
+}
+html:root body #psdPublicSafetyAlerts h2,
+html:root body #psdPublicSafetyAlerts #psdAlertsTitle,
+html:root body #psdPublicSafetyAlerts #psdAlertsTitle *,
+html:root body #psdPublicSafetyAlerts .psd-alert-intro,
+html:root body #psdPublicSafetyAlerts .psd-alert-status,
+html:root body #psdPublicSafetyAlerts .psd-alert-items,
+html:root body #psdPublicSafetyAlerts .psd-alert-items p,
+html:root body #psdPublicSafetyAlerts .psd-alert-footer{
+  color:#ffffff!important;font-weight:900!important;text-shadow:none!important;opacity:1!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-alert-item,
+html:root body #psdPublicSafetyAlerts .psd-c{
+  background:#172f46!important;color:#ffffff!important;
+  border:1px solid #55738d!important;border-inline-end:5px solid #38bdf8!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-c *,
+html:root body #psdPublicSafetyAlerts .psd-c h3,
+html:root body #psdPublicSafetyAlerts .psd-c p,
+html:root body #psdPublicSafetyAlerts .psd-c-top,
+html:root body #psdPublicSafetyAlerts .psd-c-time,
+html:root body #psdPublicSafetyAlerts .psd-c-source{
+  color:#ffffff!important;font-weight:800!important;opacity:1!important;text-shadow:none!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-c-more{
+  color:#ffffff!important;background:#24506d!important;border:1px solid #83c5e8!important;
+  padding:5px 9px!important;border-radius:7px!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-c-tags span{
+  background:#34516a!important;color:#ffffff!important;border:1px solid #7894aa!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-alert-links a{
+  background:#24506d!important;color:#ffffff!important;border:1px solid #83c5e8!important;
+  font-size:.9rem!important;font-weight:900!important;
+}
+/* Keep light cards dark-text only, and dark cards light-text only. */
+html:root body .early-warning-box .alert-card{
+  background:#f7fbff!important;color:#17324a!important;
+}
+html:root body .early-warning-box .alert-card :is(.title,.distance,.time,.impact-time){
+  color:#17324a!important;opacity:1!important;text-shadow:none!important;font-weight:900!important;
+}
+html:root body .hourly-item.nighttime,
+html:root body .hourly-item.night-hour{
+  background:#102a40!important;color:#ffffff!important;
+}
+html:root body .hourly-item.nighttime *,
+html:root body .hourly-item.night-hour *{
+  color:#ffffff!important;opacity:1!important;text-shadow:none!important;font-weight:800!important;
+}
+/* All panel headings use a clear dark ink on light panels. */
+html:root body .panel:not(#psdPublicSafetyAlerts):not(#weatherNewsPanel) > h2,
+html:root body .panel:not(#psdPublicSafetyAlerts):not(#weatherNewsPanel) > h2 *{
+  color:#102b40!important;text-shadow:none!important;font-weight:900!important;
+}
+/* Avoid inherited low opacity making otherwise correct colors unreadable. */
+html:root body #psdPublicSafetyAlerts :is(h2,p,span,b,strong,a,small,div){
+  text-shadow:none!important;
+}
+@media(max-width:700px){
+ html:root body #psdPublicSafetyAlerts h2{font-size:clamp(1.35rem,5.8vw,1.7rem)!important;line-height:1.5!important}
+ html:root body #psdPublicSafetyAlerts .psd-c h3{font-size:1.02rem!important;line-height:1.75!important}
+ html:root body #psdPublicSafetyAlerts .psd-c p{font-size:.95rem!important;line-height:1.8!important}
+ html:root body #psdPublicSafetyAlerts .psd-c-time,
+ html:root body #psdPublicSafetyAlerts .psd-c-more{font-size:.85rem!important}
+}
