@@ -1104,3 +1104,67 @@ footer{max-width:1160px!important;margin:0 auto 24px!important;background:transp
  .rainfall-stats{grid-template-columns:minmax(0,1fr)!important}
  .rainfall-stat:last-child{grid-column:auto!important}
 }
+
+
+/* Typography upgrade: larger, bolder and clearer Arabic text across the site. */
+html:root body{
+  font-size:17px!important;
+  font-weight:650!important;
+  line-height:1.8!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+html:root body :is(p,li,label,small,.muted,.description,.weather-details-text,.location-status,.live-data-meta,.gfs-meta,.gfs-description,.psd-alert-status,.wn-status){
+  font-size:1rem!important;
+  font-weight:650!important;
+  line-height:1.85!important;
+}
+html:root body :is(h1,h2,h3,h4,h5,h6,.panel-title,.section-title){
+  font-weight:900!important;
+  line-height:1.45!important;
+  letter-spacing:0!important;
+}
+html:root body .container main>.panel h2,
+html:root body .container main>.early-warning-box h2,
+html:root body .container>aside>.panel h2{
+  font-size:clamp(1.2rem,2.2vw,1.45rem)!important;
+}
+html:root body :is(button,a.button,.location-toolbar button,.location-toolbar .gps-btn,.wo-btn,.gfs-open-link,.direct-link-btn){
+  font-size:1rem!important;
+  font-weight:850!important;
+}
+html:root body :is(input,select,textarea){
+  font-size:1rem!important;
+  font-weight:700!important;
+}
+html:root body :is(table,th,td,.forecast-table){
+  font-size:1rem!important;
+  font-weight:650!important;
+  line-height:1.7!important;
+}
+html:root body :is(.hourly-item,.rainfall-stat,.alert-card,.w-item){
+  font-weight:750!important;
+}
+html:root body #currentWeatherSection .w-item span,
+html:root body #currentWeatherSection .weather-grid .w-item:first-child span{
+  font-size:.98rem!important;
+  font-weight:800!important;
+}
+html:root body #currentWeatherSection .w-item strong{
+  font-weight:900!important;
+}
+html:root body #bulletinText{
+  font-size:1.12rem!important;
+  font-weight:750!important;
+  line-height:2!important;
+}
+@media(max-width:720px){
+  html:root body{font-size:16px!important;line-height:1.85!important}
+  html:root body :is(p,li,label,small,.muted,.description,.weather-details-text,.location-status,.live-data-meta,.gfs-meta,.gfs-description){
+    font-size:.98rem!important;
+    line-height:1.9!important;
+  }
+  html:root body :is(h2,h3,h4,.panel-title,.section-title){font-size:1.18rem!important;font-weight:900!important}
+  html:root body #mainHeader h1{font-size:1.35rem!important;font-weight:900!important}
+  html:root body #bulletinText{font-size:1.06rem!important;line-height:2!important}
+}
