@@ -10,7 +10,8 @@
 <script>try{var __t=localStorage.getItem("petraTheme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>فريق طقس البتراء - منصة الرصد الجوي الميداني</title>
+<title>فريق طقس البتراء | الرصد الجوي والأمطار والتنبيهات</title>
+<meta name="description" content="منصة فريق طقس البتراء للرصد الجوي الميداني في لواء البترا: حالة الطقس والتوقعات والرادار وتسجيلات الأمطار والتنبيهات الرسمية."/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
@@ -1911,12 +1912,12 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 @media(max-width:380px){html:root body .container,html:root body #mainHeader{width:calc(100% - 14px)!important}html:root body .rainfall-stats{grid-template-columns:1fr!important}html:root body .rainfall-stat:last-child{grid-column:auto!important}}
 @media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
 </style>
-  <link rel="stylesheet" href="petra-app-shell.css?v=3">
+  <link rel="stylesheet" href="petra-app-shell.css?v=4">
 </head>
 <body>
 <header id="mainHeader">
 <img alt="شعار فريق طقس البتراء" class="site-logo" onerror="this.style.display='none'" src="logo-petra-weather.png"/>
-<h1>☆☆ ⛈️ فريق طقس البتراء ⛈️ ☆☆</h1>
+<h1>فريق طقس البتراء</h1>
 <p>منصة الرصد الجوي الميداني للواء البترا · متابعة الطقس والأمطار والتنبيهات الرسمية لحظة بلحظة</p>
 <div class="date-badge" id="siteDateBadge">📅 جارٍ تحديث التاريخ...</div>
 </header>
@@ -4299,6 +4300,7 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 <script id="weathermaster-inspired-feed-order">
 (function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
 </script>
+<link rel="stylesheet" href="petra-app-shell.css?v=4">
 <script src="petra-rainfall.js?v=2" defer></script>
 <script src="petra-app-shell.js?v=3" defer></script>
 </body></html>
