@@ -1912,7 +1912,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 @media(max-width:380px){html:root body .container,html:root body #mainHeader{width:calc(100% - 14px)!important}html:root body .rainfall-stats{grid-template-columns:1fr!important}html:root body .rainfall-stat:last-child{grid-column:auto!important}}
 @media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
 </style>
-  <link rel="stylesheet" href="petra-app-shell.css?v=31">
+  <link rel="stylesheet" href="petra-app-shell.css?v=32">
 <style id="petra-requested-forecast-order">
 /* ترتيب الأقسام: توقعات الساعات القادمة ثم توقعات 10 أيام ثم سجل الأمطار */
 html body .container section:has(#hourlyForecast){order:3!important;grid-column:1/-1!important}
@@ -2056,15 +2056,32 @@ html body #rainfallTotalsPanel{order:5!important;grid-column:1/-1!important}
 <script src="open-rain-forecast.js?v=1" defer></script>
 </main>
 <aside>
-<section class="panel gfs-live-panel">
-<div class="gfs-live-card">
-<div aria-label="الشعار الأصلي لنموذج GFS – Global Forecast System" class="gfs-brand-icon gfs-original-logo"><img src="https://i.hizliresim.com/EXzBMs.png" alt="GFS – Global Forecast System" loading="lazy" decoding="async"></div>
-<div class="gfs-copy">
-<div class="gfs-title-row"><h2>توقعات الأمطار من GFS</h2><span class="gfs-live-badge"><i></i> مباشر</span></div>
-<span class="gfs-meta" id="gfsMeta">جاري حساب موعد التحديث...</span>
-<p class="gfs-description">خرائط النموذج العددي العالمي لتوقعات الهطول المطري</p>
-</div>
-<a aria-label="فتح خرائط توقعات الأمطار من GFS" class="gfs-open-link" href="https://www.meteociel.fr/modeles/gfse_cartes.php?ech=6&amp;code=code&amp;mode=2&amp;mode3h=0&amp;runpara=0&amp;carte=5" rel="noopener" target="_blank">عرض الخرائط <span aria-hidden="true">↗</span></a>
+<section class="panel gfs-live-panel" id="gfsLivePanel">
+<div class="gfs-live-card gfs-dashboard">
+  <div class="gfs-dashboard-head">
+    <div class="gfs-brand-icon gfs-original-logo" aria-label="شعار نموذج GFS الأصلي" role="img">
+      <img src="https://i.hizliresim.com/EXzBMs.png" alt="GFS – Global Forecast System" loading="lazy" decoding="async">
+    </div>
+    <div class="gfs-dashboard-heading">
+      <div class="gfs-dashboard-kicker">GLOBAL FORECAST SYSTEM</div>
+      <h2>مركز تحديثات النموذج الأمريكي</h2>
+      <p>متابعة دورات تشغيل النموذج العددي العالمي</p>
+    </div>
+    <span class="gfs-live-badge"><i></i> LIVE</span>
+  </div>
+  <div class="gfs-cycle-grid" dir="rtl">
+    <div class="gfs-cycle-cell"><span>آخر دورة تقديرية</span><strong id="gfsLastCycle">--Z</strong></div>
+    <div class="gfs-cycle-cell"><span>الدورة القادمة</span><strong id="gfsNextCycle">--Z</strong></div>
+    <div class="gfs-cycle-cell gfs-count-cell"><span>العد التنازلي</span><strong id="gfsCountdown" dir="ltr">--:--:--</strong></div>
+  </div>
+  <div class="gfs-run-status gfs-status-waiting" id="gfsRunStatus" role="status" aria-live="polite">
+    <span class="gfs-status-light"></span>
+    <span id="gfsRunStatusText">بانتظار موعد الدورة القادمة</span>
+  </div>
+  <p class="gfs-dashboard-note" id="gfsMeta">مواعيد التشغيل محسوبة وفق الجدول الدوري بتوقيت الأردن، وليست تأكيداً لوصول ملفات النموذج.</p>
+  <a aria-label="عرض خرائط توقعات نموذج GFS" class="gfs-open-link gfs-dashboard-link" href="https://www.meteociel.fr/modeles/gfse_cartes.php?ech=6&amp;code=code&amp;mode=2&amp;mode3h=0&amp;runpara=0&amp;carte=5" rel="noopener noreferrer" target="_blank">
+    عرض خرائط GFS <span aria-hidden="true">↗</span>
+  </a>
 </div>
 </section><section class="panel gfs-forecast-panel" id="zoomEarthSatellitePanel">
 <div class="gfs-forecast-header">
@@ -2094,7 +2111,26 @@ html body #rainfallTotalsPanel{order:5!important;grid-column:1/-1!important}
 function switchView(evt,viewId){const panel=evt.currentTarget.closest('.panel');panel.querySelectorAll('.radar-frame-container,.external-radar-card').forEach(el=>el.classList.remove('active'));panel.querySelectorAll('.wo-btn').forEach(el=>el.classList.remove('active'));document.getElementById(viewId).classList.add('active');evt.currentTarget.classList.add('active')}
 function jordanNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Amman'}))}
 function updateHeaderBackgroundByWeather(){const h=jordanNow().getHours(),header=document.getElementById('mainHeader');if(h>=5&&h<8)header.style.background='linear-gradient(135deg,#f2994a,#f2c94c)';else if(h>=8&&h<17)header.style.background='linear-gradient(135deg,#2b5876,#4e4376)';else if(h>=17&&h<19)header.style.background='linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)';else header.style.background='linear-gradient(135deg,#0f2027,#203a43,#2c5364)'}
-function updateGFSTimer(){const now=jordanNow(),mins=now.getHours()*60+now.getMinutes(),sec=now.getSeconds();const runs=[{release:7*60,name:'00Z',last:'18Z'},{release:13*60,name:'06Z',last:'00Z'},{release:19*60,name:'12Z',last:'06Z'},{release:25*60,name:'18Z',last:'12Z'}];let r=runs.find(x=>mins<x.release&&mins>=x.release-360);if(!r){r=mins<420?{release:420,name:'00Z',last:'18Z'}:runs[0]}let diff=r.release-mins;if(diff<0)diff+=1440;const el=document.getElementById('gfsMeta');if(el)el.innerHTML=`آخر دورة تقديرية (${r.last}) | التحديث القادم (${r.name}) خلال: <span class="gfs-timer">${Math.floor(diff/60)}س ${diff%60}د ${59-sec}ث</span>`}
+function updateGFSTimer(){
+ const now=jordanNow(),mins=now.getHours()*60+now.getMinutes(),sec=now.getSeconds();
+ const runs=[{release:7*60,name:'00Z',last:'18Z'},{release:13*60,name:'06Z',last:'00Z'},{release:19*60,name:'12Z',last:'06Z'},{release:25*60,name:'18Z',last:'12Z'}];
+ let r=runs.find(x=>mins<x.release&&mins>=x.release-360);
+ if(!r)r=mins<420?{release:420,name:'00Z',last:'18Z'}:runs[0];
+ let diff=r.release-mins;if(diff<0)diff+=1440;
+ const hh=Math.floor(diff/60),mm=diff%60,ss=59-sec;
+ const last=document.getElementById('gfsLastCycle'),next=document.getElementById('gfsNextCycle'),count=document.getElementById('gfsCountdown');
+ if(last)last.textContent=r.last;
+ if(next)next.textContent=r.name;
+ if(count)count.textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+ const status=document.getElementById('gfsRunStatus'),statusText=document.getElementById('gfsRunStatusText');
+ if(status&&statusText){
+   status.classList.remove('gfs-status-ready','gfs-status-error');
+   status.classList.add('gfs-status-waiting');
+   statusText.textContent='بانتظار موعد الدورة القادمة';
+ }
+ const meta=document.getElementById('gfsMeta');
+ if(meta)meta.textContent='المواعيد تقديرية وفق الجدول الدوري بتوقيت الأردن؛ لا تتوفر حالياً إشارة مباشرة تؤكد اكتمال تشغيل ملفات النموذج.';
+}
 
 function refreshAlertVisuals(){
   const inactivePattern=/(مستقر|آمن|آمنة|غير مفعل|غير مفعّل|لا صواعق قريبة|الأجواء صافية|ضمن المعدل|الوضع مستقر|مستقر وآمن)/i;
@@ -4212,7 +4248,7 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 <script id="weathermaster-inspired-feed-order">
 (function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
 </script>
-<link rel="stylesheet" href="petra-app-shell.css?v=31">
+<link rel="stylesheet" href="petra-app-shell.css?v=32">
 <script src="petra-rainfall.js?v=8" defer></script>
 <!-- App-shell tabs disabled: use the continuous WASM-inspired weather page layout. -->
 <script src="petra-current-rain.js?v=4" defer></script>
