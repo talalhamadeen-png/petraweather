@@ -2,6 +2,9 @@
    تستمع لحدث petra:rain الذي يطلقه حساب الأمطار في الصفحة، وتبني الرسوم بـ SVG بلا أي مكتبة. */
 (function () {
   'use strict';
+  /* منع تشغيل وحدة الرسوم أكثر من مرة إذا تكرر تحميل الملف أو حقنه. */
+  if (window.__petraRainfallInitialized) return;
+  window.__petraRainfallInitialized = true;
   var NS = 'http://www.w3.org/2000/svg', uid = 0, viz = null;
   function $(id) { return document.getElementById(id); }
   function num(n, d) { return Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: d == null ? 1 : d, maximumFractionDigits: d == null ? 1 : d }) : '--'; }
@@ -66,6 +69,7 @@
     var panel = $('rainfallTotalsPanel'); if (!panel) return null;
     if (viz && panel.contains(viz)) return viz;
     var stats = panel.querySelector('.rainfall-stats'); if (!stats) return null;
+    viz = panel.querySelector('.rf-viz'); if (viz) return viz;
     viz = el('div', 'rf-viz'); viz.setAttribute('aria-live', 'polite'); stats.insertAdjacentElement('afterend', viz); return viz;
   }
   function render(d) {
