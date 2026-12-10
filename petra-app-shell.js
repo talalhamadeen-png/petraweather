@@ -13,6 +13,7 @@
  function init(){
   const body=document.body,container=$('.container'),main=$('.container>main');
   if(!container||!main||$('#pwMobileNav'))return;
+  main.id='pwMainContent';main.setAttribute('role','tabpanel');
   document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('petraTheme','light')}catch(e){}
   assign('.bulletin-warning-grid','home alerts');
   assign('#weatherNotificationPanel','alerts');
@@ -36,13 +37,15 @@
   main.insertBefore(heading,main.firstChild);
   const nav=document.createElement('nav');nav.id='pwMobileNav';nav.setAttribute('aria-label','التنقل الرئيسي');nav.setAttribute('role','tablist');
   views.forEach((v,i)=>{
-   const b=document.createElement('button');b.type='button';b.className='pw-mobile-btn';b.dataset.view=v.id;b.setAttribute('role','tab');b.setAttribute('aria-label',v.label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+v.icon+'</svg><span>'+v.label+'</span>';
+   const b=document.createElement('button');b.type='button';b.className='pw-mobile-btn';b.id='pw-tab-'+v.id;b.dataset.view=v.id;b.setAttribute('role','tab');b.setAttribute('aria-controls','pwMainContent');b.setAttribute('aria-label',v.label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+v.icon+'</svg><span>'+v.label+'</span>';
    b.addEventListener('click',()=>setView(v.id));nav.appendChild(b);
   });
   document.body.appendChild(nav);
   function setView(id){
    const v=views.find(x=>x.id===id)||views[0];body.dataset.pwView=v.id;
-   $$('#pwMobileNav [data-view]').forEach(b=>{const active=b.dataset.view===v.id;b.setAttribute('aria-selected',active?'true':'false');if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+   $('#pwMobileNav [data-view]').forEach(b=>{const active=b.dataset.view===v.id;b.setAttribute('aria-selected',active?'true':'false');b.tabIndex=active?0:-1;if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+   main.setAttribute('aria-labelledby','pw-tab-'+v.id);
+   $('[data-pw-views]').forEach(el=>{const visible=(el.getAttribute('data-pw-views')||'').split(/\\s+/).includes(v.id);el.setAttribute('aria-hidden',visible?'false':'true')});
    const title=$('#pwViewTitle'),desc=$('#pwViewDesc');if(title)title.textContent=v.label;if(desc)desc.textContent=v.desc;
    try{sessionStorage.setItem('petraActiveView',v.id)}catch(e){}
    if(v.id==='radar')setTimeout(()=>window.dispatchEvent(new Event('resize')),180);
@@ -51,6 +54,7 @@
   }
   let initial='home';try{const saved=sessionStorage.getItem('petraActiveView');if(views.some(v=>v.id===saved))initial=saved}catch(e){}
   setView(initial);
+  nav.addEventListener('keydown',e=>{const current=views.findIndex(v=>v.id===body.dataset.pwView);let next=current;if(e.key==='ArrowRight')next=(current+1)%views.length;else if(e.key==='ArrowLeft')next=(current-1+views.length)%views.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=views.length-1;else return;e.preventDefault();setView(views[next].id);const target=nav.querySelector('[data-view="'+views[next].id+'"]');if(target)target.focus()});
   document.addEventListener('keydown',e=>{if(e.altKey&&e.key>='1'&&e.key<='5'){e.preventDefault();setView(views[Number(e.key)-1].id)}});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
