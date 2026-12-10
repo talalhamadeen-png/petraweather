@@ -54,11 +54,10 @@ function extract(html,base){
 }
 
 const GN_QUERIES=[
+ '"مديرية الأمن العام" (أمطار OR سيول OR ثلوج OR ضباب OR الطرق)',
+ 'site:petra.gov.jo "الأمن العام" (الطقس OR الطرق OR سيول)',
  'site:psd.gov.jo/ar-jo "الأمن العام" (طقس OR أمطار OR سيول OR ثلوج OR ضباب OR صقيع)',
- 'site:psd.gov.jo/ar-jo (إدارة السير OR الدوريات الخارجية) (إغلاق OR إغلاقات OR تحويلة OR طريق OR حالة الطرق)',
- '"مديرية الأمن العام" الأردن (حالة الطرق OR إغلاقات الطرق OR انقطاع الطرق OR تحويلات مرورية)',
- '"مديرية الأمن العام" الأردن (تحذير جوي OR أمطار OR سيول OR ضباب OR ثلوج OR صقيع)',
- 'site:petra.gov.jo "الأمن العام" (الطقس OR الطرق OR سيول OR إغلاقات OR ضباب)'
+ '"مديرية الأمن العام" الأردن (حالة الطرق OR إغلاقات الطرق OR تحويلات مرورية)'
 ];
 const GN_DOMAINS=['psd.gov.jo','petra.gov.jo','org.petra.gov.jo','pt1.petra.gov.jo'];
 const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\b[^>]*>([\s\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
