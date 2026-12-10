@@ -2296,91 +2296,94 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 <script id="rainfall-totals-logic">
 (function(){
-  'use strict';
-  /* كميات الأمطار: إدخال يدوي يومي فقط، والمجموع = الأساس الموسمي المعتمد + القراءات اليومية اليدوية اللاحقة،
-     والمقارنة مع المعدل الموسمي. الإعدادات في rainfall.json، والرسوم في petra-rainfall.js */
-  var DEFAULTS = {manualDaily:[],name:'لواء البترا',lat:30.32,lon:35.48,seasonStart:'2026-09-01',seasonAverageMm:172.4,baselineMm:17.0,baselineAt:'2026-12-04T10:13'};
-
-  var TZ = 'Asia/Amman', DAY = 86400;
-  var $ = function(id){ return document.getElementById(id); };
-  var cfg = null, cfgAt = 0, cfgSig = '';
-
-  function num(n, d){ return Number.isFinite(n) ? n.toLocaleString('en-US',{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d}) : '--'; }
-  function set(id, v){ var e = $(id); if (e) e.textContent = v; }
-  function stamp(){ return new Date().toLocaleString('ar-JO-u-nu-latn',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }
-  /* وقت عمّان بصيغة 2026-10-22T10:51 يتحوّل إلى ثوانٍ (UTC+3 ثابت منذ 2022) */
-  function ammanToSec(s){ var t = Date.parse(String(s).length === 16 ? s + ':00+03:00' : s); return Number.isFinite(t) ? t / 1000 : NaN; }
-  function dayKey(sec){ return new Date(sec * 1000).toLocaleDateString('en-CA',{timeZone:TZ}); }
-
-
-  function sigOf(c){ return JSON.stringify([c.manualDaily || [], c.baselineMm, c.baselineAt, c.seasonAverageMm]); }
-  async function loadConfig(force){
-    if (!force && cfg && Date.now() - cfgAt < 60 * 1000) return cfg;
-    var c = {}; try { var r = await fetch('rainfall.json?t=' + Date.now(), {cache:'no-store'}); if (r.ok) c = await r.json(); } catch(e) {}
-    cfg = Object.assign({}, DEFAULTS, c); cfgAt = Date.now(); cfgSig = sigOf(cfg); return cfg;
+ 'use strict';
+ var DEFAULTS={manualDaily:[],manual24hLog:[],name:'لواء البترا',lat:30.32,lon:35.48,seasonStart:'2026-09-01',seasonAverageMm:172.4,baselineMm:17,baselineAt:'2026-12-04T10:13'};
+ var TZ='Asia/Amman',DAY=86400,$=function(id){return document.getElementById(id)};
+ var cfg=null,cfgAt=0,cfgSig='';
+ function num(n,d){return Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d}):'--'}
+ function set(id,v){var e=$(id);if(e)e.textContent=v}
+ function stamp(){return new Date().toLocaleString('ar-JO-u-nu-latn',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}
+ function ammanToSec(s){var t=Date.parse(String(s||'').length===16?String(s)+':00+03:00':String(s||''));return Number.isFinite(t)?t/1000:NaN}
+ function dayKey(sec){return new Date(sec*1000).toLocaleDateString('en-CA',{timeZone:TZ})}
+ function validEntry(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(+x.mm)&&+x.mm>=0}
+ function sigOf(c){return JSON.stringify([c.manualDaily||[],c.manual24hLog||[],c.manual24h||null,c.baselineMm,c.baselineAt,c.seasonAverageMm])}
+ async function loadConfig(force){
+  if(!force&&cfg&&Date.now()-cfgAt<60000)return cfg;
+  var c={};try{var r=await fetch('rainfall.json?t='+Date.now(),{cache:'no-store'});if(r.ok)c=await r.json()}catch(e){}
+  cfg=Object.assign({},DEFAULTS,c);cfgAt=Date.now();cfgSig=sigOf(cfg);return cfg
+ }
+ function contribution(x,baseSec){
+  var at=ammanToSec(x.at),updated=ammanToSec(x.updatedAt||x.at),included=Number.isFinite(+x.baselineIncludedMm)?+x.baselineIncludedMm:0;
+  if(Number.isFinite(at)&&at>baseSec)return +x.mm-included;
+  if(Number.isFinite(updated)&&updated>baseSec)return +x.mm-included;
+  return 0;
+ }
+ function combineEntries(daily,h24){
+  var map={};
+  h24.forEach(function(x){if(validEntry(x))map[x.date]=Object.assign({},x,{source:'24h'})});
+  daily.forEach(function(x){if(validEntry(x))map[x.date]=Object.assign({},x,{source:'daily'})});
+  return Object.keys(map).sort().map(function(k){return map[k]});
+ }
+ async function refreshRainfall(){
+  var c=await loadConfig(),nowSec=Math.floor(Date.now()/1000),base=ammanToSec(c.baselineAt);
+  if(!Number.isFinite(base))base=ammanToSec(String(c.seasonStart||'')+'T00:00');
+  var baseDay=Number.isFinite(base)?dayKey(base):String(c.seasonStart||'').slice(0,10);
+  var today=dayKey(nowSec),avg=Number.isFinite(+c.seasonAverageMm)?+c.seasonAverageMm:0;
+  try{
+   var daily=(Array.isArray(c.manualDaily)?c.manualDaily:[]).filter(validEntry);
+   var h24=(Array.isArray(c.manual24hLog)?c.manual24hLog:[]).filter(validEntry);
+   var combined=combineEntries(daily,h24),added=combined.reduce(function(sum,x){return sum+contribution(x,base)},0);
+   var baseline=Number.isFinite(+c.baselineMm)?+c.baselineMm:0,cumulative=baseline+added;
+   var byDate={};combined.forEach(function(x){byDate[x.date]=x});
+   var latest24=h24.slice().sort(function(a,b){return ammanToSec(b.updatedAt||b.at)-ammanToSec(a.updatedAt||a.at)})[0]||null;
+   if(latest24){var t24=ammanToSec(latest24.updatedAt||latest24.at);if(!Number.isFinite(t24)||nowSec-t24>DAY)latest24=null}
+   set('rain24hValue',latest24?num(+latest24.mm):'--');
+   set('rain24hMeta',latest24?'قراءة يدوية لآخر 24 ساعة · '+(latest24.updatedAt||latest24.at||''):'لا توجد قراءة يدوية خلال آخر 24 ساعة');
+   var since7=dayKey(nowSec-6*DAY),last7=[];
+   for(var i=6;i>=0;i--){var d=dayKey(nowSec-i*DAY),x=byDate[d];last7.push({d:d,mm:x?+x.mm:0})}
+   var last7Total=last7.reduce(function(s,x){return s+x.mm},0);
+   var monthKey=today.slice(0,7),monthEntries=combined.filter(function(x){return x.date.slice(0,7)===monthKey});
+   var monthTotal=monthEntries.reduce(function(s,x){return s+(+x.mm)},0);
+   var monthChart=monthEntries.slice(-15);
+   if(!monthChart.length)monthChart=[{d:today,mm:0}];
+   var since14=dayKey(nowSec-13*DAY),last14=combined.filter(function(x){return x.date>=since14&&x.date<=today}).map(function(x){return {d:x.date,mm:+x.mm}});
+   var curve=[{d:baseDay||today,cum:baseline}],run=baseline;
+   combined.slice().sort(function(a,b){return ammanToSec(a.updatedAt||a.at)-ammanToSec(b.updatedAt||b.at)}).forEach(function(x){
+    var add=contribution(x,base);if(add!==0){run+=add;curve.push({d:x.date,cum:run})}
+   });
+   var pct=avg>0?cumulative/avg*100:0,remain=Math.max(0,avg-cumulative);
+   set('rainWeekValue',num(last7Total));set('rainWeekMeta','آخر 7 أيام · '+last7.filter(function(x){return x.mm>0}).length+' أيام مسجلة');
+   set('rainMonthValue',num(monthTotal));set('rainMonthMeta',''+monthKey+' · '+monthEntries.length+' قراءات معتمدة');
+   set('rainCumulativeValue',num(cumulative));
+   set('rainCumulativeMeta',num(baseline)+' ملم أساس معتمد + '+num(added)+' ملم من الإدخالات اليدوية بعد الاعتماد');
+   set('rainSeasonValue',num(avg));set('rainSeasonMeta','المعدل الموسمي المعتمد · المتبقي للوصول إليه '+num(remain)+' ملم');
+   set('seasonProgressPercent',num(pct)+'%');set('seasonProgressCurrent',num(cumulative)+' ملم');set('seasonProgressRemaining',num(remain)+' ملم');
+   var fill=$('seasonProgressFill');if(fill)fill.style.width=Math.min(100,pct).toFixed(2)+'%';
+   var track=document.querySelector('.season-progress-track');if(track){track.setAttribute('aria-valuenow',cumulative.toFixed(1));track.setAttribute('aria-valuemax',String(avg))}
+   var hd=document.querySelector('.season-progress-heading span');if(hd)hd.innerHTML='<b id="seasonProgressPercent">'+num(pct)+'%</b> من معدل '+num(avg)+' ملم';
+   var lbl=document.querySelectorAll('.season-progress-labels span');if(lbl[0])lbl[0].innerHTML='المتراكم: <strong>'+num(cumulative)+' ملم</strong>';if(lbl[1])lbl[1].innerHTML='المتبقي: <strong>'+num(remain)+' ملم</strong>';if(lbl[2])lbl[2].innerHTML='المعدل: <strong>'+num(avg)+' ملم</strong>';
+   set('rainfallUpdatedAt',stamp());set('rainfallDataSource','المصدر: سجل القراءات المطرية اليدوي · لا تُستخدم تقديرات النماذج');
+   var note=document.querySelector('.rainfall-note');if(note)note.textContent='المجموع التراكمي = الأساس الموسمي المعتمد + الإدخالات اليدوية اللاحقة. عند وجود قراءة يومية وقراءة 24 ساعة للتاريخ نفسه، تُعتمد اليومية مرة واحدة في إجماليات الفترات لتجنّب التكرار.';
+   var detail={ok:true,name:c.name||'لواء البترا',refName:c.name||'لواء البترا',r24:latest24?+latest24.mm:0,r24Est:latest24?+latest24.mm:0,manual:latest24,todayMm:latest24?+latest24.mm:0,todayRecorded:!!latest24,cum:cumulative,added:added,avg:avg,pct:pct,remain:remain,baselineMm:baseline,baselineAt:c.baselineAt,baseLabel:baseDay||today,last7:last7,last7Total:last7Total,monthTotal:monthTotal,monthDaily:monthChart,last14:last14,curve:curve,now:nowSec};
+   window.PetraRain=detail;window.__petraRainLast=detail;document.dispatchEvent(new CustomEvent('petra:rain',{detail:detail}));
+  }catch(e){
+   set('rain24hValue','--');set('rain24hMeta','تعذّر قراءة سجل الأمطار اليدوي');set('rainfallUpdatedAt','فشل تحديث السجل');
+   document.dispatchEvent(new CustomEvent('petra:rain',{detail:{ok:false}}));
   }
-  async function refreshRainfall(){
-    var c=await loadConfig(), nowSec=Math.floor(Date.now()/1000), base=ammanToSec(c.baselineAt);
-    var baseDay=Number.isFinite(base)?dayKey(base):String(c.seasonStart||'').slice(0,10);
-    var today=dayKey(nowSec), avg=Number.isFinite(+c.seasonAverageMm)?+c.seasonAverageMm:0;
-    try{
-      var readings=(Array.isArray(c.manualDaily)?c.manualDaily:[]).filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(+x.mm)&&+x.mm>=0;}).map(function(x){return {d:x.date,mm:+x.mm,at:x.at||'',updatedAt:x.updatedAt||'',visibleDays:x.visibleDays};}).sort(function(a,b){return a.d.localeCompare(b.d);});
-      function isRainVisible(x){if(x.visibleDays===undefined||+x.visibleDays===0)return true;var start=ammanToSec(x.updatedAt||x.at||x.d+'T23:59');return Number.isFinite(start)&&nowSec<start+(+x.visibleDays)*DAY;}
-      var visibleReadings=readings.filter(isRainVisible), dailyMap={}; visibleReadings.forEach(function(x){dailyMap[x.d]=x.mm;});
-      var baseAt=String(c.baselineAt||''), added=readings.reduce(function(s,x){return s+(x.d>baseDay||(x.d===baseDay&&x.at>baseAt)?x.mm:0);},0);
-      var cumulative=(Number.isFinite(+c.baselineMm)?+c.baselineMm:0)+added;
-      var todayHas=Object.prototype.hasOwnProperty.call(dailyMap,today), todayMm=todayHas?dailyMap[today]:0;
-      var since=dayKey(nowSec-13*DAY), last14=visibleReadings.filter(function(x){return x.d>=since&&x.d<=today;}).map(function(x){return {d:x.d,mm:x.mm};});
-      var curve=[{d:baseDay||today,cum:Number.isFinite(+c.baselineMm)?+c.baselineMm:0}], run=curve[0].cum;
-      readings.forEach(function(x){if((x.d>baseDay||(x.d===baseDay&&x.at>baseAt))&&x.d<=today){run+=x.mm;curve.push({d:x.d,cum:run});}});
-      var pct=avg>0?cumulative/avg*100:0, remain=Math.max(0,avg-cumulative);
-      var baseLabel=baseDay||today, latest=todayHas?{mm:todayMm,date:today}:null;
-      set('rain24hValue',todayHas?num(todayMm):'--');
-      set('rain24hMeta',todayHas?'قراءة يدوية مسجلة لهذا اليوم · '+today:'لا توجد قراءة يدوية مسجلة لهذا اليوم');
-      set('rainCumulativeValue',num(cumulative)); set('rainCumulativeMeta',num(c.baselineMm)+' ملم أساس معتمد حتى '+baseLabel+' + '+num(added)+' ملم من القراءات اليومية اليدوية اللاحقة');
-      set('rainSeasonValue',num(avg)); set('rainSeasonMeta','المعدل الموسمي المعتمد · المتبقي للوصول إليه '+num(remain)+' ملم');
-      set('seasonProgressPercent',num(pct)+'%'); set('seasonProgressCurrent',num(cumulative)+' ملم'); set('seasonProgressRemaining',num(remain)+' ملم');
-      var fill=$('seasonProgressFill'); if(fill) fill.style.width=Math.min(100,pct).toFixed(2)+'%';
-      var track=document.querySelector('.season-progress-track'); if(track){track.setAttribute('aria-valuenow',cumulative.toFixed(1));track.setAttribute('aria-valuemax',String(avg));}
-      var hd=document.querySelector('.season-progress-heading span'); if(hd) hd.innerHTML='<b id="seasonProgressPercent">'+num(pct)+'%</b> من معدل '+num(avg)+' ملم';
-      var lbl=document.querySelectorAll('.season-progress-labels span'); if(lbl[2]) lbl[2].innerHTML='المعدل: <strong>'+num(avg)+' ملم</strong>';
-      set('rainfallUpdatedAt',stamp()); set('rainfallDataSource','المصدر: سجل القراءات المطرية اليدوي · لا تُستخدم تقديرات النماذج');
-      var note=document.querySelector('.rainfall-note'); if(note) note.textContent='تُعرض كميات الأمطار من القراءات اليدوية فقط. المجموع التراكمي = الأساس الموسمي المعتمد حتى '+baseLabel+' + مجموع القراءات اليومية المسجلة بعده. الأيام التي لم تُسجّل لها قراءة لا تُحسب ضمن المجموع.';
-      var detail={ok:true,name:c.name||'لواء البترا',refName:c.name||'لواء البترا',r24:todayMm,r24Est:todayMm,manual:latest,hours24:[],todayMm:todayMm,todayRecorded:todayHas,cum:cumulative,added:added,avg:avg,pct:pct,remain:remain,baselineMm:Number.isFinite(+c.baselineMm)?+c.baselineMm:0,baselineAt:c.baselineAt,baseLabel:baseLabel,last14:last14,curve:curve,now:nowSec};
-      window.PetraRain=detail; window.__petraRainLast=detail; document.dispatchEvent(new CustomEvent('petra:rain',{detail:detail}));
-    }catch(e){set('rain24hValue','--');set('rain24hMeta','تعذّر قراءة سجل الأمطار اليدوي');set('rainfallUpdatedAt','فشل تحديث السجل');document.dispatchEvent(new CustomEvent('petra:rain',{detail:{ok:false}}));}
-  }  window.refreshRainfallTotals = refreshRainfall;
-  document.addEventListener('DOMContentLoaded', function(){
-    refreshRainfall();
-    setInterval(refreshRainfall, 15 * 60 * 1000);
-    setInterval(async function(){ if (document.hidden) return; var old = cfgSig; await loadConfig(true); if (cfgSig !== old) refreshRainfall(); }, 3 * 60 * 1000);
-    document.addEventListener('visibilitychange', function(){ if (!document.hidden) refreshRainfall(); });
-    window.addEventListener('weatherLocationChanged', function(ev){ if (ev && ev.detail && Number.isFinite(Number(ev.detail.lat)) && Number.isFinite(Number(ev.detail.lon))) { window.__petraRainfallSelectedLocation = {lat:Number(ev.detail.lat),lon:Number(ev.detail.lon),name:ev.detail.name||'الموقع المختار'}; } refreshRainfall(); });
-    window.addEventListener('locationSelected', refreshRainfall);
-    var searchBtn = $('searchLocationBtn'), gpsBtn = $('gpsLocationBtn'), select = $('locationResults');
-    [searchBtn, gpsBtn, select].forEach(function(el){ if (el) { el.addEventListener('click', function(){ setTimeout(refreshRainfall, 1200); }); el.addEventListener('change', function(){ setTimeout(refreshRainfall, 1200); }); } });
-  });
+ }
+ window.refreshRainfallTotals=refreshRainfall;
+ document.addEventListener('DOMContentLoaded',function(){
+  refreshRainfall();setInterval(refreshRainfall,15*60*1000);
+  setInterval(async function(){if(document.hidden)return;var old=cfgSig;await loadConfig(true);if(cfgSig!==old)refreshRainfall()},3*60*1000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshRainfall()});
+  window.addEventListener('weatherLocationChanged',function(ev){if(ev&&ev.detail&&Number.isFinite(Number(ev.detail.lat))&&Number.isFinite(Number(ev.detail.lon)))window.__petraRainfallSelectedLocation={lat:Number(ev.detail.lat),lon:Number(ev.detail.lon),name:ev.detail.name||'الموقع المختار'};refreshRainfall()});
+  window.addEventListener('locationSelected',refreshRainfall);
+  var searchBtn=$('searchLocationBtn'),gpsBtn=$('gpsLocationBtn'),select=$('locationResults');
+  [searchBtn,gpsBtn,select].forEach(function(el){if(el){el.addEventListener('click',function(){setTimeout(refreshRainfall,1200)});el.addEventListener('change',function(){setTimeout(refreshRainfall,1200)})}});
+ });
 })();
+</script>
 
-</script>
-<script id="season-progress-calculation">
-(function(){
-  const accumulated = 17.0;
-  const target = 172.4;
-  const remaining = Math.max(0, target - accumulated);
-  const percent = Math.min(100, accumulated / target * 100);
-  const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
-  document.addEventListener('DOMContentLoaded', function(){
-    setText('seasonProgressPercent', percent.toLocaleString('ar-JO',{maximumFractionDigits:1})+'%');
-    setText('seasonProgressCurrent', accumulated.toFixed(1)+' ملم');
-    setText('seasonProgressRemaining', remaining.toFixed(1)+' ملم');
-    const fill = document.getElementById('seasonProgressFill');
-    if(fill) fill.style.width = percent+'%';
-    const track = document.querySelector('.season-progress-track');
-    if(track) track.setAttribute('aria-valuenow', String(accumulated));
-  });
-})();
-</script>
 <script id="english-digit-normalizer">
 (function(){
   const digitMap = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
