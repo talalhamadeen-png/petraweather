@@ -646,3 +646,14 @@ html:root body #petraCurrentRainPanel:before{content:"";position:absolute;inset:
 #petraCurrentRainPanel .pcr-refresh{display:block;margin:12px auto 0;padding:9px 16px;border:1px solid #8fd4f2;border-radius:12px;background:#d8f2ff;color:#096f9b;font:inherit;font-size:.8rem;font-weight:900;cursor:pointer}
 #petraCurrentRainPanel .pcr-refresh:disabled{opacity:.55;cursor:wait}
 @media(max-width:560px){#petraCurrentRainPanel .pcr-main{grid-template-columns:1fr}#petraCurrentRainPanel .pcr-rate,#petraCurrentRainPanel .pcr-status{min-height:112px}#petraCurrentRainPanel .pcr-metrics{gap:6px}#petraCurrentRainPanel .pcr-metrics article span{font-size:.68rem}#petraCurrentRainPanel .pcr-metrics article strong{font-size:.82rem}}
+
+/* Final rainfall chart palette override — keep all rainfall data graphics orange. */
+html:root body #rainfallTotalsPanel .rf-bar,
+html:root body #rainfallTotalsPanel .rf-bar.z,
+html:root body #rainfallTotalsPanel .rf-bar.hi,
+html:root body #rainfallTotalsPanel .rf-bar:not(.z){fill:#f28c28!important}
+html:root body #rainfallTotalsPanel .rf-line{stroke:#f28c28!important}
+html:root body #rainfallTotalsPanel .rf-ring,
+html:root body #rainfallTotalsPanel .rf-ring.over{stroke:#f28c28!important}
+html:root body #rainfallTotalsPanel .rf-dot0,
+html:root body #rainfallTotalsPanel .rf-dot1{fill:#f28c28!important}
