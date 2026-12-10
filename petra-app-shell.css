@@ -1662,3 +1662,13 @@ html:root body .early-warning-box .alert-card .hazard-times b{
  html:root body .early-warning-box .alert-card{padding:9px 6px!important}
 }
 @media(prefers-reduced-motion:reduce){html:root body .early-warning-box .alert-card.alert-active .status:before,html:root body .early-warning-box .alert-card.alert-watch .status:before{animation:none!important}}
+
+/* Mobile hazard cards: keep the original readable two-column card width. */
+@media(max-width:600px){
+ html:root body .early-warning-box .alerts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ html:root body .early-warning-box .alert-card{padding:10px 8px!important}
+}
+html:root body .early-warning-box .alert-card .hazard-source{
+ display:block!important;margin-top:2px!important;color:#64748b!important;
+ font-size:.68rem!important;line-height:1.4!important;text-align:center!important;
+}
