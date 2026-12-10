@@ -402,3 +402,93 @@ body[data-pw-view="rainfall"] #rainfallTotalsPanel{display:block!important;width
  #pwMobileNav .pw-mobile-btn{min-height:41px!important;height:41px!important;font-size:9px!important}
  #pwMobileNav .pw-mobile-btn svg{width:16px!important;height:16px!important}
 }
+
+
+/* Current weather redesign: large live icon above equal orange metric tiles. */
+html:root body #currentWeatherSection{
+ position:relative!important;
+ isolation:isolate!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-areas:"ttl" "stage" "sum" "grid" "meta" "pray"!important;
+ gap:13px!important;
+ padding:18px!important;
+ overflow:hidden!important;
+ border-radius:24px!important;
+ border:1px solid rgba(255,255,255,.55)!important;
+ background:linear-gradient(145deg,var(--sky1,#607d98),var(--sky2,#a8c5d8))!important;
+ box-shadow:0 14px 34px rgba(20,45,65,.16)!important;
+}
+html:root body #currentWeatherSection:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle at 80% 8%,var(--tint,rgba(255,255,255,.2)),transparent 42%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(4,18,35,.14));
+}
+html:root body #currentWeatherSection>h3{grid-area:ttl!important;color:#fff!important;font-size:1.05rem!important;font-weight:900!important;text-shadow:0 2px 8px rgba(0,0,0,.25)!important}
+html:root body #currentWeatherSection>.wx-stage{
+ grid-area:stage!important;justify-self:center!important;
+ width:min(100%,260px)!important;height:190px!important;min-height:190px!important;
+ border-radius:24px!important;background:radial-gradient(circle at 50% 45%,var(--halo,rgba(255,220,120,.34)),transparent 70%),rgba(255,255,255,.12)!important;
+ border:1px solid rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 24px rgba(0,0,0,.10)!important;
+}
+html:root body #currentWeatherSection>.wx-stage svg{width:100%!important;height:100%!important;max-width:240px!important}
+html:root body #currentWeatherSection>.weather-details-text{
+ grid-area:sum!important;background:rgba(255,255,255,.78)!important;color:#171717!important;
+ border:1px solid rgba(255,255,255,.72)!important;border-radius:17px!important;
+ padding:13px 15px!important;font-weight:800!important;line-height:1.8!important;
+ text-shadow:none!important;backdrop-filter:blur(10px)!important;
+}
+html:root body #currentWeatherSection>.weather-grid{
+ grid-area:grid!important;display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;align-items:stretch!important;
+}
+html:root body #currentWeatherSection .weather-grid .w-item{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+ width:100%!important;min-width:0!important;min-height:104px!important;height:104px!important;
+ padding:12px 8px!important;margin:0!important;box-sizing:border-box!important;
+ background:linear-gradient(145deg,#ffb14f,#f28c28)!important;
+ border:1px solid rgba(255,255,255,.55)!important;border-radius:17px!important;
+ box-shadow:0 7px 16px rgba(78,43,9,.16),inset 0 1px 0 rgba(255,255,255,.35)!important;
+ text-align:center!important;backdrop-filter:none!important;
+}
+html:root body #currentWeatherSection .weather-grid .w-item span{
+ display:block!important;color:#171717!important;font-size:.82rem!important;font-weight:900!important;line-height:1.4!important;margin-bottom:6px!important
+}
+html:root body #currentWeatherSection .weather-grid .w-item strong,
+html:root body #currentWeatherSection #currentTemp,
+html:root body #currentWeatherSection #currentCondition{
+ color:#111!important;font-size:1.15rem!important;font-weight:950!important;line-height:1.35!important;text-shadow:none!important
+}
+html:root body #currentWeatherSection .weather-grid .w-item:has(#currentTemp),
+html:root body #currentWeatherSection .weather-grid .w-item:has(#currentCondition){
+ grid-column:auto!important;grid-row:auto!important;flex:none!important;padding:12px 8px!important;
+ background:linear-gradient(145deg,#ffb14f,#f28c28)!important;border:1px solid rgba(255,255,255,.55)!important;
+ text-align:center!important;
+}
+html:root body #currentWeatherSection .weather-grid .w-item:has(#currentTemp)>span{font-size:.82rem!important}
+html:root body #currentWeatherSection #currentTemp{font-size:1.5rem!important}
+html:root body #currentWeatherSection #currentCondition{font-size:1.05rem!important}
+html:root body #currentWeatherSection>.live-data-meta{grid-area:meta!important;color:#fff!important;font-weight:800!important;text-shadow:0 1px 5px rgba(0,0,0,.3)!important}
+html:root body #currentWeatherSection .prayer-times,
+html:root body #currentWeatherSection .prayer-panel{grid-area:pray!important}
+html:root body #currentWeatherSection[data-scene="clear"][data-day="1"]{--sky1:#56a9d8;--sky2:#c7e6f5}
+html:root body #currentWeatherSection[data-scene="clear"][data-day="0"]{--sky1:#101b43;--sky2:#334b7b}
+html:root body #currentWeatherSection[data-scene="partly"]{--sky1:#527fa7;--sky2:#b6d0e2}
+html:root body #currentWeatherSection[data-scene="cloudy"]{--sky1:#64788b;--sky2:#b1c0ca}
+html:root body #currentWeatherSection[data-scene="fog"]{--sky1:#899ba6;--sky2:#d0d9dd}
+html:root body #currentWeatherSection[data-scene="rain"]{--sky1:#294965;--sky2:#7896b0}
+html:root body #currentWeatherSection[data-scene="storm"]{--sky1:#22243e;--sky2:#5b567d}
+html:root body #currentWeatherSection[data-scene="snow"]{--sky1:#8aaecb;--sky2:#e2f0f8}
+@media(max-width:760px){
+ html:root body #currentWeatherSection{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"ttl" "stage" "sum" "grid" "meta" "pray"!important;
+  padding:14px!important;gap:11px!important;
+ }
+ html:root body #currentWeatherSection>.wx-stage{width:min(100%,230px)!important;height:170px!important;min-height:170px!important}
+ html:root body #currentWeatherSection .weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ html:root body #currentWeatherSection .weather-grid .w-item{height:96px!important;min-height:96px!important;padding:9px 6px!important}
+ html:root body #currentWeatherSection .weather-grid .w-item strong{font-size:1rem!important}
+ html:root body #currentWeatherSection #currentTemp{font-size:1.35rem!important}
+ html:root body #currentWeatherSection .weather-details-text{font-size:.84rem!important}
+}
