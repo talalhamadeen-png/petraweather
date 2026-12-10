@@ -356,3 +356,49 @@ body[data-pw-view="rainfall"] #rainfallTotalsPanel{display:block!important;width
  html:root body .container>main>*{width:100%!important}
  html:root body #currentWeatherSection .weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* Compact bottom navigation: orange icons, bold black labels. */
+@media(max-width:1099px){
+ #pwMobileNav{
+  width:min(560px,calc(100% - 44px))!important;
+  min-height:0!important;
+  padding:4px!important;
+  gap:3px!important;
+  border-radius:16px!important;
+  bottom:max(7px,env(safe-area-inset-bottom))!important;
+ }
+ #pwMobileNav .pw-mobile-btn{
+  min-height:43px!important;
+  height:43px!important;
+  padding:3px 1px!important;
+  gap:1px!important;
+  border-radius:11px!important;
+  color:#111!important;
+  font-size:10px!important;
+  line-height:1.1!important;
+  font-weight:900!important;
+  font-family:inherit!important;
+ }
+ #pwMobileNav .pw-mobile-btn svg{
+  width:17px!important;
+  height:17px!important;
+  stroke:#f28c28!important;
+  stroke-width:2.2!important;
+ }
+ #pwMobileNav .pw-mobile-btn span{
+  color:#111!important;
+  font-weight:900!important;
+ }
+ #pwMobileNav .pw-mobile-btn[aria-current="page"]{
+  background:#fff1e3!important;
+  color:#111!important;
+  border:1px solid #f28c28!important;
+  box-shadow:inset 0 -2px 0 #f28c28!important;
+ }
+}
+@media(max-width:560px){
+ #pwMobileNav{width:calc(100% - 44px)!important;padding:4px!important;gap:2px!important}
+ #pwMobileNav .pw-mobile-btn{min-height:41px!important;height:41px!important;font-size:9px!important}
+ #pwMobileNav .pw-mobile-btn svg{width:16px!important;height:16px!important}
+}
