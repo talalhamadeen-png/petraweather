@@ -2141,3 +2141,87 @@ html:root body #gfsLivePanel .gfs-dashboard-link{
   flex:0 0 auto!important;margin-inline-start:66px!important
  }
 }
+
+
+/* GFS definitive mobile repair: grid areas replace the collapsing flex header. */
+html:root body #gfsLivePanel .gfs-dashboard-head{
+ display:grid!important;
+ grid-template-columns:64px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;
+ grid-template-areas:"logo heading" "live live"!important;
+ align-items:center!important;justify-items:stretch!important;
+ column-gap:13px!important;row-gap:10px!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ padding:6px 0 15px!important;margin:0!important;
+ direction:ltr!important;overflow:visible!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-head > .gfs-brand-icon.gfs-original-logo{
+ grid-area:logo!important;display:flex!important;position:static!important;
+ width:64px!important;height:64px!important;min-width:64px!important;max-width:64px!important;
+ margin:0!important;float:none!important;transform:none!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-head > .gfs-dashboard-heading{
+ grid-area:heading!important;display:block!important;position:static!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0!important;padding:0!important;float:none!important;clear:none!important;
+ overflow:visible!important;transform:none!important;
+ direction:rtl!important;text-align:right!important;
+ writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-kicker{
+ display:block!important;position:static!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;
+ margin:0 0 4px!important;padding:0!important;float:none!important;
+ direction:ltr!important;text-align:right!important;
+ writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important;
+ letter-spacing:.6px!important;font-size:.72rem!important;line-height:1.5!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-heading h2{
+ display:block!important;position:static!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;
+ margin:2px 0!important;padding:0!important;float:none!important;
+ color:#ff941f!important;font-size:clamp(1.12rem,4.8vw,1.55rem)!important;
+ font-weight:900!important;line-height:1.5!important;
+ direction:rtl!important;text-align:right!important;
+ writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;
+ letter-spacing:normal!important;transform:none!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-heading p{
+ display:block!important;position:static!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;
+ margin:3px 0 0!important;padding:0!important;float:none!important;
+ color:#d7e0e8!important;font-size:.82rem!important;font-weight:700!important;line-height:1.65!important;
+ direction:rtl!important;text-align:right!important;
+ writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+ white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-head > .gfs-live-badge{
+ grid-area:live!important;display:inline-flex!important;position:static!important;
+ justify-self:start!important;align-self:center!important;
+ width:max-content!important;min-width:0!important;max-width:100%!important;height:auto!important;
+ margin:0!important;padding:6px 13px!important;float:none!important;transform:none!important;
+ writing-mode:horizontal-tb!important;white-space:nowrap!important;
+}
+html:root body #gfsLivePanel .gfs-cycle-grid{
+ display:grid!important;position:relative!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;padding:0!important;float:none!important;clear:both!important;
+}
+html:root body #gfsLivePanel .gfs-cycle-cell,
+html:root body #gfsLivePanel .gfs-cycle-cell *{
+ writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+}
+@media(max-width:600px){
+ html:root body #gfsLivePanel .gfs-dashboard-head{
+  grid-template-columns:54px minmax(0,1fr)!important;column-gap:10px!important;row-gap:8px!important;
+ }
+ html:root body #gfsLivePanel .gfs-dashboard-head > .gfs-brand-icon.gfs-original-logo{
+  width:54px!important;height:54px!important;min-width:54px!important;max-width:54px!important;
+ }
+ html:root body #gfsLivePanel .gfs-dashboard-heading h2{font-size:clamp(1.05rem,4.4vw,1.35rem)!important}
+ html:root body #gfsLivePanel .gfs-dashboard-kicker{font-size:.65rem!important}
+}
