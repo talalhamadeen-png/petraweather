@@ -1912,7 +1912,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 @media(max-width:380px){html:root body .container,html:root body #mainHeader{width:calc(100% - 14px)!important}html:root body .rainfall-stats{grid-template-columns:1fr!important}html:root body .rainfall-stat:last-child{grid-column:auto!important}}
 @media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
 </style>
-  <link rel="stylesheet" href="petra-app-shell.css?v=36">
+  <link rel="stylesheet" href="petra-app-shell.css?v=37">
 <style id="petra-requested-forecast-order">
 /* ترتيب الأقسام: توقعات الساعات القادمة ثم توقعات 10 أيام ثم سجل الأمطار */
 html body .container section:has(#hourlyForecast){order:3!important;grid-column:1/-1!important}
@@ -1924,6 +1924,26 @@ html body #rainfallTotalsPanel{order:5!important;grid-column:1/-1!important}
 .gfs-brand-icon.gfs-original-logo{width:82px;height:82px;padding:3px;background:#fff!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:50%!important;overflow:hidden;box-shadow:0 7px 18px rgba(0,0,0,.28)!important;display:flex;align-items:center;justify-content:center}
 .gfs-brand-icon.gfs-original-logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
 @media(max-width:600px){.gfs-live-card .gfs-brand-icon.gfs-original-logo{width:58px;height:58px;padding:2px}}
+</style>
+
+<style id="petra-notification-orange-typography">
+/* Force readable orange typography on every weather notification choice */
+html body #weatherNotificationPanel .notification-options label,
+html body #weatherNotificationPanel .notification-options label *,
+html body #weatherNotificationPanel .notification-options label span,
+html body #weatherNotificationPanel .notification-options label:not(:has(input:checked)){
+ color:#ff9b24!important;
+ font-weight:900!important;
+}
+html body #weatherNotificationPanel .notification-options label{
+ text-shadow:0 1px 5px rgba(255,153,36,.18)!important;
+}
+html body #weatherNotificationPanel .notification-options input{
+ accent-color:#ff941f!important;
+}
+html body #weatherNotificationPanel .notification-options label:has(input:checked){
+ border-color:rgba(255,155,36,.65)!important;
+}
 </style>
 
 </head>
@@ -4265,7 +4285,7 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 <script id="weathermaster-inspired-feed-order">
 (function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
 </script>
-<link rel="stylesheet" href="petra-app-shell.css?v=36">
+<link rel="stylesheet" href="petra-app-shell.css?v=37">
 <script src="petra-rainfall.js?v=8" defer></script>
 <!-- App-shell tabs disabled: use the continuous WASM-inspired weather page layout. -->
 <script src="petra-current-rain.js?v=4" defer></script>
