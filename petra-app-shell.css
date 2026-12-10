@@ -616,3 +616,33 @@ html:root body #rainfallTotalsPanel .rf-ring,
 html:root body .rf-ring{stroke:#111111!important}
 html:root body #rainfallTotalsPanel .rf-dot0,
 html:root body #rainfallTotalsPanel .rf-dot1{fill:#000000!important}
+
+/* Current live rainfall: distinctive pale-blue droplet, isolated from manual totals. */
+html:root body #petraCurrentRainPanel{order:9;position:relative;overflow:hidden;padding:clamp(16px,2.4vw,24px)!important;border:1px solid #a8dff5!important;border-radius:22px!important;background:linear-gradient(145deg,#f4fbff,#e6f6ff 55%,#fafdff)!important;box-shadow:0 12px 30px rgba(25,125,175,.12)!important;color:#16384d!important}
+html:root body #petraCurrentRainPanel:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 5% 5%,rgba(125,211,252,.25),transparent 48%)}
+#petraCurrentRainPanel .pcr-head,#petraCurrentRainPanel .pcr-title-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+#petraCurrentRainPanel .pcr-head{justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+#petraCurrentRainPanel .pcr-icon{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#b9eaff,#78cef4);border:1px solid #8bd6f7;box-shadow:0 7px 16px rgba(45,160,210,.2)}
+#petraCurrentRainPanel .pcr-icon svg{width:31px;height:31px;fill:none;stroke:#087eae;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#petraCurrentRainPanel .pcr-kicker{margin:0;color:#3287ad;font-size:.68rem;font-weight:900;letter-spacing:.08em}
+#petraCurrentRainPanel h2{margin:0;padding:0;border:0;color:#15394f!important;font-size:1.18rem!important;font-weight:950}
+#petraCurrentRainPanel .pcr-place{margin:2px 0 0;color:#55778b;font-size:.82rem}
+#petraCurrentRainPanel .pcr-live{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #b7e3f7;border-radius:99px;background:#e4f6ff;color:#167ba5;font-size:.76rem;font-weight:900}
+#petraCurrentRainPanel .pcr-live i{width:8px;height:8px;border-radius:50%;background:#39b9e9;box-shadow:0 0 0 4px rgba(57,185,233,.14)}
+#petraCurrentRainPanel .pcr-main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px}
+#petraCurrentRainPanel .pcr-rate,#petraCurrentRainPanel .pcr-status{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:145px;padding:14px;border-radius:18px;background:rgba(255,255,255,.82);border:1px solid #d5edf9}
+#petraCurrentRainPanel .pcr-rate strong{font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.1;color:#087eae;font-weight:950}
+#petraCurrentRainPanel .pcr-rate span{font-size:.95rem;color:#174d69;font-weight:900}
+#petraCurrentRainPanel .pcr-rate small,#petraCurrentRainPanel .pcr-status small{margin-top:7px;color:#67889a;font-size:.75rem;line-height:1.6}
+#petraCurrentRainPanel .pcr-status strong{color:#183f56;font-size:1rem;font-weight:950}
+#petraCurrentRainPanel .pcr-drop{font-size:2rem;filter:saturate(.7);margin-bottom:5px}
+#petraCurrentRainPanel .pcr-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}
+#petraCurrentRainPanel .pcr-metrics article{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:10px 6px;border:1px solid #d8edf7;border-radius:14px;background:rgba(221,244,255,.7);text-align:center}
+#petraCurrentRainPanel .pcr-metrics article span{font-size:.73rem;color:#54788b;font-weight:700}
+#petraCurrentRainPanel .pcr-metrics article strong{font-size:.93rem;color:#173e54;font-weight:950}
+#petraCurrentRainPanel .pcr-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:13px;color:#5b7b8e;font-size:.75rem}
+#petraCurrentRainPanel .pcr-footer a{color:#087eae;font-weight:900;text-decoration:underline}
+#petraCurrentRainPanel .pcr-note{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.64);color:#648194;font-size:.72rem;line-height:1.75}
+#petraCurrentRainPanel .pcr-refresh{display:block;margin:12px auto 0;padding:9px 16px;border:1px solid #8fd4f2;border-radius:12px;background:#d8f2ff;color:#096f9b;font:inherit;font-size:.8rem;font-weight:900;cursor:pointer}
+#petraCurrentRainPanel .pcr-refresh:disabled{opacity:.55;cursor:wait}
+@media(max-width:560px){#petraCurrentRainPanel .pcr-main{grid-template-columns:1fr}#petraCurrentRainPanel .pcr-rate,#petraCurrentRainPanel .pcr-status{min-height:112px}#petraCurrentRainPanel .pcr-metrics{gap:6px}#petraCurrentRainPanel .pcr-metrics article span{font-size:.68rem}#petraCurrentRainPanel .pcr-metrics article strong{font-size:.82rem}}
