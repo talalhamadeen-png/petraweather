@@ -308,3 +308,19 @@ html:root body .container{padding-bottom:112px!important}
 .pw-bulletin-grid{display:contents!important}
 
 .pw-bulletin-grid{display:contents!important}
+
+/* Apply the orange/black identity to legacy components that still use the original blue tokens. */
+:root{
+ --blue:#171717;--accent:#f28c28;--orange:#f28c28;--text:#171717;--gray:#555;
+ --c-action:#f28c28;--c-action-2:#ffad58;--c-on-action:#171717;--c-focus:#f28c28;
+ --petra-accent:#f28c28;--pw-teal:#f28c28;--wasm-blue:#f28c28;--wasm-blue-dark:#171717;
+ --sky1:#fff1df;--sky2:#fff;--p-sky:#f28c28;--p-rose:#f28c28;--p-rose-2:#ffad58;
+ --pw-ink:#171717;--pw-focus:#f28c28;
+}
+html:root body :is(.notification-primary,.direct-link-btn,.gps-btn,.location-search-wrap button,.pw-action,.primary-btn){
+ background:#f28c28!important;color:#171717!important;border-color:#f28c28!important;
+}
+html:root body button:not(.pw-mobile-btn):not(.notification-secondary):not(.ghost):not(.d):not(.e):not(.delete):not(.danger){
+ border-color:#f28c28;
+}
+html:root body :is(.active,.selected,[aria-pressed="true"]){accent-color:#f28c28}
