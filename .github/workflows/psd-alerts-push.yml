@@ -1,7 +1,12 @@
-name: Petra Official PSD Push Notifications
+name: Petra Official PSD and Admin Warning Push Notifications
 on:
   schedule:
     - cron: '*/10 * * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'warnings.json'
   workflow_run:
     workflows: ["PSD Alerts Update"]
     types: [completed]
@@ -21,13 +26,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Send newly published PSD alerts to opted-in devices
+      - name: Send new PSD and admin warnings to opted-in devices
         env:
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
           SITE_URL: https://talalhamadeen-png.github.io/petraweather/
         run: node scripts/push-psd-alerts.mjs
-      - name: Persist PSD push delivery state
+      - name: Persist official alert delivery state
         if: always()
         run: |
           git config user.name "petra-alerts-bot"
