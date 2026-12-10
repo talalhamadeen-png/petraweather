@@ -1525,3 +1525,36 @@ html body #currentWeatherSection #prayerStrip .pr-chip.pr-entering{
  html:root body #rainfallTotalsPanel .rf-card svg,
  html:root body #rainfallTotalsPanel .rf-card .rf-svg{height:72px!important;max-height:72px!important}
 }
+
+
+/* Rainfall charts: restore readable, full-width chart scale on phones and desktop. */
+html:root body #rainfallTotalsPanel .rf-card{
+ gap:10px!important;padding:15px 0!important;
+}
+html:root body #rainfallTotalsPanel .rf-card>.rf-svg{
+ display:block!important;width:100%!important;height:auto!important;
+ aspect-ratio:340 / 150!important;max-height:none!important;min-height:0!important;
+ overflow:visible!important;
+}
+html:root body #rainfallTotalsPanel .rf-gauge>.rf-svg{
+ width:min(100%,280px)!important;height:auto!important;aspect-ratio:1 / 1!important;
+ max-height:none!important;align-self:center!important;
+}
+html:root body #rainfallTotalsPanel .rf-card .rf-h{margin-bottom:3px!important}
+html:root body #rainfallTotalsPanel .rf-t{font-size:1.05rem!important;font-weight:950!important}
+html:root body #rainfallTotalsPanel .rf-chip{font-size:.9rem!important;padding:6px 12px!important}
+html:root body #rainfallTotalsPanel .rf-cap{font-size:.88rem!important;line-height:1.65!important;text-align:center!important}
+html:root body #rainfallTotalsPanel .rf-svg .rf-ax{font-size:11px!important}
+html:root body #rainfallTotalsPanel .rf-svg .rf-big{font-size:19px!important;font-weight:900!important}
+@media(max-width:760px){
+ html:root body #rainfallTotalsPanel .rf-card{padding:13px 0!important;gap:8px!important}
+ html:root body #rainfallTotalsPanel .rf-card>.rf-svg{
+  width:100%!important;height:auto!important;aspect-ratio:340 / 150!important;
+  max-height:none!important;min-height:0!important;
+ }
+ html:root body #rainfallTotalsPanel .rf-gauge>.rf-svg{
+  width:min(78vw,270px)!important;height:auto!important;aspect-ratio:1 / 1!important;
+ }
+ html:root body #rainfallTotalsPanel .rf-t{font-size:1rem!important}
+ html:root body #rainfallTotalsPanel .rf-cap{font-size:.84rem!important}
+}
