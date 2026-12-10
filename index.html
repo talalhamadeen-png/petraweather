@@ -4264,7 +4264,7 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
  function boot(){
   scan();
   var root=document.querySelector('.early-warning-box');
-  if(root)new MutationObserver(scan).observe(root,{subtree:true,childList:true,characterData:true,attributes:true});
+  if(root)new MutationObserver(function(records){if(records.some(function(r){var n=r.target.nodeType===1?r.target:r.target.parentElement;return n&&(n.matches('.status')||n.closest('.status'));}))scan()}).observe(root,{subtree:true,childList:true,characterData:true});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
