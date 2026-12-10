@@ -372,7 +372,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     var addedDaily=list.reduce(function(sum,x){return sum+(x&&(x.date>baseDay||(x.date===baseDay&&String(x.at||'')>baseAt))&&Number.isFinite(+x.mm)?+x.mm:0);},0);
     var entries24=Array.isArray(rf.manual24hEntries)?rf.manual24hEntries:[];
     var dailyDates={};list.forEach(function(x){if(x&&x.date)dailyDates[x.date]=true;});
-    var added24h=entries24.reduce(function(sum,x){var t=toMs(x&&x.at),d=t?new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Amman'}):'';return sum+(x&&t>baseMs&&!dailyDates[d]&&Number.isFinite(+x.mm)?+x.mm:0);},0);
+    var added24h=entries24.reduce(function(sum,x){var t=toMs(x&&x.at),d=t?new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Amman'}):'';return sum+(x&&t>baseMs&&Number.isFinite(+x.mm)?+x.mm:0);},0);
     var added=addedDaily+added24h;
     var currentTotal=(Number.isFinite(+rf.baselineMm)?+rf.baselineMm:0)+added, avgValue=Number.isFinite(+rf.seasonAverageMm)?+rf.seasonAverageMm:0;
     $('rfManualTotal').textContent=nf(currentTotal)+' ملم'; $('rfSeasonRemaining').textContent=nf(Math.max(0,avgValue-currentTotal))+' ملم';
