@@ -17,9 +17,9 @@
 
   function defs(s, id) {
     var d = sv('defs', {}, s), g = sv('linearGradient', { id: id, x1: 0, y1: 0, x2: 0, y2: 1 }, d);
-    sv('stop', { offset: '0', 'stop-color': '#ffb45f' }, g); sv('stop', { offset: '1', 'stop-color': '#e87516' }, g);
+    sv('stop', { offset: '0', 'stop-color': '#333333' }, g); sv('stop', { offset: '1', 'stop-color': '#000000' }, g);
     var a = sv('linearGradient', { id: id + 'a', x1: 0, y1: 0, x2: 0, y2: 1 }, d);
-    sv('stop', { offset: '0', 'stop-color': '#f28c28', 'stop-opacity': '.48' }, a); sv('stop', { offset: '1', 'stop-color': '#f28c28', 'stop-opacity': '0' }, a);
+    sv('stop', { offset: '0', 'stop-color': '#111111', 'stop-opacity': '.22' }, a); sv('stop', { offset: '1', 'stop-color': '#111111', 'stop-opacity': '0' }, a);
   }
   function frame(w, h, label) { var s = sv('svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': label, 'class': 'rf-svg' }); return s; }
 
