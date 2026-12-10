@@ -1,5 +1,9 @@
 {
   "initialized": true,
-  "seen": [],
-  "initializedAt": "2026-12-10T14:26:50.559Z"
+  "seen": [
+    "865156bef6d30dbd825c7ec194217889fe68124a"
+  ],
+  "initializedAt": "2026-12-10T14:26:50.559Z",
+  "lastSentAt": "2026-12-10T14:34:50.930Z",
+  "lastCheckedAt": "2026-12-10T14:34:50.931Z"
 }
