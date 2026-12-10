@@ -1,93 +1,148 @@
-// Collects weather / road related news from the Public Security Directorate (Jordan) site
-// and writes data/psd-alerts.json for the website. Runs on GitHub Actions.
+// Petra Weather — official PSD weather / road alerts collector and OneSignal push queue.
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
-const outPath=path.join(root,'data','psd-alerts.json'),statePath=path.join(root,'data','psd-state.json');
-const PAGES=(process.env.PSD_URLS||'https://www.psd.gov.jo/ar-jo/المحتوى/أرشيف-الأخبار/|https://www.psd.gov.jo/ar-jo/').split('|');
-const KEYWORDS=/الطقس|أحوال جوية|الأحوال الجوية|منخفض جوي|كتلة هوائية|ثلوج|ثلج|صقيع|أمطار|مطر|سيول|سيل|ضباب|غبار|أتربة|رياح|عاصفة|رعدية|انزلاق|تحذير|الطرق|الطريق|طريق|إغلاق|اغلاق|فتح|حركة السير|تحويلات|الصحراوي|المتجمد/;
+const outPath=path.join(root,'data','psd-alerts.json');
+const statePath=path.join(root,'data','psd-state.json');
+const oldOutPath=outPath;
+const APP_ID=process.env.ONESIGNAL_APP_ID;
+const REST_KEY=process.env.ONESIGNAL_REST_API_KEY;
+const SITE='https://talalhamadeen-png.github.io/petraweather/';
+const OFFICIAL_PAGES=[
+ 'https://www.psd.gov.jo/ar-jo/المحتوى/أرشيف-الأخبار/',
+ 'https://www.psd.gov.jo/ar-jo/'
+];
+const YOUTUBE_FEED='https://www.youtube.com/feeds/videos.xml?channel_id=UC8ZAFYtDb0QXMcCf4m1hjvA';
+const KEYWORDS=/الطقس|أحوال جوية|الأحوال الجوية|منخفض جوي|كتلة هوائية|ثلوج|ثلج|صقيع|انجماد|أمطار|مطر|سيول|سيل|ضباب|غبار|أتربة|رياح|عاصفة|رعدية|انزلاق|تحذير|الطرق|الطريق|طريق|إغلاق|اغلاق|فتح الطرق|حركة السير|تحويلات|الصحراوي|الظروف الجوية|شتاء آمن|الدلالة والإرشاد|الدفاع المدني/;
+const NOW=Date.now();
 const AR='٠١٢٣٤٥٦٧٨٩';
-const latin=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
-const decode=s=>String(s).replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(+n));
-const strip=s=>decode(String(s).replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
+const latin=s=>String(s||'').replace(/[٠-٩]/g,d=>AR.indexOf(d));
+const decode=s=>String(s||'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(+n));
+const strip=s=>decode(String(s||'').replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
 function parseDate(txt){
-  const t=latin(txt);
-  let m=t.match(/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[ T,]+(\d{1,2}):(\d{2}))?/),y,mo,d,h=12,mi=0,hasTime=false;
-  if(m){y=+m[1];mo=+m[2];d=+m[3];if(m[4]){h=+m[4];mi=+m[5];hasTime=true}}
-  else{m=t.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})(?:[ T,]+(\d{1,2}):(\d{2}))?/);if(!m)return null;d=+m[1];mo=+m[2];y=+m[3];if(m[4]){h=+m[4];mi=+m[5];hasTime=true}}
-  if(mo<1||mo>12||d<1||d>31||y<2020)return null;
-  const iso=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')+'T'+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':00+03:00';
-  const ms=Date.parse(iso);return Number.isFinite(ms)?{ms,hasTime,label:String(d).padStart(2,'0')+'/'+String(mo).padStart(2,'0')+'/'+y+(hasTime?' '+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'):'')}:null;
+ const t=latin(txt);
+ let m=t.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T،,]+(\d{1,2}):(\d{2}))?/),y,mo,d,h=12,mi=0;
+ if(m){y=+m[1];mo=+m[2];d=+m[3];if(m[4]){h=+m[4];mi=+m[5]}}
+ else{m=t.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:[ T،,]+(\d{1,2}):(\d{2}))?/);if(!m)return null;d=+m[1];mo=+m[2];y=+m[3];if(m[4]){h=+m[4];mi=+m[5]}}
+ if(mo<1||mo>12||d<1||d>31||y<2020||h>23||mi>59)return null;
+ const ms=Date.parse(y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')+'T'+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':00+03:00');
+ return Number.isFinite(ms)?ms:null;
 }
-async function get(url){
-  const r=await fetch(url,{headers:{'user-agent':'Mozilla/5.0 (compatible; PetraWeatherBot/1.0)','accept-language':'ar,en;q=0.8','accept':'text/html,application/xhtml+xml'}});
-  if(!r.ok)throw new Error('HTTP '+r.status+' '+url);
-  return await r.text();
+async function get(url,tries=3){
+ let last;
+ for(let i=0;i<tries;i++){
+  try{
+   const r=await fetch(url,{headers:{'user-agent':'Mozilla/5.0 (compatible; PetraWeatherPSD/2.0; +https://talalhamadeen-png.github.io/petraweather/)','accept-language':'ar,en;q=0.8','accept':'text/html,application/atom+xml,application/xml;q=0.9,*/*;q=0.8'},signal:AbortSignal.timeout(15000)});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   return await r.text();
+  }catch(e){last=e;await new Promise(resolve=>setTimeout(resolve,900*(i+1)))}
+ }
+ throw last;
 }
-function extract(html,base){
-  const out=[],re=/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;let m;
-  while((m=re.exec(html))){
-    const href=m[1];if(/^(#|javascript:|mailto:|tel:)/i.test(href))continue;
-    const title=strip(m[2]);if(title.length<14||title.length>400)continue;
-    let url;try{url=new URL(decode(href),base).href}catch(e){continue}
-    const end=m.index+m[0].length;
-    let after=html.slice(end,end+450);const nx=after.search(/<a\b[^>]*href/i);if(nx>60)after=after.slice(0,nx);
-    const before=html.slice(Math.max(0,m.index-160),m.index);
-    out.push({title,url,date:parseDate(strip(after))||parseDate(strip(before))});
-  }
-  return out;
+function articleDate(html){
+ const patterns=[
+  /property=["']article:published_time["'][^>]*content=["']([^"']+)/i,
+  /name=["']datePublished["'][^>]*content=["']([^"']+)/i,
+  /itemprop=["']datePublished["'][^>]*content=["']([^"']+)/i,
+  /<time[^>]*datetime=["']([^"']+)/i,
+  /"datePublished"\s*:\s*"([^"]+)/i
+ ];
+ for(const p of patterns){const m=html.match(p);if(m){const t=Date.parse(decode(m[1]));if(Number.isFinite(t))return t}}
+ const d=parseDate(strip(html.slice(0,18000)));return d||null;
 }
-const GN_QUERIES=['"الأمن العام" الأحوال الجوية','"الأمن العام" حالة الطرق','"الأمن العام" تحذر منخفض جوي','"مديرية الأمن العام" ثلوج','"مديرية الأمن العام" سيول','"الأمن العام" إغلاق طريق الطقس','site:petra.gov.jo الأمن العام الطقس'];
-const GN_DOMAINS=['royanews.tv','royanews.com','royanews.net','roya.tv','almamlakatv.com','jo24.net','alrai.com','alghad.com','ammonnews.net','sarayanews.com','jordannews.jo','petra.gov.jo','khaberni.com','factjo.com','gerasanews.com','alawalnews.com','almadenahnews.com','jordanzad.com','hala.jo','psd.gov.jo'];
-const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\\b[^>]*>([\\s\\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
-async function fromNews(debug){
-  const out=[];
-  for(const q of GN_QUERIES){
-    try{
-      const xml=await get('https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=ar&gl=JO&ceid=JO:ar');
-      const re=/<item>([\s\S]*?)<\/item>/gi;let m,n=0;
-      while((m=re.exec(xml))){
-        const x=m[1];let title=tagx(x,'title');const link=tagx(x,'link'),pub=Date.parse(tagx(x,'pubDate')),src=tagx(x,'source');
-        const su=(x.match(/<source\b[^>]*url="([^"]*)"/i)||[])[1]||'';let h='';try{h=new URL(su).hostname.replace(/^www\./,'')}catch(e){}
-        if(src&&title.endsWith(' - '+src))title=title.slice(0,-(src.length+3)).trim();
-        if(!title||!link||!Number.isFinite(pub))continue;
-        if(!GN_DOMAINS.some(d=>h===d||h.endsWith('.'+d)))continue;
-        if(!/الأمن العام|الأمن|المرور|الدفاع المدني/.test(title)||!KEYWORDS.test(title))continue;
-        out.push({title,url:link,date:{ms:pub,label:new Date(pub).toLocaleString('ar-JO',{timeZone:'Asia/Amman',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}});n++;
-      }
-      debug.pages.push({url:'news:'+q,items:n});
-    }catch(e){debug.errors.push('news '+q+': '+String(e.message||e))}
-  }
-  return out;
+function extractPsdLinks(html,base){
+ const out=[],re=/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;let m;
+ while((m=re.exec(html))){
+  const title=strip(m[2]);if(title.length<12||title.length>300||!KEYWORDS.test(title))continue;
+  let url;try{url=new URL(decode(m[1]),base).href}catch(e){continue}
+  if(new URL(url).hostname!=='www.psd.gov.jo'&&new URL(url).hostname!=='psd.gov.jo')continue;
+  if(/\/المحتوى\/أرشيف-الأخبار\/?(\?|$)/.test(url))continue;
+  const around=html.slice(Math.max(0,m.index-260),Math.min(html.length,m.index+m[0].length+520));
+  out.push({title,url,summary:strip(around).replace(title,'').slice(0,420),publishedAt:parseDate(strip(around)),source:'psd'});
+ }
+ return out;
+}
+function extractYoutube(xml){
+ const out=[],re=/<entry>([\s\S]*?)<\/entry>/gi;let m;
+ while((m=re.exec(xml))){
+  const x=m[1],title=decode((x.match(/<title>([\s\S]*?)<\/title>/i)||[])[1]||'').trim();
+  const href=(x.match(/<link\b[^>]*href=["']([^"']+)["']/i)||[])[1]||'';
+  const published=(x.match(/<published>([^<]+)<\/published>/i)||[])[1]||'';
+  const description=decode((x.match(/<media:description>([\s\S]*?)<\/media:description>/i)||[])[1]||'').replace(/<!\[CDATA\[|\]\]>/g,'').trim();
+  const ms=Date.parse(published);
+  if(!title||!href||!Number.isFinite(ms)||!KEYWORDS.test(title+' '+description))continue;
+  out.push({title,url:href,publishedAt:ms,summary:description.slice(0,420),source:'youtube'});
+ }
+ return out;
+}
+async function sendPush(item){
+ if(!APP_ID||!REST_KEY)return false;
+ const body=(item.title+' '+(item.summary||'')).trim().slice(0,300);
+ const topic='psd-'+createHash('sha1').update(item.url).digest('hex').slice(0,20);
+ const payload={
+  app_id:APP_ID,target_channel:'push',included_segments:['Subscribed Users'],
+  headings:{ar:'تنبيه رسمي من مديرية الأمن العام',en:'Official Public Security alert'},
+  contents:{ar:body,en:body},url:item.url||SITE,web_push_topic:topic,ttl:86400
+ };
+ const r=await fetch('https://api.onesignal.com/notifications',{method:'POST',headers:{'content-type':'application/json',authorization:'Key '+REST_KEY},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+ const text=await r.text();let data={};try{data=JSON.parse(text)}catch(e){}
+ if(!r.ok||!data.id){console.warn('PSD OneSignal push failed',r.status,text.slice(0,500));return false}
+ console.log('PSD push sent',item.title,'recipients',data.recipients??'unknown');return true;
 }
 async function main(){
-  let state={};try{state=JSON.parse(fs.readFileSync(statePath,'utf8'))}catch(e){}
-  const firstRun=!state.seen;state.seen=state.seen||{};
-  const debug={pages:[],anchors:0,matched:0,errors:[]};let all=[];
-  for(const p of PAGES){
-    try{const html=await get(p);const items=extract(html,p);debug.pages.push({url:p,bytes:html.length,anchors:items.length});all=all.concat(items)}
-    catch(e){debug.errors.push(String(e.message||e));console.warn('page failed',p,e.message)}
+ let state={};try{state=JSON.parse(fs.readFileSync(statePath,'utf8'))}catch(e){}
+ let previous={};try{previous=JSON.parse(fs.readFileSync(oldOutPath,'utf8'))}catch(e){}
+ state.seen=state.seen||{};state.pendingPush=state.pendingPush||{};
+ const lastChecked=Number(state.lastCheckedAt)||Date.parse(previous.updatedAt)||0;
+ const debug={sources:[],errors:[],officialPageItems:0,youtubeItems:0};
+ let all=[];
+ for(const page of OFFICIAL_PAGES){
+  try{const html=await get(page);const found=extractPsdLinks(html,page);all=all.concat(found);debug.sources.push({name:'PSD website',url:page,count:found.length})}
+  catch(e){debug.errors.push('PSD '+page+': '+String(e.message||e))}
+ }
+ try{const xml=await get(YOUTUBE_FEED);const found=extractYoutube(xml);all=all.concat(found);debug.youtubeItems=found.length;debug.sources.push({name:'Official PSD YouTube',url:YOUTUBE_FEED,count:found.length})}
+ catch(e){debug.errors.push('Official PSD YouTube: '+String(e.message||e))}
+ debug.officialPageItems=all.length-debug.youtubeItems;
+ if(!debug.sources.length){
+  console.error('No official PSD source could be fetched. Keeping last successful data.');
+  console.error(JSON.stringify(debug));process.exit(1);
+ }
+ const unique=new Map();
+ for(const item of all){
+  const key=item.url||item.title;
+  const old=unique.get(key);
+  if(!old||item.publishedAt>old.publishedAt)unique.set(key,item);
+ }
+ const items=[];
+ for(const item of unique.values()){
+  let publishedAt=item.publishedAt;
+  if(!publishedAt&&item.source==='psd'){
+   try{publishedAt=articleDate(await get(item.url,2))}catch(e){debug.errors.push('Article date '+item.url+': '+String(e.message||e))}
   }
-  try{all=all.concat(await fromNews(debug))}catch(e){debug.errors.push(String(e.message||e))}
-  debug.anchors=all.length;
-  const now=Date.now(),seenUrls=new Set(),items=[];
-  for(const it of all){
-    const tk=it.title.replace(/\s+/g,' ').slice(0,70);if(seenUrls.has(it.url)||seenUrls.has(tk))continue;seenUrls.add(it.url);seenUrls.add(tk);
-    if(!KEYWORDS.test(it.title))continue;
-    debug.matched++;
-    let first=state.seen[it.url];
-    if(!first){first=it.date?it.date.ms:(firstRun?0:now);state.seen[it.url]=first}
-    const pub=it.date?it.date.ms:first;
-    if(!pub||now-pub>72*36e5)continue;
-    items.push({title:it.title,url:it.url,summary:'',date:it.date?it.date.label:new Date(pub).toLocaleString('ar-JO',{timeZone:'Asia/Amman'}),publishedAt:new Date(pub).toISOString()});
+  if(!Number.isFinite(publishedAt)||publishedAt>NOW+5*60*1000||NOW-publishedAt>72*36e5)continue;
+  const publishedIso=new Date(publishedAt).toISOString();
+  const normalized={title:item.title,url:item.url,summary:item.summary||'',publishedAt:publishedIso,date:new Date(publishedAt).toLocaleString('ar-JO',{timeZone:'Asia/Amman',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}),source:item.source};
+  items.push(normalized);
+  if(!state.seen[item.url]&&lastChecked&&publishedAt>lastChecked-20*60*1000)state.pendingPush[item.url]=normalized;
+  state.seen[item.url]=publishedAt;
+ }
+ items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+ let sent=0,queued=Object.keys(state.pendingPush).length;
+ if(APP_ID&&REST_KEY){
+  for(const [url,item] of Object.entries(state.pendingPush).slice(0,8)){
+   if(await sendPush(item)){delete state.pendingPush[url];sent++}
   }
-  items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
-  for(const k of Object.keys(state.seen)){if(now-state.seen[k]>14*864e5&&state.seen[k]!==0)delete state.seen[k]}
-  const ok=debug.pages.length>0;
-  const out={updatedAt:new Date().toISOString(),ok,source:'psd.gov.jo',items:items.slice(0,12),debug};
-  fs.writeFileSync(outPath,JSON.stringify(out,null,1));fs.writeFileSync(statePath,JSON.stringify(state));
-  console.log(JSON.stringify(debug),'items',items.length);
-  if(!ok){console.error('No PSD page could be fetched.');process.exit(1)}
+ }else if(queued){
+  console.warn('OneSignal secrets missing; official PSD notifications remain queued until secrets are configured.');
+ }
+ for(const key of Object.keys(state.seen)){if(NOW-state.seen[key]>14*864e5)delete state.seen[key]}
+ state.lastCheckedAt=NOW;
+ const out={updatedAt:new Date(NOW).toISOString(),ok:true,source:'Official Jordan PSD website + official PSD YouTube channel',items:items.slice(0,15),push:{sent,queued:Object.keys(state.pendingPush).length},debug};
+ fs.writeFileSync(outPath,JSON.stringify(out,null,1)+'\n');
+ fs.writeFileSync(statePath,JSON.stringify(state));
+ console.log('PSD source checks:',JSON.stringify(debug),'items:',items.length,'push sent:',sent,'pending:',Object.keys(state.pendingPush).length);
 }
 main().catch(e=>{console.error(e);process.exit(1)});
