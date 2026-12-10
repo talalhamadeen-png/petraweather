@@ -7,8 +7,17 @@
   "seasonAverageMm": 172.4,
   "baselineMm": 17,
   "baselineAt": "2026-12-04T10:13",
-  "manual24h": null,
+  "manual24h": {
+    "mm": 15,
+    "at": "2026-12-10T15:31",
+    "expiresAt": "2026-12-11T15:31"
+  },
   "log": [
+    {
+      "at": "2026-12-10T15:31",
+      "action": "manual24h",
+      "mm": 15
+    },
     {
       "at": "2026-12-04T10:13",
       "action": "season",
