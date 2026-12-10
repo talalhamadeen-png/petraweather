@@ -8,14 +8,14 @@
   "baselineMm": 37.5,
   "baselineAt": "2026-12-10T19:35",
   "manual24h": null,
-  "manualDaily": [
-    {
-      "date": "2026-12-05",
-      "mm": 5,
-      "at": "2026-12-05T17:56"
-    }
-  ],
+  "manualDaily": [],
   "log": [
+    {
+      "at": "2026-12-10T21:38",
+      "action": "manualDailyDelete",
+      "date": "2026-12-05",
+      "mm": 5
+    },
     {
       "at": "2026-12-10T21:37",
       "action": "manual24hDelete",
