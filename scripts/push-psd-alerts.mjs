@@ -50,28 +50,60 @@ async function main(){
   const state=readJson(statePath,{initialized:false,seen:[]});
   const items=feed.items.filter(x=>x&&x.title&&x.url&&Number.isFinite(Date.parse(x.publishedAt||'')))
     .sort((a,b)=>Date.parse(a.publishedAt)-Date.parse(b.publishedAt));
-  if(!state.initialized){
+  const firstRun=!state.initialized;
+  if(firstRun){
     state.initialized=true;
     state.seen=items.map(keyOf);
     state.initializedAt=new Date().toISOString();
-    saveState(state);
-    console.log('Initialized PSD push state without sending historical alerts:',items.length);
-    return;
+    console.log('Initialized PSD push state without sending historical PSD alerts:',items.length);
+  }else{
+    const seen=new Set(Array.isArray(state.seen)?state.seen:[]);
+    const fresh=items.filter(x=>!seen.has(keyOf(x))&&Date.now()-Date.parse(x.publishedAt)<=7*86400000);
+    if(fresh.length&&(!APP_ID||!API_KEY))throw new Error('Missing ONESIGNAL_APP_ID or ONESIGNAL_REST_API_KEY repository secrets.');
+    for(const item of fresh){
+      const key=keyOf(item);
+      await send(item);
+      seen.add(key);
+      state.seen=Array.from(seen).slice(-500);
+      state.lastSentAt=new Date().toISOString();
+      saveState(state);
+    }
+    console.log('New official PSD alerts processed:',fresh.length);
   }
-  const seen=new Set(Array.isArray(state.seen)?state.seen:[]);
-  const fresh=items.filter(x=>!seen.has(keyOf(x))&&Date.now()-Date.parse(x.publishedAt)<=7*86400000);
-  if(!fresh.length){state.lastCheckedAt=new Date().toISOString();saveState(state);console.log('No new official PSD alerts.');return;}
-  if(!APP_ID||!API_KEY)throw new Error('Missing ONESIGNAL_APP_ID or ONESIGNAL_REST_API_KEY repository secrets.');
-  for(const item of fresh){
-    const key=keyOf(item);
-    await send(item);
-    seen.add(key);
-    state.seen=Array.from(seen).slice(-500);
-    state.lastSentAt=new Date().toISOString();
-    saveState(state);
+
+  // Admin warnings are delivered by the same worker, without a second competing workflow.
+  const warnings=readJson(path.join(root,'warnings.json'),{});
+  const adminSeen=new Set(Array.isArray(state.adminSeen)?state.adminSeen:[]);
+  const active=(Array.isArray(warnings.items)?warnings.items:[]).filter(x=>{
+    if(!x||!x.text)return false;
+    const at=Date.parse(String(x.at||'')),until=x.until?Date.parse(String(x.until)):Infinity;
+    return Number.isFinite(at)&&at<=Date.now()+5*60e3&&Date.now()-at<=48*3600e3&&until>=Date.now();
+  });
+  for(const item of active){
+    const key=createHash('sha256').update([item.at,item.text,item.url||''].join('|')).digest('hex');
+    if(adminSeen.has(key))continue;
+    if(!APP_ID||!API_KEY)throw new Error('Missing ONESIGNAL_APP_ID or ONESIGNAL_REST_API_KEY repository secrets.');
+    const title=item.level==='warn'?'تحذير رسمي – فريق طقس البتراء':item.level==='watch'?'تنبيه – فريق طقس البتراء':'إشعار – فريق طقس البتراء';
+    const body=String(item.text).slice(0,700);
+    const response=await fetch('https://api.onesignal.com/notifications',{
+      method:'POST',
+      headers:{'content-type':'application/json',authorization:'Key '+API_KEY},
+      body:JSON.stringify({
+        app_id:APP_ID,target_channel:'push',
+        filters:[{field:'tag',key:'t_psd',relation:'=',value:'1'}],
+        headings:{ar:title,en:title},contents:{ar:body,en:body},
+        url:/^https:\/\//i.test(item.url||'')?item.url:SITE,
+        web_push_topic:'admin-'+key.slice(0,32),ttl:24*3600,
+        data:{type:'petra-admin-warning',item_key:key}
+      })
+    });
+    const raw=await response.text();
+    if(!response.ok)throw new Error('OneSignal admin warning HTTP '+response.status+': '+raw.slice(0,400));
+    adminSeen.add(key);state.adminSeen=Array.from(adminSeen).slice(-500);
+    state.adminLastSentAt=new Date().toISOString();saveState(state);
+    console.log('Admin warning push accepted:',key);
   }
   state.lastCheckedAt=new Date().toISOString();
   saveState(state);
-  console.log('New official PSD alerts processed:',fresh.length);
 }
 main().catch(error=>{console.error(error);process.exit(1)});
