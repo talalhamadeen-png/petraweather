@@ -696,3 +696,37 @@ body[data-pw-view="alerts"] .bulletin-warning-grid{display:grid!important}
 body[data-pw-view="alerts"] #psdPublicSafetyAlerts,
 body[data-pw-view="alerts"] #weatherNewsPanel,
 body[data-pw-view="alerts"] .early-warning-box{display:block!important}
+
+
+/* Mobile navigation viewport fix: prevent horizontal clipping on narrow Android screens. */
+@media(max-width:1099px){
+  html,body{overflow-x:clip!important}
+  body #pwMobileNav{
+    position:fixed!important;
+    left:0!important;
+    right:0!important;
+    inset-inline:0!important;
+    bottom:max(6px,env(safe-area-inset-bottom))!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right))!important;
+    box-sizing:border-box!important;
+    transform:none!important;
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:4px!important;
+    direction:rtl!important;
+  }
+  body #pwMobileNav .pw-mobile-btn{
+    min-width:0!important;
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    white-space:normal!important;
+    overflow:hidden!important;
+    padding-inline:1px!important;
+  }
+  html:root body .container{padding-bottom:118px!important}
+}
