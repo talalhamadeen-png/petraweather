@@ -1168,3 +1168,183 @@ html:root body #bulletinText{
   html:root body #mainHeader h1{font-size:1.35rem!important;font-weight:900!important}
   html:root body #bulletinText{font-size:1.06rem!important;line-height:2!important}
 }
+
+
+/* Compact layout: reduce vertical scrolling and remove decorative whitespace. */
+html:root body{
+  padding:5px!important;
+  line-height:1.55!important;
+}
+html:root body #mainHeader{
+  min-height:150px!important;
+  padding:14px 12px!important;
+  margin:5px auto 0!important;
+  border-radius:15px 15px 0 0!important;
+  gap:7px!important;
+}
+html:root body #mainHeader .site-logo{
+  width:58px!important;height:58px!important;
+  margin:0 auto 3px!important;
+}
+html:root body #mainHeader h1{
+  margin:3px 0!important;
+  font-size:clamp(1.25rem,4vw,1.8rem)!important;
+}
+html:root body #mainHeader p{
+  margin:2px 0!important;
+  font-size:.88rem!important;
+  line-height:1.45!important;
+}
+html:root body #mainHeader .date-badge{
+  margin:3px auto 0!important;
+  padding:4px 9px!important;
+}
+html:root body .container{
+  padding:9px!important;
+  gap:9px!important;
+  margin-top:0!important;
+  margin-bottom:8px!important;
+  border-radius:0 0 15px 15px!important;
+}
+html:root body .container>main{
+  gap:9px!important;
+}
+html:root body .container main>.panel,
+html:root body .container main>.early-warning-box,
+html:root body .container main>.social-footer-box,
+html:root body .container>aside>.panel{
+  padding:11px!important;
+  margin:0!important;
+  border-radius:12px!important;
+}
+html:root body .container main>.panel h2,
+html:root body .container main>.early-warning-box h2,
+html:root body .container>aside>.panel h2{
+  margin:0 0 7px!important;
+  padding-bottom:6px!important;
+  font-size:1.08rem!important;
+}
+html:root body :is(p,ul,ol){margin-top:5px!important;margin-bottom:5px!important}
+html:root body #currentWeatherSection{
+  padding:12px!important;
+  gap:8px!important;
+  border-radius:14px!important;
+}
+html:root body #currentWeatherSection .weather-grid{gap:7px!important}
+html:root body #currentWeatherSection .weather-grid .w-item{
+  min-height:72px!important;
+  padding:8px!important;
+}
+html:root body #currentWeatherSection .weather-grid .w-item:first-child{
+  min-height:145px!important;
+  padding:12px!important;
+}
+html:root body #currentWeatherSection .weather-grid .w-item:first-child strong{
+  font-size:clamp(3.2rem,13vw,4.5rem)!important;
+}
+html:root body #hourlyForecast{gap:6px!important;padding:4px 1px 7px!important}
+html:root body .hourly-item{min-width:70px!important;padding:7px 5px!important}
+html:root body .bulletin-warning-grid{
+  gap:8px!important;
+  margin:0!important;
+}
+html:root body .bulletin-warning-grid>*{
+  padding:10px!important;
+  margin:0!important;
+}
+html:root body .rainfall-stats{gap:7px!important;margin:7px 0!important}
+html:root body .rainfall-stat{
+  min-height:95px!important;
+  padding:9px!important;
+}
+html:root body .alert-card{padding:9px!important;margin:6px 0!important}
+html:root body .wo-toolbar{padding:6px!important;margin:5px 0!important}
+html:root body .radar-frame-container,
+html:root body .external-radar-card{margin:0!important}
+html:root body .radar-frame-container iframe,
+html:root body .external-radar-card iframe{
+  height:clamp(210px,58vw,330px)!important;
+  min-height:210px!important;
+}
+html:root body footer{
+  margin:8px auto 10px!important;
+  padding:8px!important;
+}
+@media(max-width:720px){
+  html:root body{padding:3px!important}
+  html:root body #mainHeader{
+    width:calc(100% - 6px)!important;
+    min-height:118px!important;
+    padding:9px 10px!important;
+    display:grid!important;
+    grid-template-columns:48px minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto!important;
+    column-gap:9px!important;
+    row-gap:2px!important;
+    text-align:right!important;
+    justify-items:start!important;
+    align-items:center!important;
+  }
+  html:root body #mainHeader .site-logo{
+    grid-column:1!important;grid-row:1/4!important;
+    width:44px!important;height:44px!important;
+    margin:0!important;
+  }
+  html:root body #mainHeader h1{
+    grid-column:2!important;grid-row:1!important;
+    margin:0!important;font-size:1.12rem!important;
+  }
+  html:root body #mainHeader p{
+    grid-column:2!important;grid-row:2!important;
+    margin:0!important;font-size:.76rem!important;
+  }
+  html:root body #mainHeader .date-badge{
+    grid-column:2!important;grid-row:3!important;
+    margin:1px 0 0!important;font-size:.68rem!important;
+  }
+  html:root body .container{
+    width:calc(100% - 6px)!important;
+    padding:7px!important;gap:7px!important;
+  }
+  html:root body .container>main{gap:7px!important}
+  html:root body .container main>.panel,
+  html:root body .container main>.early-warning-box,
+  html:root body .container main>.social-footer-box,
+  html:root body .container>aside>.panel{
+    padding:9px!important;border-radius:10px!important;
+  }
+  html:root body .location-toolbar{
+    padding:8px!important;gap:6px!important;
+  }
+  html:root body #currentWeatherSection{
+    padding:9px!important;gap:7px!important;
+  }
+  html:root body #currentWeatherSection .weather-grid{gap:6px!important}
+  html:root body #currentWeatherSection .weather-grid .w-item{
+    min-height:65px!important;padding:6px!important;
+  }
+  html:root body #currentWeatherSection .weather-grid .w-item:first-child{
+    min-height:118px!important;padding:9px!important;
+  }
+  html:root body #currentWeatherSection .weather-grid .w-item:first-child strong{
+    font-size:3.25rem!important;
+  }
+  html:root body .bulletin-warning-grid{grid-template-columns:minmax(0,1fr)!important}
+  html:root body .rainfall-stats{gap:6px!important}
+  html:root body .rainfall-stat{min-height:82px!important;padding:7px!important}
+  html:root body #bulletinText{
+    font-size:1rem!important;line-height:1.7!important;
+  }
+  html:root body #tenDayForecastPanel .table-responsive{
+    max-height:340px!important;overflow:auto!important;
+  }
+  html:root body #tenDayForecastPanel .forecast-table{min-width:590px!important}
+  html:root body footer{padding:7px!important}
+}
+@media(max-width:390px){
+  html:root body #mainHeader{grid-template-columns:42px minmax(0,1fr)!important}
+  html:root body #mainHeader .site-logo{width:39px!important;height:39px!important}
+  html:root body .container{padding:6px!important}
+  html:root body .container main>.panel,
+  html:root body .container main>.early-warning-box{padding:8px!important}
+}
