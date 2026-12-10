@@ -1912,7 +1912,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 @media(max-width:380px){html:root body .container,html:root body #mainHeader{width:calc(100% - 14px)!important}html:root body .rainfall-stats{grid-template-columns:1fr!important}html:root body .rainfall-stat:last-child{grid-column:auto!important}}
 @media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
 </style>
-  <link rel="stylesheet" href="petra-app-shell.css?v=4">
+  <link rel="stylesheet" href="petra-app-shell.css?v=5">
 </head>
 <body>
 <header id="mainHeader">
@@ -2016,7 +2016,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 <span>آخر تحديث: <strong id="rainfallUpdatedAt">بانتظار البيانات</strong></span>
 <span id="rainfallDataSource">المصدر: سجل الأمطار اليدوي</span>
 </div>
-<p class="rainfall-note">تُحدّث الكميات من سجل المشرف اليدوي. عند وجود تسجيل يومي وإضافة 24 ساعة للتاريخ نفسه، يُحتسب التسجيل اليومي مرة واحدة في التراكمي منعاً للازدواجية. تُستخدم إضافات 24 ساعة مستقلة عندما لا يوجد تسجيل يومي لذلك التاريخ.</p>
+<p class="rainfall-note">تُحدّث الكميات من سجل المشرف اليدوي. كل عملية إدخال يدوي، سواء كانت قراءة يومية أو قراءة خلال آخر 24 ساعة، تُضاف إلى المجموع التراكمي. تجنّب إدخال الكمية نفسها مرتين.</p>
 </section>
 <section class="early-warning-box"><h2>⚠️ مؤشرات الطقس الخطرة (ليست تنبيهات رسمية مباشرة)</h2><p class="alert-note" style="margin:-4px 0 8px;color:#607080;font-size:.84rem">تُحسب هذه المؤشرات تلقائيًا لموقعك المختار من نماذج الطقس المفتوحة (Open-Meteo / ECMWF) وبيانات الغبار من Copernicus CAMS. هي مؤشرات استرشادية وليست تنبيهات رسمية؛ راجع الجهات الرسمية عند وجود حالة جوية مؤثرة.</p><p id="hazardUpdated">جارٍ فحص المؤشرات لموقعك…</p><div class="alerts-grid">
 <div class="alert-card" id="lightningActivityCard"><span class="title">⚡ نشاط البروق</span><span class="status">🟡 راقب خريطة البرق المباشر</span><span class="distance" id="lightningActivityDistance">تابع خريطة البرق المباشر لمعرفة النشاط القريب</span><span class="time">⚠️ خرائط المتابعة ليست بديلاً عن التحذيرات الرسمية.</span></div>
@@ -4302,6 +4302,6 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 (function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
 </script>
 <link rel="stylesheet" href="petra-app-shell.css?v=4">
-<script src="petra-rainfall.js?v=2" defer></script>
-<script src="petra-app-shell.js?v=4" defer></script>
+<script src="petra-rainfall.js?v=3" defer></script>
+<script src="petra-app-shell.js?v=5" defer></script>
 </body></html>
