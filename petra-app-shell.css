@@ -1348,3 +1348,27 @@ html:root body footer{
   html:root body .container main>.panel,
   html:root body .container main>.early-warning-box{padding:8px!important}
 }
+
+
+/* Final cleanup: hide redundant explanatory notes marked in the mobile screenshots. */
+html:root body .rainfall-note,
+html:root body #psdAlertsStatus,
+html:root body .live-data-meta,
+html:root body .pcr-note{display:none!important}
+html:root body .rf-manual{display:none!important}
+html:root body .rf-viz{gap:8px!important;margin-top:8px!important}
+html:root body .rf-card{margin:0!important;padding:10px!important}
+html:root body .rf-card .rf-cap{margin:5px 0 0!important}
+html:root body .psd-alert-panel .psd-alert-intro{margin:4px 0 8px!important}
+html:root body .psd-alert-panel .psd-alert-items{margin-top:6px!important}
+html:root body .pcr-panel{gap:8px!important;padding:10px!important}
+html:root body .pcr-panel .pcr-footer{margin-top:5px!important;padding-top:6px!important}
+html:root body .container>main{gap:6px!important}
+html:root body .container main>.panel{margin:0!important}
+@media(max-width:720px){
+ html:root body .rf-card{padding:8px!important}
+ html:root body .rf-svg{max-height:132px!important}
+ html:root body .pcr-panel{padding:8px!important}
+ html:root body .psd-alert-links{gap:6px!important;margin-top:7px!important}
+ html:root body .psd-alert-links a{padding:8px 10px!important}
+}
