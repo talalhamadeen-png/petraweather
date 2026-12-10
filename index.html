@@ -2,15 +2,16 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="5.4.1">
+<meta name="site-version" content="5.5.1">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{var __t=localStorage.getItem("petraTheme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>فريق طقس البتراء - منصة الرصد الجوي الميداني</title>
+<title>فريق طقس البتراء | الرصد الجوي والأمطار والتنبيهات</title>
+<meta name="description" content="منصة فريق طقس البتراء للرصد الجوي الميداني في لواء البترا: حالة الطقس والتوقعات والرادار وتسجيلات الأمطار والتنبيهات الرسمية."/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
@@ -1911,13 +1912,13 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 @media(max-width:380px){html:root body .container,html:root body #mainHeader{width:calc(100% - 14px)!important}html:root body .rainfall-stats{grid-template-columns:1fr!important}html:root body .rainfall-stat:last-child{grid-column:auto!important}}
 @media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
 </style>
-  <link rel="stylesheet" href="petra-app-shell.css?v=2">
+  <link rel="stylesheet" href="petra-app-shell.css?v=5">
 </head>
 <body>
 <header id="mainHeader">
 <img alt="شعار فريق طقس البتراء" class="site-logo" onerror="this.style.display='none'" src="logo-petra-weather.png"/>
-<h1>☆☆ ⛈️ فريق طقس البتراء ⛈️ ☆☆</h1>
-<p>تابع أحوال الطقس في اللواء والمناطق المجاورة أولاً بأول</p>
+<h1>فريق طقس البتراء</h1>
+<p>منصة الرصد الجوي الميداني للواء البترا · متابعة الطقس والأمطار والتنبيهات الرسمية لحظة بلحظة</p>
 <div class="date-badge" id="siteDateBadge">📅 جارٍ تحديث التاريخ...</div>
 </header>
 <div class="container">
@@ -1938,7 +1939,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 </section><section class="panel" id="weatherNewsPanel" aria-live="polite" aria-labelledby="wnTitle"><h2 id="wnTitle">📰 أخبار الطقس <span class="wn-live">مباشر</span></h2><div id="wnStatus" class="wn-status" role="status">جارٍ تحميل الأخبار…</div><div id="wnItems" class="wn-items"></div></section></div><section aria-labelledby="weatherNotificationTitle" class="panel notification-subscribe-panel" id="weatherNotificationPanel">
 <div class="notification-panel-head">
 <div><p class="notification-eyebrow">WEATHER ALERTS</p><h2 id="weatherNotificationTitle">🔔 الاشتراك بتنبيهات الطقس</h2>
-<p class="notification-intro">اختر أنواع التنبيهات التي تهمك وفعّل الإشعارات مرة واحدة: ستصلك كإشعارات المتصفح بحسب موقعك المختار (GPS أو البحث)، ويُفحص الطقس كل دقيقة أثناء فتح الموقع.</p></div>
+<p class="notification-intro">اختر تنبيهات الطقس والأمن العام التي تهمك. بعد السماح بالإشعارات ستصل التنبيهات الرسمية والجوية إلى جهازك عبر خدمة الدفع حتى عند إغلاق المتصفح، بحسب دعم الجهاز والمتصفح.</p></div>
 <span aria-hidden="true" class="notification-bell">🔔</span>
 </div>
 <div class="notification-options">
@@ -1951,6 +1952,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 <label><input checked="" id="notifyHeavyRain" type="checkbox"/> <span class="notify-icon" aria-hidden="true">🌧️</span>أمطار غزيرة</label>
 <label><input checked="" id="notifyFlood" type="checkbox"/> <span class="notify-icon" aria-hidden="true">🌊</span>احتمال السيول (مؤشر هطول تراكمي)</label>
 <label><input checked="" id="notifySnow" type="checkbox"/> <span class="notify-icon" aria-hidden="true">❄️</span>الثلوج والانجماد</label>
+<label><input checked="" id="notifyPSD" type="checkbox"/> <span class="notify-icon" aria-hidden="true">🚔</span>تنبيهات الأمن العام والطرق الرسمية</label>
 </div>
 <div class="notification-actions"><button class="notification-primary" id="enableWeatherNotifications" type="button">تفعيل الإشعارات الفورية</button><button class="notification-secondary" id="testWeatherNotification" type="button">تجربة الإشعار</button><button class="notification-secondary" hidden="" id="disableWeatherNotifications" type="button">إيقاف التنبيهات</button></div>
 <p aria-live="polite" class="notification-status" id="notificationStatus" role="status">التنبيهات غير مفعّلة. اضغط على زر التفعيل واسمح بالإشعارات من المتصفح.</p>
@@ -1981,7 +1983,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 </div>
 <div class="rainfall-stats">
 <article class="rainfall-stat rainfall-stat-24h">
-<span class="rainfall-stat-label">كمية الأمطار المسجلة اليوم</span>
+<span class="rainfall-stat-label">كمية الأمطار خلال آخر 24 ساعة</span>
 <div class="rainfall-value"><strong id="rain24hValue">--</strong><span>ملم</span></div>
 <small id="rain24hMeta">بانتظار بيانات الهطول</small>
 </article>
@@ -2014,7 +2016,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 <span>آخر تحديث: <strong id="rainfallUpdatedAt">بانتظار البيانات</strong></span>
 <span id="rainfallDataSource">المصدر: سجل الأمطار اليدوي</span>
 </div>
-<p class="rainfall-note">ملاحظة: إجمالي الموسم معروض بقيمة 172.4 ملم كما حددها مشرف الموقع. لا يُضاف إليها هطول جديد تلقائياً حالياً، لأن المصدر المستخدم لا يوفر في هذا الطلب سجلاً موسمياً كاملاً يمكن الاعتماد عليه للجمع دون تكرار. القيم المسترجعة آلياً قد تختلف عن القياس الميداني في محطة البترا.</p>
+<p class="rainfall-note">تُحدّث الكميات من سجل المشرف اليدوي. كل عملية إدخال يدوي، سواء كانت قراءة يومية أو قراءة خلال آخر 24 ساعة، تُضاف إلى المجموع التراكمي. تجنّب إدخال الكمية نفسها مرتين.</p>
 </section>
 <section class="early-warning-box"><h2>⚠️ مؤشرات الطقس الخطرة (ليست تنبيهات رسمية مباشرة)</h2><p class="alert-note" style="margin:-4px 0 8px;color:#607080;font-size:.84rem">تُحسب هذه المؤشرات تلقائيًا لموقعك المختار من نماذج الطقس المفتوحة (Open-Meteo / ECMWF) وبيانات الغبار من Copernicus CAMS. هي مؤشرات استرشادية وليست تنبيهات رسمية؛ راجع الجهات الرسمية عند وجود حالة جوية مؤثرة.</p><p id="hazardUpdated">جارٍ فحص المؤشرات لموقعك…</p><div class="alerts-grid">
 <div class="alert-card" id="lightningActivityCard"><span class="title">⚡ نشاط البروق</span><span class="status">🟡 راقب خريطة البرق المباشر</span><span class="distance" id="lightningActivityDistance">تابع خريطة البرق المباشر لمعرفة النشاط القريب</span><span class="time">⚠️ خرائط المتابعة ليست بديلاً عن التحذيرات الرسمية.</span></div>
@@ -2284,7 +2286,7 @@ document.addEventListener('DOMContentLoaded', function(){
   'use strict';
   /* كميات الأمطار: إدخال يدوي يومي فقط، والمجموع = الأساس الموسمي المعتمد + القراءات اليومية اليدوية اللاحقة،
      والمقارنة مع المعدل الموسمي. الإعدادات في rainfall.json، والرسوم في petra-rainfall.js */
-  var DEFAULTS = {manualDaily:[],name:'لواء البترا',lat:30.32,lon:35.48,seasonStart:'2026-09-01',seasonAverageMm:172.4,baselineMm:17.0,baselineAt:'2026-12-04T10:13'};
+  var DEFAULTS = {manualDaily:[],manual24hEntries:[],name:'لواء البترا',lat:30.32,lon:35.48,seasonStart:'2026-09-01',seasonAverageMm:172.4,baselineMm:17.0,baselineAt:'2026-12-04T10:13'};
 
   var TZ = 'Asia/Amman', DAY = 86400;
   var $ = function(id){ return document.getElementById(id); };
@@ -2298,7 +2300,7 @@ document.addEventListener('DOMContentLoaded', function(){
   function dayKey(sec){ return new Date(sec * 1000).toLocaleDateString('en-CA',{timeZone:TZ}); }
 
 
-  function sigOf(c){ return JSON.stringify([c.manualDaily || [], c.baselineMm, c.baselineAt, c.seasonAverageMm]); }
+  function sigOf(c){ return JSON.stringify([c.manualDaily || [], c.manual24hEntries || [], c.baselineMm, c.baselineAt, c.seasonAverageMm]); }
   async function loadConfig(force){
     if (!force && cfg && Date.now() - cfgAt < 60 * 1000) return cfg;
     var c = {}; try { var r = await fetch('rainfall.json?t=' + Date.now(), {cache:'no-store'}); if (r.ok) c = await r.json(); } catch(e) {}
@@ -2310,19 +2312,39 @@ document.addEventListener('DOMContentLoaded', function(){
     var today=dayKey(nowSec), avg=Number.isFinite(+c.seasonAverageMm)?+c.seasonAverageMm:0;
     try{
       var readings=(Array.isArray(c.manualDaily)?c.manualDaily:[]).filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(+x.mm)&&+x.mm>=0;}).map(function(x){return {d:x.date,mm:+x.mm,at:x.at||'',updatedAt:x.updatedAt||'',visibleDays:x.visibleDays};}).sort(function(a,b){return a.d.localeCompare(b.d);});
+      var entries24=(Array.isArray(c.manual24hEntries)?c.manual24hEntries:[]).filter(function(x){return x&&Number.isFinite(+x.mm)&&+x.mm>=0&&Number.isFinite(ammanToSec(x.at));}).map(function(x){return {id:String(x.id||''),mm:+x.mm,at:x.at,sec:ammanToSec(x.at),note:String(x.note||'')};});
       function isRainVisible(x){if(x.visibleDays===undefined||+x.visibleDays===0)return true;var start=ammanToSec(x.updatedAt||x.at||x.d+'T23:59');return Number.isFinite(start)&&nowSec<start+(+x.visibleDays)*DAY;}
       var visibleReadings=readings.filter(isRainVisible), dailyMap={}; visibleReadings.forEach(function(x){dailyMap[x.d]=x.mm;});
-      var baseAt=String(c.baselineAt||''), added=readings.reduce(function(s,x){return s+(x.d>baseDay||(x.d===baseDay&&x.at>baseAt)?x.mm:0);},0);
+      var baseAt=String(c.baselineAt||''), addedDaily=readings.reduce(function(s,x){return s+(x.d>baseDay||(x.d===baseDay&&x.at>baseAt)?x.mm:0);},0);
+      var dailyDates={};readings.forEach(function(x){dailyDates[x.d]=true;});
+      var added24h=entries24.reduce(function(s,x){return s+(x.sec>base?x.mm:0);},0), added=addedDaily+added24h;
       var cumulative=(Number.isFinite(+c.baselineMm)?+c.baselineMm:0)+added;
       var todayHas=Object.prototype.hasOwnProperty.call(dailyMap,today), todayMm=todayHas?dailyMap[today]:0;
+      var recent24=entries24.filter(function(x){return x.sec>=nowSec-DAY&&x.sec<=nowSec;});
+      var rain24=recent24.reduce(function(sum,x){return sum+x.mm;},0);
+      if(!recent24.length&&todayHas)rain24=todayMm;
       var since=dayKey(nowSec-13*DAY), last14=visibleReadings.filter(function(x){return x.d>=since&&x.d<=today;}).map(function(x){return {d:x.d,mm:x.mm};});
+      var dailyTotals={};
+      readings.forEach(function(x){dailyTotals[x.d]=(dailyTotals[x.d]||0)+x.mm;});
+      entries24.forEach(function(x){var d=dayKey(x.sec);dailyTotals[d]=(dailyTotals[d]||0)+x.mm;});
+      var last7=[];for(var wi=6;wi>=0;wi--){var wd=dayKey(nowSec-wi*DAY);last7.push({d:wd,mm:dailyTotals[wd]||0});}
+      var nowParts=today.split('-'), monthBase=Date.UTC(+nowParts[0],+nowParts[1]-1,1), monthKeys=[];
+      for(var mi=5;mi>=0;mi--){var md=new Date(monthBase-mi*31*DAY*1000);var key=new Date(Date.UTC(+nowParts[0],+nowParts[1]-1-mi,1)).toISOString().slice(0,7);monthKeys.push(key);}
+      monthKeys=monthKeys.filter(function(x,i,a){return a.indexOf(x)===i;});
+      var monthlyTotals=monthKeys.map(function(m){var total=0;Object.keys(dailyTotals).forEach(function(d){if(d.slice(0,7)===m)total+=dailyTotals[d];});return {month:m,mm:total};});
+      var curveEvents=[];
+      readings.forEach(function(x){var sec=ammanToSec(x.at||x.d+'T23:59');if((x.d>baseDay||(x.d===baseDay&&x.at>baseAt))&&x.d<=today)curveEvents.push({d:x.d,sec:Number.isFinite(sec)?sec:0,mm:x.mm});});
+      entries24.forEach(function(x){if(x.sec>base&&x.sec<=nowSec)curveEvents.push({d:dayKey(x.sec),sec:x.sec,mm:x.mm});});
+      curveEvents.sort(function(a,b){return a.sec-b.sec;});
       var curve=[{d:baseDay||today,cum:Number.isFinite(+c.baselineMm)?+c.baselineMm:0}], run=curve[0].cum;
-      readings.forEach(function(x){if((x.d>baseDay||(x.d===baseDay&&x.at>baseAt))&&x.d<=today){run+=x.mm;curve.push({d:x.d,cum:run});}});
+      curveEvents.forEach(function(x){run+=x.mm;curve.push({d:x.d,cum:run});});
+      var logs=readings.map(function(x){return {type:'daily',date:x.d,mm:x.mm,at:x.updatedAt||x.at||x.d+'T23:59',note:'تسجيل يومي'};}).concat(entries24.map(function(x){return {type:'24h',date:dayKey(x.sec),mm:x.mm,at:x.at,note:x.note||'إضافة خلال 24 ساعة'};}));
+      logs.sort(function(a,b){return ammanToSec(b.at)-ammanToSec(a.at);});logs=logs.slice(0,12);
       var pct=avg>0?cumulative/avg*100:0, remain=Math.max(0,avg-cumulative);
       var baseLabel=baseDay||today, latest=todayHas?{mm:todayMm,date:today}:null;
-      set('rain24hValue',todayHas?num(todayMm):'--');
-      set('rain24hMeta',todayHas?'قراءة يدوية مسجلة لهذا اليوم · '+today:'لا توجد قراءة يدوية مسجلة لهذا اليوم');
-      set('rainCumulativeValue',num(cumulative)); set('rainCumulativeMeta',num(c.baselineMm)+' ملم أساس معتمد حتى '+baseLabel+' + '+num(added)+' ملم من القراءات اليومية اليدوية اللاحقة');
+      set('rain24hValue',recent24.length||todayHas?num(rain24):'--');
+      set('rain24hMeta',recent24.length?'مجموع '+recent24.length+' تسجيل خلال آخر 24 ساعة':todayHas?'قراءة اليوم اليدوية · '+today:'لا توجد قراءة خلال آخر 24 ساعة');
+      set('rainCumulativeValue',num(cumulative)); set('rainCumulativeMeta',num(c.baselineMm)+' ملم أساس معتمد + '+num(addedDaily)+' ملم تسجيلات يومية + '+num(added24h)+' ملم إضافات 24 ساعة');
       set('rainSeasonValue',num(avg)); set('rainSeasonMeta','المعدل الموسمي المعتمد · المتبقي للوصول إليه '+num(remain)+' ملم');
       set('seasonProgressPercent',num(pct)+'%'); set('seasonProgressCurrent',num(cumulative)+' ملم'); set('seasonProgressRemaining',num(remain)+' ملم');
       var fill=$('seasonProgressFill'); if(fill) fill.style.width=Math.min(100,pct).toFixed(2)+'%';
@@ -2330,8 +2352,8 @@ document.addEventListener('DOMContentLoaded', function(){
       var hd=document.querySelector('.season-progress-heading span'); if(hd) hd.innerHTML='<b id="seasonProgressPercent">'+num(pct)+'%</b> من معدل '+num(avg)+' ملم';
       var lbl=document.querySelectorAll('.season-progress-labels span'); if(lbl[2]) lbl[2].innerHTML='المعدل: <strong>'+num(avg)+' ملم</strong>';
       set('rainfallUpdatedAt',stamp()); set('rainfallDataSource','المصدر: سجل القراءات المطرية اليدوي · لا تُستخدم تقديرات النماذج');
-      var note=document.querySelector('.rainfall-note'); if(note) note.textContent='تُعرض كميات الأمطار من القراءات اليدوية فقط. المجموع التراكمي = الأساس الموسمي المعتمد حتى '+baseLabel+' + مجموع القراءات اليومية المسجلة بعده. الأيام التي لم تُسجّل لها قراءة لا تُحسب ضمن المجموع.';
-      var detail={ok:true,name:c.name||'لواء البترا',refName:c.name||'لواء البترا',r24:todayMm,r24Est:todayMm,manual:latest,hours24:[],todayMm:todayMm,todayRecorded:todayHas,cum:cumulative,added:added,avg:avg,pct:pct,remain:remain,baselineMm:Number.isFinite(+c.baselineMm)?+c.baselineMm:0,baselineAt:c.baselineAt,baseLabel:baseLabel,last14:last14,curve:curve,now:nowSec};
+      var note=document.querySelector('.rainfall-note'); if(note) note.textContent='تعتمد البيانات على التسجيلات اليدوية. المجموع التراكمي = الأساس المعتمد + القراءات اليومية + إضافات آخر 24 ساعة بعد تاريخ الأساس. تجنب تسجيل كمية الهطول نفسها في أكثر من سجل حتى لا تتكرر في الإجمالي.';
+      var detail={ok:true,name:c.name||'لواء البترا',refName:c.name||'لواء البترا',r24:rain24,r24Est:rain24,manual:latest,hours24:recent24,todayMm:todayMm,todayRecorded:todayHas,cum:cumulative,added:added,addedDaily:addedDaily,added24h:added24h,avg:avg,pct:pct,remain:remain,baselineMm:Number.isFinite(+c.baselineMm)?+c.baselineMm:0,baselineAt:c.baselineAt,baseLabel:baseLabel,last14:last14,last7:last7,monthlyTotals:monthlyTotals,logs:logs,curve:curve,now:nowSec};
       window.PetraRain=detail; window.__petraRainLast=detail; document.dispatchEvent(new CustomEvent('petra:rain',{detail:detail}));
     }catch(e){set('rain24hValue','--');set('rain24hMeta','تعذّر قراءة سجل الأمطار اليدوي');set('rainfallUpdatedAt','فشل تحديث السجل');document.dispatchEvent(new CustomEvent('petra:rain',{detail:{ok:false}}));}
   }  window.refreshRainfallTotals = refreshRainfall;
@@ -2644,8 +2666,8 @@ document.addEventListener('DOMContentLoaded', function(){
  'use strict';
  var C=window.PetraAlertsCore; if(!C)return;
  var KEY='petraWeatherNotificationSettingsV2', SENT='petraAlertsSentV2', $=function(id){return document.getElementById(id)};
- var IDS={rain:'notifyRain',storm:'notifyStorm',wind:'notifyWind',frost:'notifyFrost',fog:'notifyFog',dust:'notifyDust',heavyrain:'notifyHeavyRain',flood:'notifyFlood',snow:'notifySnow'};
- var defaults={enabled:false,rain:true,storm:true,wind:true,frost:true,fog:true,dust:true,heavyrain:true,flood:true,snow:true};
+ var IDS={rain:'notifyRain',storm:'notifyStorm',wind:'notifyWind',frost:'notifyFrost',fog:'notifyFog',dust:'notifyDust',heavyrain:'notifyHeavyRain',flood:'notifyFlood',snow:'notifySnow',psd:'notifyPSD'};
+ var defaults={enabled:false,rain:true,storm:true,wind:true,frost:true,fog:true,dust:true,heavyrain:true,flood:true,snow:true,psd:true};
  var settings=Object.assign({},defaults);
  try{settings=Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('petraWeatherNotificationSettingsV1')||'{}'))}catch(e){}
  var loc={name:'البترا – وادي موسى',lat:30.3225,lon:35.4733};
@@ -2665,7 +2687,7 @@ document.addEventListener('DOMContentLoaded', function(){
   var OS=window.PetraOneSignal;if(!OS||!settings.enabled)return;
   try{
    var z=nearestZone(loc.lat,loc.lon);if(!z)return;
-   var tags={zone:z.id};Object.keys(IDS).forEach(function(k){tags['t_'+k]=settings[k]?'1':'0'});
+   var tags={zone:z.id,t_psd:'1'};Object.keys(IDS).forEach(function(k){tags['t_'+k]=settings[k]?'1':'0'});
    await OS.User.addTags(tags);
   }catch(e){console.warn('push tag sync failed',e)}
  }
@@ -3163,21 +3185,21 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
    if(!response.ok)throw new Error('HTTP '+response.status);
    const data=await response.json();
    const upd=data.updatedAt?Date.parse(data.updatedAt):NaN;
-   if(data.ok===false||!Number.isFinite(upd)||Date.now()-upd>8*3600*1000){
+   if(data.ok===false||!Number.isFinite(upd)||Date.now()-upd>90*60*1000){
     statusEl.classList.add('offline');
-    statusEl.textContent=(Number.isFinite(upd)?'بيانات الأمن العام غير محدّثة منذ '+Math.max(1,Math.round((Date.now()-upd)/36e5))+' ساعات':'بيانات الأمن العام غير متاحة حاليًا');
+    statusEl.textContent=(Number.isFinite(upd)?'بيانات الأمن العام لم تُحدّث منذ '+Math.max(1,Math.round((Date.now()-upd)/36e5))+' ساعات':'بيانات الأمن العام غير متاحة حاليًا');
     itemsEl.innerHTML='<p class="psd-alert-item">تعذّر تحديث التنبيهات تلقائيًا. راجع الروابط الرسمية أدناه، ولا تعتمد على هذه اللوحة وحدها للتحقق من إغلاق الطرق أو الحالات الطارئة.</p>';
     if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd','error');return;}
    const rawItems=Array.isArray(data.items)?data.items:[];
-   const now=Date.now(), maxAge=5*60*60*1000;
+   const now=Date.now(), maxAge=24*60*60*1000;
    const items=rawItems.filter(item=>{const raw=item.publishedAt||item.dateTime||item.date||'';if(!raw)return false;let t=Date.parse(raw);if(!Number.isFinite(t))return false;if(/^\d{4}-\d{2}-\d{2}$/.test(String(raw))){const d=new Date(String(raw)+'T12:00:00+03:00');t=d.getTime();}return now>=t-5*60*1000 && now-t<=maxAge;});
-   if(!items.length){itemsEl.innerHTML='<p class="psd-alert-item">لا توجد حاليًا تنبيهات حديثة عن الطقس أو الطرق منشورة خلال آخر 5 ساعات.</p>';statusEl.textContent='لا توجد تنبيهات حديثة خلال آخر 5 ساعات.';statusEl.classList.remove('offline');if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd','clear');return;}
+   if(!items.length){itemsEl.innerHTML='<p class="psd-alert-item">لا توجد تنبيهات حديثة عن الطقس أو الطرق منشورة خلال آخر 24 ساعة.</p>';statusEl.textContent='لا توجد تنبيهات حديثة خلال آخر 24 ساعة.';statusEl.classList.remove('offline');if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd','clear');return;}
    const TAGS=[['انزلاق','⚠️ انزلاقات'],['رؤية','🌫️ تدني الرؤية'],['ضباب','🌫️ ضباب'],['سيول','🌊 سيول'],['أمطار','🌧️ أمطار'],['مطر','🌧️ أمطار'],['ثلوج','❄️ ثلوج'],['ثلج','❄️ ثلوج'],['جليد','🧊 صقيع'],['إغلاق','⛔ إغلاق طرق'],['اغلاق','⛔ إغلاق طرق'],['رياح','💨 رياح'],['غبار','🌪️ غبار'],['منخفض','🌀 منخفض جوي'],['حذر','🚗 قيادة بحذر'],['سرعة','🚗 خفض السرعة']];
    const fmt=(it)=>{const t=Date.parse(it.publishedAt||it.dateTime||'');if(!Number.isFinite(t))return esc(it.date||'');const m=Math.round((Date.now()-t)/6e4);const hh=new Date(t).toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit'});return (m<60?'قبل '+Math.max(1,m)+' دقيقة':m<1440?'قبل '+Math.round(m/60)+' ساعة':'أمس')+' · '+hh};
    itemsEl.innerHTML=items.slice(0,4).map(item=>{const txt=(item.title||'')+' '+(item.summary||'');const tg=[];TAGS.forEach(x=>{if(txt.indexOf(x[0])>-1&&tg.indexOf(x[1])<0)tg.push(x[1])});return '<article class="psd-alert-item psd-c"><div class="psd-c-top"><span class="psd-c-time">'+fmt(item)+'</span><a class="psd-c-more" href="'+esc(item.url||'https://www.psd.gov.jo/ar-jo/')+'" target="_blank" rel="noopener noreferrer">التفاصيل ↗</a></div><h3>'+esc(item.title)+'</h3>'+(item.summary?'<p>'+esc(item.summary)+'</p>':'')+(tg.length?'<div class="psd-c-tags">'+tg.slice(0,4).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+'</article>'}).join('');
    if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd','active');
    const stamp=data.updatedAt?new Date(data.updatedAt):null;
-   statusEl.classList.remove('offline');statusEl.textContent='تنبيهات منشورة خلال آخر 5 ساعات · آخر تحديث آلي: '+(stamp&&!isNaN(stamp)?stamp.toLocaleString('ar-JO'):'وقت التحديث غير متاح');
+   statusEl.classList.remove('offline');statusEl.textContent='تنبيهات منشورة خلال آخر 24 ساعة · آخر تحديث آلي: '+(stamp&&!isNaN(stamp)?stamp.toLocaleString('ar-JO'):'وقت التحديث غير متاح');
   }catch(e){statusEl.classList.add('offline');statusEl.textContent=(String(e&&e.message).indexOf('HTTP 404')>-1?'خدمة تحديث تنبيهات الأمن العام لم تُفعَّل بعد (ملف البيانات غير موجود).':'تعذّر تحميل بيانات الأمن العام. راجع الروابط الرسمية أدناه.');itemsEl.innerHTML='<p class="psd-alert-item">قد تكون بيانات الأرشيف غير متاحة مؤقتًا. لا تعتمد على هذه اللوحة وحدها للتحقق من إغلاق الطرق أو الحالات الطارئة.</p>';if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd','error');}
  }
  loadPsdAlerts();setInterval(loadPsdAlerts,10*60*1000);
@@ -4279,5 +4301,7 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 <script id="weathermaster-inspired-feed-order">
 (function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
 </script>
-<script src="petra-app-shell.js?v=2" defer></script>
+<link rel="stylesheet" href="petra-app-shell.css?v=4">
+<script src="petra-rainfall.js?v=3" defer></script>
+<script src="petra-app-shell.js?v=5" defer></script>
 </body></html>

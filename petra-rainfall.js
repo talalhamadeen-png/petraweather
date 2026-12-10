@@ -14,9 +14,9 @@
 
   function defs(s, id) {
     var d = sv('defs', {}, s), g = sv('linearGradient', { id: id, x1: 0, y1: 0, x2: 0, y2: 1 }, d);
-    sv('stop', { offset: '0', 'stop-color': '#38bdf8' }, g); sv('stop', { offset: '1', 'stop-color': '#0369a1' }, g);
+    sv('stop', { offset: '0', 'stop-color': '#ffb45f' }, g); sv('stop', { offset: '1', 'stop-color': '#e87516' }, g);
     var a = sv('linearGradient', { id: id + 'a', x1: 0, y1: 0, x2: 0, y2: 1 }, d);
-    sv('stop', { offset: '0', 'stop-color': '#38bdf8', 'stop-opacity': '.55' }, a); sv('stop', { offset: '1', 'stop-color': '#38bdf8', 'stop-opacity': '0' }, a);
+    sv('stop', { offset: '0', 'stop-color': '#f28c28', 'stop-opacity': '.48' }, a); sv('stop', { offset: '1', 'stop-color': '#f28c28', 'stop-opacity': '0' }, a);
   }
   function frame(w, h, label) { var s = sv('svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': label, 'class': 'rf-svg' }); return s; }
 
@@ -72,11 +72,28 @@
     var v = ensure(); if (!v) return; v.textContent = '';
     if (!d || !d.ok) { v.appendChild(el('p', 'rf-cap', 'تعذّر تحميل بيانات الرسوم الآن، وسيُعاد المحاولة تلقائياً.')); return; }
     v.appendChild(card('نسبة المعدل الموسمي', null, ring(d.pct, 'المتراكم ' + num(d.cum) + ' ملم من معدل ' + num(d.avg) + ' ملم، أي ' + num(d.pct) + ' بالمئة'), 'متراكم ' + num(d.cum) + ' ملم من ' + num(d.avg) + ' ملم', 'rf-gauge'));
-    v.appendChild(card('مصدر كميات الأمطار', 'يدوي فقط', el('p', 'rf-cap', 'تُعرض القراءات اليومية التي يدخلها مشرف الموقع. لا تُستبدل القراءة بتقدير آلي.'), 'يُضاف كل تاريخ مرة واحدة؛ تعديل التاريخ يحدّث كميته.', 'rf-manual'));
+    v.appendChild(card('مصدر كميات الأمطار', 'تسجيلات يدوية', el('p', 'rf-cap', 'تُعرض القراءات التي يدخلها مشرف الموقع فقط، وتُضاف الإضافات اليدوية الجديدة إلى المجموع التراكمي.'), 'تجنّب إدخال الهطول نفسه في سجلين مختلفين حتى لا يتكرر احتسابه.', 'rf-manual'));
     var tot14 = d.last14.reduce(function (a, x) { return a + x.mm; }, 0);
     var dl = d.last14.map(function (x, i) { return { s: dayLabel(x.d), show: i % 2 === (d.last14.length - 1) % 2, tip: dayLabel(x.d) }; });
-    v.appendChild(card('القراءات اليدوية · آخر 14 يوماً', num(tot14) + ' ملم', bars(d.last14.map(function (x) { return x.mm; }), dl, { aria: 'مجموع القراءات اليومية اليدوية لآخر 14 يوماً: ' + num(tot14) + ' ملم' }), d.todayRecorded ? 'قراءة اليوم: ' + num(d.todayMm) + ' ملم' : 'لم تُدخل قراءة يدوية لهذا اليوم. الأيام غير المسجلة مستثناة.'));
-    v.appendChild(card('التراكم منذ آخر قياس', '+' + num(d.added) + ' ملم', curve(d.curve, d.baselineMm, 'منحنى المجموع التراكمي من ' + num(d.baselineMm) + ' إلى ' + num(d.cum) + ' ملم'), 'يبدأ من ' + num(d.baselineMm) + ' ملم (' + d.baseLabel + ') وينتهي عند ' + num(d.cum) + ' ملم'));
+    v.appendChild(card('التسجيلات اليومية · آخر 14 يوماً', num(tot14) + ' ملم', bars(d.last14.map(function (x) { return x.mm; }), dl, { aria: 'مجموع القراءات اليومية اليدوية لآخر 14 يوماً: ' + num(tot14) + ' ملم' }), d.todayRecorded ? 'قراءة اليوم: ' + num(d.todayMm) + ' ملم' : 'لم تُدخل قراءة يومية لهذا اليوم.', 'rf-daily'));
+    var week = Array.isArray(d.last7) ? d.last7 : d.last14.slice(-7);
+    var weekTotal = week.reduce(function (a, x) { return a + x.mm; }, 0);
+    var wl = week.map(function (x) { return { s: dayLabel(x.d), show: true, tip: dayLabel(x.d) }; });
+    v.appendChild(card('كميات أمطار الأسبوع', num(weekTotal) + ' ملم', bars(week.map(function (x) { return x.mm; }), wl, { aria: 'مجموع أمطار الأيام السبعة الأخيرة: ' + num(weekTotal) + ' ملم', h: 158 }), 'إجمالي التسجيلات اليدوية خلال الأيام السبعة الأخيرة.', 'rf-weekly'));
+    var months = Array.isArray(d.monthlyTotals) ? d.monthlyTotals : [];
+    var monthTotal = months.length ? months[months.length - 1].mm : 0;
+    var ml = months.map(function (x) { var p = x.month.split('-'); return { s: p[1] + '/' + p[0].slice(2), show: true, tip: x.month }; });
+    v.appendChild(card('كميات أمطار الأشهر الستة الأخيرة', num(monthTotal) + ' ملم هذا الشهر', bars(months.map(function (x) { return x.mm; }), ml, { aria: 'كميات الأمطار الشهرية لآخر ستة أشهر', h: 158 }), 'توزيع مجموع القراءات اليدوية على الأشهر، مع إبراز الشهر الحالي.', 'rf-monthly'));
+    var logBox = el('div', 'rf-log-list');
+    (Array.isArray(d.logs) ? d.logs : []).slice(0, 8).forEach(function (x) {
+      var row = el('div', 'rf-log-row'), info = el('span', 'rf-log-info');
+      info.appendChild(el('strong', null, x.type === '24h' ? 'إضافة 24 ساعة' : 'تسجيل يومي'));
+      info.appendChild(el('small', null, (x.date || '') + (x.note ? ' · ' + x.note : '')));
+      row.appendChild(info); row.appendChild(el('b', 'rf-log-mm', num(x.mm) + ' ملم')); logBox.appendChild(row);
+    });
+    if (!logBox.childNodes.length) logBox.appendChild(el('p', 'rf-cap', 'لا توجد تسجيلات أمطار حتى الآن.'));
+    v.appendChild(card('سجل تسجيلات الأمطار', (d.logs || []).length + ' عملية', logBox, 'آخر التسجيلات اليدوية المسجلة في النظام.', 'rf-logs'));
+    v.appendChild(card('منحنى التراكم الموسمي', '+' + num(d.added) + ' ملم', curve(d.curve, d.baselineMm, 'منحنى المجموع التراكمي من ' + num(d.baselineMm) + ' إلى ' + num(d.cum) + ' ملم'), 'يبدأ من ' + num(d.baselineMm) + ' ملم (' + d.baseLabel + ') وينتهي عند ' + num(d.cum) + ' ملم', 'rf-cumulative'));
   }
   document.addEventListener('petra:rain', function (e) { render(e.detail); });
   function boot() { if (window.__petraRainLast) render(window.__petraRainLast); }
