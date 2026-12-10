@@ -1,8 +1,15 @@
 {
- "updatedAt": "2026-12-09T23:15:52.881Z",
+ "updatedAt": "2026-12-10T11:25:22.018Z",
  "ok": true,
  "source": "psd.gov.jo",
  "items": [
+  {
+   "title": "الأمن العام يحذّر من الأحوال الجوية المتوقعة ويدعو إلى أخذ الاحتياطات اللازمة",
+   "url": "https://news.google.com/rss/articles/CBMi9ARBVV95cUxOWlZYN09zTlFZb3FKUVkxMk00QmNnQVRSTDd3bFU3NElDc2NsZTdzcE5SWEFqZzVYV1ZBUDZaeldCZHl1dERsNjlWamQtd29PbWh1ZFdYOFpsZkFidkZsTGxjV1AwbnVhNndBWHBtMlhrc1NBbnFiM2JKckN3VDZDRDVtLUIzNGRwQVpGU3RsbDBYRC1zMHItaFVZODdGRkVOeEwtVEQ5Vkl4WlUtWjVtUUxMWWZFclVCdTFGSDgyNTBSMDZxSTdvejM1bTcyVV9CeWczUWVEUGI3YzE1azFlS3Z1ZXRFT1ZUUVRiX3h6MHFVaVpLLW1BY054YjBFa0IwRXBHMUo0TXBzRDVNX3Vyc0RWT1N5ZmZ0VFVjcFFGZmU1UHVkQTA2OWRKTDR5R3A0Y0dybXU5ZDRVNmVfRTRKeThZZ1NUQmtxdUo3dmE3cGMwUU1MSm5pdUVkdWxGbThPMUFFdWw2ekdlNHBZazZCTjhFYkJON2Q2c0xkd3ZYSmlHZWsybm1tRmR3OURoTDBsdlRCOERNU1ZOUzdYMUtGYXQ4NEVURVZxeUdoRU9SMjFFVEhYYXlma0VXZjZodnI2cldORFBVNlRIV0hCUzZZVnItSmJEeEtncnBJdWZQM0swSG92dHZlaGZLRmlJVEpKLU5YeTdEbHNna1Q3dTBvb1hndXhDMlg1dEFWYzZvem9wTEVyRzNKcW5aalIxZGFrdGZ5TlRocWJsOU54S3NoSnp5VXRaUzVlb29NcXF4RlB2UWQ1YlRQbks3UFd2eWoyWFU3dmhPc0w2REVmVEVHa0ZvYjNUT2xrdEU2UGhKYkUtVU51?oc=5",
+   "summary": "",
+   "date": "٠٩‏/١٢‏/٢٠٢٦، ٢٣:١٦",
+   "publishedAt": "2026-12-09T20:16:57.000Z"
+  },
   {
    "title": "الأمن العام يحذر من الصقيع والضباب خلال الساعات المقبلة",
    "url": "https://news.google.com/rss/articles/CBMiygNBVV95cUxPa2s5QmpNNHhjclVmNW5UdWpUbU9MQzlRZTVHSnExZVVON0VIMFk3RlVTZkhYTmpzRFljaDhudnNfdlVJY2tjcWZ3U3ZfdzVVaHY5SnhKY2tYUmVuTmlsOTZXbkJpU015bnVtNzhXZ1Y5SDFSeE1QTjlVUWNHUmdCSlpMc093SGhGQ1lQeWJiaU5Zc2UzTFFmZ0NsYjFhS3FjRmtjRmV4YjJPQ1hZc3JtVUJwelJ2SzBLejJVWEt2cDJEU0dqNVhNeGNzeFd4cnRsUW5waGlTdVlYeFhycU16WDl0VHBqS1hjNnZsWmRXbHlkSXM2ZFhOUm5SOUlKUVpGRWp4czhGUUdCeTBTUVYyOWppLUZ2RGkyNHpZX2VYMU1temJOSVRENDN2d3ExeGkwaVRkTUM1bXVvd2NqbUZGMEgzS2VWX0NGeEs5SmVjRTBXWm5UcTRWMnFLTkhBZjc3NGRKdW9uYnhEdDBtZ1JfUl9VOUpxbVVQRVk5azVVbHY2c1QwQ2VxV2dUWThoRUxudE05R0JhTTNRWHlwUmdTemJoVzBfLTZ4VTdsVFpfQWNKSW1zQml6bFpjd2t5TV9vSGdyUGhIbW5BQQ?oc=5",
@@ -15,11 +22,11 @@
   "pages": [
    {
     "url": "news:\"الأمن العام\" الأحوال الجوية",
-    "items": 24
+    "items": 23
    },
    {
     "url": "news:\"الأمن العام\" حالة الطرق",
-    "items": 6
+    "items": 4
    },
    {
     "url": "news:\"الأمن العام\" تحذر منخفض جوي",
@@ -31,19 +38,19 @@
    },
    {
     "url": "news:\"مديرية الأمن العام\" سيول",
-    "items": 25
+    "items": 26
    },
    {
     "url": "news:\"الأمن العام\" إغلاق طريق الطقس",
-    "items": 5
+    "items": 4
    },
    {
     "url": "news:site:petra.gov.jo الأمن العام الطقس",
-    "items": 5
+    "items": 4
    }
   ],
-  "anchors": 71,
-  "matched": 52,
+  "anchors": 67,
+  "matched": 54,
   "errors": [
    "fetch failed",
    "fetch failed"
