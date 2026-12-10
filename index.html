@@ -2311,7 +2311,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var baseDay=Number.isFinite(base)?dayKey(base):String(c.seasonStart||'').slice(0,10);
     var today=dayKey(nowSec), avg=Number.isFinite(+c.seasonAverageMm)?+c.seasonAverageMm:0;
     try{
-      var readings=(Array.isArray(c.manualDaily)?c.manualDaily:[]).filter(function(x){return x&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date)&&Number.isFinite(+x.mm)&&+x.mm>=0;}).map(function(x){return {d:x.date,mm:+x.mm,at:x.at||'',updatedAt:x.updatedAt||'',visibleDays:x.visibleDays};}).sort(function(a,b){return a.d.localeCompare(b.d);});
+      var readings=(Array.isArray(c.manualDaily)?c.manualDaily:[]).filter(function(x){return x&&/^\d{4}-\\d{2}-\\d{2}$/.test(x.date)&&Number.isFinite(+x.mm)&&+x.mm>=0;}).map(function(x){return {d:x.date,mm:+x.mm,at:x.at||'',updatedAt:x.updatedAt||'',visibleDays:x.visibleDays};}).sort(function(a,b){return a.d.localeCompare(b.d);});
       var entries24=(Array.isArray(c.manual24hEntries)?c.manual24hEntries:[]).filter(function(x){return x&&Number.isFinite(+x.mm)&&+x.mm>=0&&Number.isFinite(ammanToSec(x.at));}).map(function(x){return {id:String(x.id||''),mm:+x.mm,at:x.at,sec:ammanToSec(x.at),note:String(x.note||'')};});
       function isRainVisible(x){if(x.visibleDays===undefined||+x.visibleDays===0)return true;var start=ammanToSec(x.updatedAt||x.at||x.d+'T23:59');return Number.isFinite(start)&&nowSec<start+(+x.visibleDays)*DAY;}
       var visibleReadings=readings.filter(isRainVisible), dailyMap={}; visibleReadings.forEach(function(x){dailyMap[x.d]=x.mm;});
