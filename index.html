@@ -1912,7 +1912,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 @media(max-width:380px){html:root body .container,html:root body #mainHeader{width:calc(100% - 14px)!important}html:root body .rainfall-stats{grid-template-columns:1fr!important}html:root body .rainfall-stat:last-child{grid-column:auto!important}}
 @media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
 </style>
-  <link rel="stylesheet" href="petra-app-shell.css?v=25">
+  <link rel="stylesheet" href="petra-app-shell.css?v=26">
 <style id="petra-requested-forecast-order">
 /* ترتيب الأقسام: توقعات الساعات القادمة ثم توقعات 10 أيام ثم سجل الأمطار */
 html body .container section:has(#hourlyForecast){order:3!important;grid-column:1/-1!important}
@@ -2613,14 +2613,16 @@ document.addEventListener('DOMContentLoaded', function(){
  function paintCard(id,hz,now,off){
   var card=$(CARDS[id]); if(!card)return;
   var st=card.querySelector('.status'),di=card.querySelector('.distance'),tm=card.querySelector('.time');
-  var label=hz.level==='active'?'🟠 نشط الآن':hz.level==='watch'?'🟡 متوقع':SAFE[id];
+  var label=hz.level==='active'?'🔴 تنبيه نشط':hz.level==='watch'?'🔴 تنبيه متوقع':SAFE[id];
   if(st)st.textContent=label;
   if(di)di.textContent=hz.detail;
-  var s='--',e='--',impact='لا يوجد تأثير متوقع خلال الـ36 ساعة القادمة';
-  if(hz.run){s=C.fmtTime(hz.run.start,off);e=C.fmtTime(hz.run.end,off);
-   impact='توقيت التأثير: '+C.whenText(hz.run,now,off);
-   if(hz.run.start<=now)s='الآن';}
-  if(tm)tm.innerHTML='البداية: '+s+' | النهاية: '+e+'<span class="impact-time">'+impact+'</span>';
+  function fullDate(ms){
+   return new Intl.DateTimeFormat('ar-JO',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Amman'}).format(new Date(ms));
+  }
+  var s='لا يوجد تنبيه',e='لا يوجد تنبيه',impact='لا يوجد تأثير متوقع خلال الـ36 ساعة القادمة';
+  if(hz.run){s=fullDate(hz.run.start);e=fullDate(hz.run.end);
+   impact='توقيت التأثير: '+C.whenText(hz.run,now,off);}
+  if(tm)tm.innerHTML='<div class="hazard-times"><span><b>البداية</b>'+s+'</span><span><b>النهاية</b>'+e+'</span></div><span class="impact-time">'+impact+'</span>';
   card.setAttribute('data-level',hz.level);
   card.classList.toggle('alert-active',hz.level==='active');
   card.classList.toggle('alert-watch',hz.level==='watch');
@@ -4200,7 +4202,7 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 <script id="weathermaster-inspired-feed-order">
 (function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
 </script>
-<link rel="stylesheet" href="petra-app-shell.css?v=21">
+<link rel="stylesheet" href="petra-app-shell.css?v=22">
 <script src="petra-rainfall.js?v=8" defer></script>
 <!-- App-shell tabs disabled: use the continuous WASM-inspired weather page layout. -->
 <script src="petra-current-rain.js?v=4" defer></script>
@@ -4233,40 +4235,5 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 })();
 </script>
 
-<script id="petra-hazard-status-ui">
-(function(){
- var safeWords=/آمن|مستقر|صافي|صافية|لا يوجد|غير مفعل|لا توجد|ضمن المعدل|طبيعي|طبيعية|منخفض|منخفضة|لا مؤشرات/i;
- var fmt=new Intl.DateTimeFormat('ar-JO',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
- function stamp(){return fmt.format(new Date())}
- function enhance(card){
-  if(!card)return;
-  var status=card.querySelector('.status'),time=card.querySelector('.time');
-  if(!status||!time)return;
-  var text=(status.textContent||'').trim();
-  var active=!safeWords.test(text);
-  if(card.dataset.alertActive!==(active?'1':'0')){
-   if(active){
-    card.dataset.alertStart=stamp();card.dataset.alertEnd='';
-   }else if(card.dataset.alertActive==='1'){
-    card.dataset.alertEnd=stamp();
-   }
-   card.dataset.alertActive=active?'1':'0';
-  }
-  card.classList.toggle('is-active',active);
-  card.classList.toggle('is-clear',!active);
-  var period=card.querySelector('.alert-period');
-  if(!period){period=document.createElement('div');period.className='alert-period';time.appendChild(period)}
-  var start=card.dataset.alertStart||'غير مسجل';
-  var end=active?'مستمر حتى الآن':(card.dataset.alertEnd||'لا يوجد تنبيه');
-  period.innerHTML='<span><b>بداية التنبيه</b><br>'+start+'</span><span><b>نهاية التنبيه</b><br>'+end+'</span>';
- }
- function scan(){document.querySelectorAll('.early-warning-box .alert-card').forEach(enhance)}
- function boot(){
-  scan();
-  var root=document.querySelector('.early-warning-box');
-  if(root)new MutationObserver(function(records){if(records.some(function(r){var n=r.target.nodeType===1?r.target:r.target.parentElement;return n&&(n.matches('.status')||n.closest('.status'));}))scan()}).observe(root,{subtree:true,childList:true,characterData:true});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
-})();
-</script>
+
 </body></html>
