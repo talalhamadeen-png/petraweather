@@ -23,8 +23,8 @@ jobs:
           node-version: 20
       - name: Send newly published PSD alerts to opted-in devices
         env:
-          ONESIGNAL_APP_ID: \${{ secrets.ONESIGNAL_APP_ID }}
-          ONESIGNAL_REST_API_KEY: \${{ secrets.ONESIGNAL_REST_API_KEY }}
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
           SITE_URL: https://talalhamadeen-png.github.io/petraweather/
         run: node scripts/push-psd-alerts.mjs
       - name: Persist PSD push delivery state
