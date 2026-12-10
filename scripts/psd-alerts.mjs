@@ -21,7 +21,7 @@ function parseDate(txt){
   const ms=Date.parse(iso);return Number.isFinite(ms)?{ms,hasTime,label:String(d).padStart(2,'0')+'/'+String(mo).padStart(2,'0')+'/'+y+(hasTime?' '+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'):'')}:null;
 }
 async function get(url){
-  const r=await fetch(url,{headers:{'user-agent':'Mozilla/5.0 (compatible; PetraWeatherBot/1.0)','accept-language':'ar,en;q=0.8','accept':'text/html,application/xhtml+xml'}});
+  const r=await fetch(url,{signal:AbortSignal.timeout(12000),headers:{'user-agent':'Mozilla/5.0 (compatible; PetraWeatherBot/1.0)','accept-language':'ar,en;q=0.8','accept':'text/html,application/xhtml+xml,application/rss+xml,application/xml'}});
   if(!r.ok)throw new Error('HTTP '+r.status+' '+url);
   return await r.text();
 }
@@ -38,7 +38,7 @@ function extract(html,base){
   }
   return out;
 }
-const GN_QUERIES=['"الأمن العام" الأحوال الجوية','"الأمن العام" حالة الطرق','"الأمن العام" تحذر منخفض جوي','"مديرية الأمن العام" ثلوج','"مديرية الأمن العام" سيول','"الأمن العام" إغلاق طريق الطقس','site:petra.gov.jo الأمن العام الطقس'];
+const GN_QUERIES=['"مديرية الأمن العام" (أمطار OR سيول OR ثلوج OR ضباب OR الطرق)','site:petra.gov.jo "الأمن العام" (الطقس OR الطرق OR سيول)'];
 const GN_DOMAINS=['psd.gov.jo','petra.gov.jo','org.petra.gov.jo','pt1.petra.gov.jo'];
 const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\\b[^>]*>([\\s\\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
 async function fromNews(debug){
