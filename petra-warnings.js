@@ -6,8 +6,8 @@
   var DIR = SELF_SRC ? SELF_SRC.slice(0, SELF_SRC.lastIndexOf('/') + 1) : '';
   var ROOT = DIR.replace(/preview\/$/, ''); /* بيانات الموقع المشتركة (warnings.json) في الجذر حتى لو شُغّلت المعاينة من preview/ */
   var LEVELS = {
-    info:  { label: 'معلومة', color: '#0ea5e9', ink: '#04121f' },
-    watch: { label: 'تنبيه',  color: '#f59e0b', ink: '#1a1000' },
+    info:  { label: 'معلومة', color: '#f28c28', ink: '#171717' },
+    watch: { label: 'تنبيه',  color: '#f7b45c', ink: '#171717' },
     warn:  { label: 'تحذير',  color: '#dc2626', ink: '#ffffff' }
   };
   var REFRESH_MS = 5 * 60 * 1000;
@@ -218,12 +218,13 @@
     b.innerHTML = html; b.addEventListener('click', fn);
     return b;
   }
-  function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function currentTheme() { return 'light'; }
   function applyTheme(t) {
+    t = 'light';
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('petraTheme', t); } catch (e) {}
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'light' ? '#eaf1f8' : '#0b1220');
+    if (m) m.setAttribute('content', '#f28c28');
     var b = document.getElementById('pwTheme');
     if (b) { b.innerHTML = t === 'light' ? SVG.moon : SVG.sun; b.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false'); }
     clearContrast();
