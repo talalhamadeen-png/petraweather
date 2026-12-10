@@ -2297,3 +2297,210 @@ html:root body #gfsLivePanel .gfs-cycle-cell strong{writing-mode:horizontal-tb!i
  html:root body #gfsLivePanel .gfs-dashboard-heading h2{font-size:1.22rem!important}
  html:root body #gfsLivePanel .gfs-dashboard-heading p{font-size:.72rem!important}
 }
+
+/* Petra Weather Team — premium seasonal rainfall dashboard */
+html:root body #rainfallTotalsPanel{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ padding:clamp(14px,3vw,26px)!important;box-sizing:border-box!important;
+ border:1px solid #c8dce7!important;border-top:5px solid #0e7490!important;
+ border-radius:26px!important;
+ background:linear-gradient(145deg,#f9fdff 0%,#edf6fb 48%,#e5f1f7 100%)!important;
+ box-shadow:0 18px 48px rgba(16,55,80,.13),inset 0 1px 0 #fff!important;
+ color:#102f43!important;
+}
+html:root body #rainfallTotalsPanel:before{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background-image:url("logo-petra-weather.png");
+ background-repeat:no-repeat;background-position:center 57%;
+ background-size:min(68%,390px) auto;opacity:.075;
+ filter:grayscale(1);mix-blend-mode:multiply;
+}
+html:root body #rainfallTotalsPanel:after{
+ content:"PETRA WEATHER TEAM";position:absolute;z-index:-1;right:18px;bottom:10px;
+ color:rgba(13,77,105,.10);font-size:clamp(1.15rem,4vw,2rem);
+ font-weight:900;letter-spacing:2px;pointer-events:none;
+}
+html:root body #rainfallTotalsPanel>*{position:relative;z-index:1;min-width:0}
+html:root body #rainfallTotalsPanel .rainfall-command-head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:14px!important;flex-wrap:wrap!important;margin:0 0 18px!important;
+ padding:0 0 16px!important;border-bottom:1px solid #cbdde7!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-brand-lockup{
+ display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-brand-mark{
+ display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;
+ border-radius:17px;background:linear-gradient(145deg,#0e7490,#164e63);
+ color:white;font-size:1.8rem;box-shadow:0 8px 18px rgba(14,116,144,.22);
+}
+html:root body #rainfallTotalsPanel .rainfall-eyebrow{
+ margin:0 0 4px!important;color:#0e7490!important;font-size:.68rem!important;
+ font-weight:900!important;letter-spacing:1.3px!important;line-height:1.5!important;
+}
+html:root body #rainfallTotalsPanel #rainfallTotalsTitle{
+ margin:0!important;padding:0!important;border:0!important;color:#102f43!important;
+ font-size:clamp(1.35rem,4.6vw,2rem)!important;font-weight:900!important;
+ line-height:1.4!important;display:block!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-subtitle{
+ margin:4px 0 0!important;color:#567184!important;font-size:.9rem!important;font-weight:700!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-status{
+ display:inline-flex!important;align-items:center!important;gap:8px!important;
+ padding:8px 12px!important;border-radius:999px!important;
+ color:#12664d!important;background:#e7f7ef!important;border:1px solid #a8dfc4!important;
+ font-size:.8rem!important;font-weight:900!important;white-space:nowrap!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-status i{
+ display:inline-block!important;width:9px!important;height:9px!important;border-radius:50%!important;
+ background:#19a66a!important;box-shadow:0 0 0 4px rgba(25,166,106,.13)!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero{
+ display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(130px,.7fr)!important;
+ gap:16px!important;align-items:stretch!important;margin:0 0 15px!important;
+ padding:clamp(18px,4vw,28px)!important;border-radius:23px!important;
+ color:#fff!important;background:
+ radial-gradient(circle at 8% 10%,rgba(76,201,240,.22),transparent 38%),
+ linear-gradient(125deg,#0a334b 0%,#0d526a 54%,#137b91 100%)!important;
+ border:1px solid rgba(255,255,255,.28)!important;
+ box-shadow:0 14px 30px rgba(10,64,88,.2),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-copy{min-width:0}
+html:root body #rainfallTotalsPanel .rainfall-hero-label{
+ display:block;color:#c5f2ff!important;font-size:.9rem!important;font-weight:800!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-number{
+ display:flex!important;align-items:baseline!important;gap:9px!important;margin:5px 0!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-number strong{
+ color:#fff!important;font-size:clamp(2.8rem,10vw,5.2rem)!important;
+ font-weight:900!important;line-height:1.08!important;letter-spacing:-1.5px!important;
+ font-variant-numeric:tabular-nums!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-number span{
+ color:#ffcf8b!important;font-size:1.25rem!important;font-weight:900!important;
+}
+html:root body #rainfallTotalsPanel #rainCumulativeMeta{
+ margin:7px 0 0!important;color:#d9f3fa!important;font-size:.78rem!important;
+ font-weight:700!important;line-height:1.6!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-side{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:5px!important;padding:13px!important;
+ border-radius:18px!important;background:rgba(255,255,255,.10)!important;
+ border:1px solid rgba(255,255,255,.22)!important;text-align:center!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-caption{
+ color:#d7f2f8!important;font-size:.76rem!important;font-weight:800!important;line-height:1.5!important;
+}
+html:root body #rainfallTotalsPanel #seasonProgressPercent{
+ color:#ffd08a!important;font-size:clamp(1.9rem,6vw,2.8rem)!important;
+ font-weight:900!important;line-height:1.2!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-target{
+ color:#e4f7fb!important;font-size:.76rem!important;font-weight:700!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-target b{color:#fff!important;font-weight:900!important}
+html:root body #rainfallTotalsPanel .rainfall-stats{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:10px!important;margin:0 0 15px!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-stat{
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+ min-width:0!important;min-height:116px!important;padding:14px!important;
+ border:1px solid #d3e3eb!important;border-radius:17px!important;
+ background:rgba(255,255,255,.88)!important;box-shadow:0 6px 16px rgba(16,55,80,.06)!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-stat-label{
+ color:#486578!important;font-size:.78rem!important;font-weight:900!important;line-height:1.5!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-value{
+ display:flex!important;align-items:baseline!important;gap:5px!important;margin:7px 0!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-value strong{
+ color:#0e526c!important;font-size:clamp(1.55rem,5vw,2.25rem)!important;
+ font-weight:900!important;line-height:1.2!important;font-variant-numeric:tabular-nums!important;
+ overflow-wrap:anywhere!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-value span{
+ color:#0e7490!important;font-size:.82rem!important;font-weight:900!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-stat small{
+ color:#668091!important;font-size:.68rem!important;font-weight:700!important;line-height:1.5!important;
+}
+html:root body #rainfallTotalsPanel .season-progress{
+ margin:0 0 14px!important;padding:17px!important;border-radius:18px!important;
+ background:rgba(255,255,255,.88)!important;border:1px solid #cfe0e8!important;
+}
+html:root body #rainfallTotalsPanel .season-progress-heading{
+ display:flex!important;flex-direction:row!important;justify-content:space-between!important;
+ align-items:center!important;gap:10px!important;margin:0 0 12px!important;
+ color:#17475e!important;font-size:.95rem!important;font-weight:900!important;
+}
+html:root body #rainfallTotalsPanel .season-progress-heading span{
+ color:#547184!important;font-size:.78rem!important;font-weight:800!important;
+}
+html:root body #rainfallTotalsPanel .season-progress-heading b{color:#0e7490!important;font-weight:900!important}
+html:root body #rainfallTotalsPanel .season-progress-track{
+ height:17px!important;border-radius:99px!important;background:#dbe9ef!important;
+ box-shadow:inset 0 2px 4px rgba(12,52,72,.1)!important;overflow:hidden!important;
+}
+html:root body #rainfallTotalsPanel .season-progress-track span{
+ display:block!important;height:100%!important;border-radius:99px!important;
+ background:linear-gradient(90deg,#0e7490,#32b7cf,#ffb45e)!important;
+ box-shadow:0 0 12px rgba(14,116,144,.24)!important;transition:width .7s ease!important;
+}
+html:root body #rainfallTotalsPanel .season-progress-labels{
+ display:flex!important;justify-content:space-between!important;gap:8px!important;
+ margin-top:10px!important;color:#617d8d!important;font-size:.76rem!important;font-weight:700!important;
+}
+html:root body #rainfallTotalsPanel .season-progress-labels strong{color:#17475e!important;font-weight:900!important}
+html:root body #rainfallTotalsPanel .rainfall-insight-strip{
+ display:flex!important;align-items:center!important;gap:10px!important;
+ margin:0 0 13px!important;padding:12px 14px!important;border-radius:14px!important;
+ background:rgba(224,243,249,.82)!important;border:1px solid #c5e3ec!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-insight-icon{font-size:1.25rem!important}
+html:root body #rainfallTotalsPanel .rainfall-insight-strip p{
+ margin:0!important;color:#31566b!important;font-size:.78rem!important;font-weight:700!important;line-height:1.7!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-footer{
+ display:flex!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px!important;
+ padding-top:12px!important;border-top:1px solid #cbdde7!important;
+ color:#5d7888!important;font-size:.72rem!important;font-weight:700!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-footer strong{color:#164e63!important}
+html:root body #rainfallTotalsPanel .rainfall-note{
+ margin:9px 0 0!important;color:#6c8290!important;font-size:.68rem!important;font-weight:700!important;line-height:1.7!important;
+}
+html:root body #rainfallTotalsPanel #petraRainfallCharts{margin-top:16px!important}
+html:root body #rainfallTotalsPanel .rf-card{
+ background:rgba(255,255,255,.91)!important;border:1px solid #d3e3eb!important;
+ border-radius:18px!important;box-shadow:0 7px 18px rgba(16,55,80,.06)!important;
+}
+html:root body #rainfallTotalsPanel .rf-t{color:#164e63!important;font-weight:900!important}
+html:root body #rainfallTotalsPanel .rf-cap{color:#5d7888!important}
+@media(max-width:600px){
+ html:root body #rainfallTotalsPanel{padding:13px!important;border-radius:20px!important}
+ html:root body #rainfallTotalsPanel:before{background-size:88% auto;background-position:center 52%;opacity:.065}
+ html:root body #rainfallTotalsPanel .rainfall-command-head{align-items:flex-start!important}
+ html:root body #rainfallTotalsPanel .rainfall-brand-mark{flex-basis:44px;width:44px;height:44px;font-size:1.45rem;border-radius:14px}
+ html:root body #rainfallTotalsPanel .rainfall-eyebrow{font-size:.56rem!important;letter-spacing:.7px!important}
+ html:root body #rainfallTotalsPanel #rainfallTotalsTitle{font-size:1.24rem!important}
+ html:root body #rainfallTotalsPanel .rainfall-subtitle{font-size:.76rem!important}
+ html:root body #rainfallTotalsPanel .rainfall-hero{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:17px!important}
+ html:root body #rainfallTotalsPanel .rainfall-hero-side{flex-direction:row!important;flex-wrap:wrap!important;justify-content:space-between!important}
+ html:root body #rainfallTotalsPanel #seasonProgressPercent{font-size:1.7rem!important}
+ html:root body #rainfallTotalsPanel .rainfall-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ html:root body #rainfallTotalsPanel .rainfall-stat{min-height:105px!important;padding:11px!important}
+ html:root body #rainfallTotalsPanel .rainfall-stat-remaining{grid-column:1/-1!important}
+ html:root body #rainfallTotalsPanel .rainfall-value strong{font-size:1.65rem!important}
+ html:root body #rainfallTotalsPanel .season-progress{padding:13px!important}
+ html:root body #rainfallTotalsPanel .season-progress-heading{align-items:flex-start!important;flex-direction:column!important}
+ html:root body #rainfallTotalsPanel .season-progress-labels{display:grid!important;grid-template-columns:1fr 1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html:root body #rainfallTotalsPanel .season-progress-track span{transition:none!important}
+}
