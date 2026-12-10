@@ -1372,3 +1372,63 @@ html:root body .container main>.panel{margin:0!important}
  html:root body .psd-alert-links{gap:6px!important;margin-top:7px!important}
  html:root body .psd-alert-links a{padding:8px 10px!important}
 }
+
+
+/* Prayer times: dedicated pearl-white square-card board. */
+html body #currentWeatherSection #prayerStrip.pr-strip{
+ grid-area:pray!important;display:block!important;width:100%;min-width:0;
+ margin:8px 0 0!important;padding:12px!important;border-radius:18px!important;
+ background:linear-gradient(145deg,#fff,#f1f6fa)!important;color:#172b3a!important;
+ border:1px solid #d6e2eb!important;box-shadow:0 8px 22px rgba(12,35,55,.13)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html body #currentWeatherSection #prayerStrip .pr-board-head{
+ display:flex;align-items:center;justify-content:space-between;gap:7px 12px;
+ flex-wrap:wrap;margin:0 0 10px;padding:0 0 9px;border-bottom:1px solid #dce6ed;
+ color:#173b54;font-size:.86rem;font-weight:800;
+}
+html body #currentWeatherSection #prayerStrip .pr-board-head strong{font-size:.95rem;color:#123b66}
+html body #currentWeatherSection #prayerStrip .pr-board-next,
+html body #currentWeatherSection #prayerStrip .pr-current-label{font-size:.72rem;color:#526879;font-weight:700}
+html body #currentWeatherSection #prayerStrip .pr-board-head b{color:#0e596b;font-weight:900}
+html body #currentWeatherSection #prayerStrip #prCd{font-variant-numeric:tabular-nums;direction:ltr;display:inline-block;color:#b45b16;font-weight:900}
+html body #currentWeatherSection #prayerStrip .pr-chips{
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ gap:7px!important;width:100%;margin:0!important;padding:0!important;overflow:visible!important;
+}
+html body #currentWeatherSection #prayerStrip .pr-chip{
+ min-width:0!important;min-height:92px;padding:8px 4px!important;
+ display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:4px;
+ border-radius:13px!important;border:1px solid #d9e4ec!important;
+ background:linear-gradient(180deg,#fff,#eaf2f7)!important;color:#173b54!important;
+ line-height:1.25!important;box-shadow:0 3px 8px rgba(20,50,70,.07);
+ transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+html body #currentWeatherSection #prayerStrip .pr-chip .pr-icon{font-size:1.55rem;line-height:1.2}
+html body #currentWeatherSection #prayerStrip .pr-chip strong{font-size:.78rem;color:#173b54;font-weight:900}
+html body #currentWeatherSection #prayerStrip .pr-chip b{font-size:.78rem;color:#23445b;font-weight:900;white-space:nowrap}
+html body #currentWeatherSection #prayerStrip .pr-chip.cur{
+ background:linear-gradient(180deg,#fff4e7,#ffe0bd)!important;border:1px solid #f0a04c!important;
+ box-shadow:0 0 0 1px rgba(240,160,76,.16) inset;
+}
+html body #currentWeatherSection #prayerStrip .pr-chip.nxt{border-color:#d8a74c!important}
+html body #currentWeatherSection #prayerStrip .pr-chip.pr-entering{
+ animation:petraPrayerEntryFlash .85s ease-in-out infinite!important;
+ border:2px solid #e87516!important;position:relative;z-index:2;
+}
+@keyframes petraPrayerEntryFlash{
+ 0%,100%{box-shadow:0 0 0 0 rgba(239,125,24,.12);filter:brightness(1)}
+ 50%{box-shadow:0 0 0 5px rgba(239,125,24,.24),0 0 18px rgba(239,125,24,.5);filter:brightness(1.08)}
+}
+@media(max-width:760px){
+ html body #currentWeatherSection #prayerStrip.pr-strip{padding:10px!important;margin-top:6px!important}
+ html body #currentWeatherSection #prayerStrip .pr-board-head{gap:5px 8px;margin-bottom:8px}
+ html body #currentWeatherSection #prayerStrip .pr-board-head strong{width:100%;font-size:.88rem}
+ html body #currentWeatherSection #prayerStrip .pr-board-next,
+ html body #currentWeatherSection #prayerStrip .pr-current-label{font-size:.68rem}
+ html body #currentWeatherSection #prayerStrip .pr-chips{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ html body #currentWeatherSection #prayerStrip .pr-chip{min-height:82px;padding:6px 3px!important}
+ html body #currentWeatherSection #prayerStrip .pr-chip .pr-icon{font-size:1.4rem}
+ html body #currentWeatherSection #prayerStrip .pr-chip strong,
+ html body #currentWeatherSection #prayerStrip .pr-chip b{font-size:.76rem}
+}
