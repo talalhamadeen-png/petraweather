@@ -2395,7 +2395,7 @@ html:root body #rainfallTotalsPanel .rainfall-hero-side{
 html:root body #rainfallTotalsPanel .rainfall-hero-caption{
  color:#d7f2f8!important;font-size:.76rem!important;font-weight:800!important;line-height:1.5!important;
 }
-html:root body #rainfallTotalsPanel #seasonProgressPercent{
+html:root body #rainfallTotalsPanel #seasonProgressHeroPercent{
  color:#ffd08a!important;font-size:clamp(1.9rem,6vw,2.8rem)!important;
  font-weight:900!important;line-height:1.2!important;
 }
@@ -2492,7 +2492,7 @@ html:root body #rainfallTotalsPanel .rf-cap{color:#5d7888!important}
  html:root body #rainfallTotalsPanel .rainfall-subtitle{font-size:.76rem!important}
  html:root body #rainfallTotalsPanel .rainfall-hero{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:17px!important}
  html:root body #rainfallTotalsPanel .rainfall-hero-side{flex-direction:row!important;flex-wrap:wrap!important;justify-content:space-between!important}
- html:root body #rainfallTotalsPanel #seasonProgressPercent{font-size:1.7rem!important}
+ html:root body #rainfallTotalsPanel #seasonProgressHeroPercent{font-size:1.7rem!important}
  html:root body #rainfallTotalsPanel .rainfall-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
  html:root body #rainfallTotalsPanel .rainfall-stat{min-height:105px!important;padding:11px!important}
  html:root body #rainfallTotalsPanel .rainfall-stat-remaining{grid-column:1/-1!important}
