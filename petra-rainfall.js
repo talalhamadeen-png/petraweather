@@ -81,7 +81,6 @@
     var v = ensure(); if (!v) return; v.textContent = '';
     if (!d || !d.ok) { v.appendChild(el('p', 'rf-cap', 'تعذّر تحميل بيانات الرسوم الآن، وسيُعاد المحاولة تلقائياً.')); return; }
     v.appendChild(card('نسبة المعدل الموسمي', null, ring(d.pct, 'المتراكم ' + num(d.cum) + ' ملم من معدل ' + num(d.avg) + ' ملم، أي ' + num(d.pct) + ' بالمئة'), 'متراكم ' + num(d.cum) + ' ملم من ' + num(d.avg) + ' ملم', 'rf-gauge'));
-    v.appendChild(card('مصدر كميات الأمطار', 'تسجيلات يدوية', el('p', 'rf-cap', 'تُعرض القراءات التي يدخلها مشرف الموقع فقط، وتُضاف الإضافات اليدوية الجديدة إلى المجموع التراكمي.'), 'تجنّب إدخال الهطول نفسه في سجلين مختلفين حتى لا يتكرر احتسابه.', 'rf-manual'));
     var tot14 = d.last14.reduce(function (a, x) { return a + x.mm; }, 0);
     var dl = d.last14.map(function (x, i) { return { s: dayLabel(x.d), show: i % 2 === (d.last14.length - 1) % 2, tip: dayLabel(x.d) }; });
     v.appendChild(card('التسجيلات اليومية · آخر 14 يوماً', num(tot14) + ' ملم', bars(d.last14.map(function (x) { return x.mm; }), dl, { aria: 'مجموع القراءات اليومية اليدوية لآخر 14 يوماً: ' + num(tot14) + ' ملم' }), d.todayRecorded ? 'قراءة اليوم: ' + num(d.todayMm) + ' ملم' : 'لم تُدخل قراءة يومية لهذا اليوم.', 'rf-daily'));
