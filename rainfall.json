@@ -5,11 +5,16 @@
   "lon": 35.48,
   "seasonStart": "2026-09-01",
   "seasonAverageMm": 172.4,
-  "baselineMm": 37.5,
-  "baselineAt": "2026-12-10T19:35",
+  "baselineMm": 32,
+  "baselineAt": "2026-12-10T21:39",
   "manual24h": null,
   "manualDaily": [],
   "log": [
+    {
+      "at": "2026-12-10T21:39",
+      "action": "season",
+      "mm": 32
+    },
     {
       "at": "2026-12-10T21:38",
       "action": "manualDailyDelete",
