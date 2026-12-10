@@ -1525,3 +1525,44 @@ html body #currentWeatherSection #prayerStrip .pr-chip.pr-entering{
  html:root body #rainfallTotalsPanel .rf-card svg,
  html:root body #rainfallTotalsPanel .rf-card .rf-svg{height:72px!important;max-height:72px!important}
 }
+
+
+/* Layout correction based on marked mobile gaps. */
+html:root body #currentWeatherSection{
+ grid-template-areas:"ttl" "sum" "grid" "meta" "pray"!important;
+ grid-template-rows:auto!important;
+ gap:8px!important;
+}
+html:root body #currentWeatherSection>.wx-stage{display:none!important}
+html:root body .location-toolbar{gap:6px!important;margin:0!important}
+html:root body .location-toolbar .jordan-places-panel{margin:0!important;padding:7px 9px!important}
+html:root body .location-toolbar .location-status{margin:0!important;padding:2px 0!important}
+html:root body .early-warning-box .alerts-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:7px!important;align-items:stretch!important;
+}
+html:root body .early-warning-box .alert-card{min-height:0!important;height:100%!important}
+html:root body #rainfallTotalsPanel{padding:12px!important}
+html:root body #rainfallTotalsPanel .rainfall-head{margin:0 0 7px!important;padding:0!important;gap:6px!important}
+html:root body #rainfallTotalsPanel .rainfall-head h2{margin:0!important;padding:0 0 6px!important}
+html:root body #rainfallTotalsPanel .rainfall-subtitle{margin:3px 0 0!important}
+html:root body #rainfallTotalsPanel .rainfall-stats{margin:7px 0!important}
+html:root body #rainfallTotalsPanel .season-progress{padding:8px 0!important;margin:0!important}
+html:root body #rainfallTotalsPanel .rf-viz{margin:3px 0 0!important}
+html:root body #rainfallTotalsPanel .rf-card{padding:7px 0!important;gap:4px!important}
+html:root body #rainfallTotalsPanel .rf-card .rf-svg{
+ height:76px!important;min-height:0!important;max-height:76px!important;width:100%!important;
+}
+html:root body #rainfallTotalsPanel .rf-card .rf-h{margin:0!important;padding:0!important}
+html:root body #rainfallTotalsPanel .rf-card .rf-cap{margin:1px 0 0!important;line-height:1.4!important}
+@media(max-width:760px){
+ html:root body #currentWeatherSection{
+  grid-template-areas:"ttl" "sum" "grid" "meta" "pray"!important;
+  gap:7px!important;padding:10px!important;
+ }
+ html:root body #currentWeatherSection>.weather-details-text{padding:7px 9px!important}
+ html:root body .early-warning-box .alerts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html:root body .early-warning-box .alert-card{padding:8px 6px!important}
+ html:root body .location-toolbar{padding:8px!important}
+ html:root body #rainfallTotalsPanel .rf-card .rf-svg{height:68px!important;max-height:68px!important}
+}
