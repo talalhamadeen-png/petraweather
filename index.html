@@ -1912,7 +1912,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 @media(max-width:380px){html:root body .container,html:root body #mainHeader{width:calc(100% - 14px)!important}html:root body .rainfall-stats{grid-template-columns:1fr!important}html:root body .rainfall-stat:last-child{grid-column:auto!important}}
 @media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
 </style>
-  <link rel="stylesheet" href="petra-app-shell.css?v=35">
+  <link rel="stylesheet" href="petra-app-shell.css?v=36">
 <style id="petra-requested-forecast-order">
 /* ترتيب الأقسام: توقعات الساعات القادمة ثم توقعات 10 أيام ثم سجل الأمطار */
 html body .container section:has(#hourlyForecast){order:3!important;grid-column:1/-1!important}
@@ -1986,50 +1986,68 @@ html body #rainfallTotalsPanel{order:5!important;grid-column:1/-1!important}
 </div><p class="live-data-meta">وقت الرصد بحسب المصدر: <span id="observationTime">--</span></p></section>
 <section class="panel"><h2>⏰ توقعات درجات الحرارة والأجواء للساعات القادمة</h2><div class="hourly-scroll" id="hourlyForecast"><div class="hourly-item">جارٍ تحميل التوقعات الساعية...</div></div><p class="live-data-meta">تُحدّث هذه البيانات تلقائياً كل 15 دقيقة، وقد لا يعني ذلك صدور دورة جديدة من النموذج العددي.</p></section>
 <section aria-labelledby="rainfallTotalsTitle" class="panel rainfall-totals-panel" id="rainfallTotalsPanel">
-<div class="rainfall-head">
-<div>
-<p class="rainfall-eyebrow">RAINFALL MONITOR</p>
-<h2 id="rainfallTotalsTitle">🌧️ كميات الأمطار – الموسم المطري الحالي</h2>
-<p class="rainfall-subtitle">لواء البترا · تُحدّث الإجماليات من القراءات اليدوية فقط</p>
-</div>
-<span class="rainfall-status"><i></i> متابعة القراءات اليدوية</span>
-</div>
-<div class="rainfall-stats">
-<article class="rainfall-stat rainfall-stat-24h">
-<span class="rainfall-stat-label">كمية الأمطار خلال آخر 24 ساعة</span>
-<div class="rainfall-value"><strong id="rain24hValue">--</strong><span>ملم</span></div>
-<small id="rain24hMeta">بانتظار بيانات الهطول</small>
-</article>
-<article class="rainfall-stat rainfall-stat-season">
-<span class="rainfall-stat-label">المعدل الموسمي للأمطار</span>
-<div class="rainfall-value"><strong id="rainSeasonValue">172.4</strong><span>ملم</span></div>
-<small id="rainSeasonMeta">الإجمالي المعتمد الذي أدخله مشرف الموقع</small>
-</article>
-<article class="rainfall-stat rainfall-stat-today">
-<span class="rainfall-stat-label">مجموع الأمطار المتراكمة حتى تاريخه</span>
-<div class="rainfall-value"><strong id="rainCumulativeValue">17.0</strong><span>ملم</span></div>
-<small id="rainCumulativeMeta">الإجمالي المتراكم المسجّل حتى الآن</small>
-</article>
-</div>
-<div aria-label="التقدم نحو إجمالي الموسم المطري" class="season-progress" role="group">
-<div class="season-progress-heading">
-<strong>التقدم في الموسم المطري</strong>
-<span><b id="seasonProgressPercent">9.9%</b> من 172.4 ملم</span>
-</div>
-<div aria-label="نسبة الأمطار المتراكمة من إجمالي الموسم" aria-valuemax="172.4" aria-valuemin="0" aria-valuenow="17" class="season-progress-track" role="progressbar">
-<span id="seasonProgressFill" style="width:4.64%"></span>
-</div>
-<div class="season-progress-labels">
-<span>المتراكم: <strong id="seasonProgressCurrent">17.0 ملم</strong></span>
-<span>المتبقي: <strong id="seasonProgressRemaining">155.4 ملم</strong></span>
-<span>الإجمالي: <strong>172.4 ملم</strong></span>
-</div>
-</div>
-<div class="rainfall-footer">
-<span>آخر تحديث: <strong id="rainfallUpdatedAt">بانتظار البيانات</strong></span>
-<span id="rainfallDataSource">المصدر: سجل الأمطار اليدوي</span>
-</div>
-<p class="rainfall-note">تُحدّث الكميات من سجل المشرف اليدوي. كل عملية إدخال يدوي، سواء كانت قراءة يومية أو قراءة خلال آخر 24 ساعة، تُضاف إلى المجموع التراكمي. تجنّب إدخال الكمية نفسها مرتين.</p>
+  <div class="rainfall-command-head">
+    <div class="rainfall-brand-lockup">
+      <span class="rainfall-brand-mark" aria-hidden="true">🌧</span>
+      <div>
+        <p class="rainfall-eyebrow">PETRA WEATHER TEAM · SEASONAL RAINFALL INTELLIGENCE</p>
+        <h2 id="rainfallTotalsTitle">لوحة الموسم المطري الحالي</h2>
+        <p class="rainfall-subtitle">لواء البترا · رصد تراكمي وتحليل القراءات المطرية المسجلة</p>
+      </div>
+    </div>
+    <span class="rainfall-status"><i></i> سجل الأمطار اليدوي</span>
+  </div>
+  <div class="rainfall-hero">
+    <div class="rainfall-hero-copy">
+      <span class="rainfall-hero-label">إجمالي الهطول التراكمي للموسم</span>
+      <div class="rainfall-hero-number"><strong id="rainCumulativeValue">--</strong><span>ملم</span></div>
+      <p id="rainCumulativeMeta">بانتظار تحديث سجل الأمطار</p>
+    </div>
+    <div class="rainfall-hero-side">
+      <span class="rainfall-hero-caption">نسبة الإنجاز من المعدل الموسمي</span>
+      <strong id="seasonProgressPercent">--%</strong>
+      <span class="rainfall-hero-target">المعدل المعتمد: <b id="rainSeasonValue">--</b> ملم</span>
+    </div>
+  </div>
+  <div class="rainfall-stats">
+    <article class="rainfall-stat rainfall-stat-24h">
+      <span class="rainfall-stat-label">هطول آخر 24 ساعة</span>
+      <div class="rainfall-value"><strong id="rain24hValue">--</strong><span>ملم</span></div>
+      <small id="rain24hMeta">بانتظار بيانات الهطول</small>
+    </article>
+    <article class="rainfall-stat rainfall-stat-season">
+      <span class="rainfall-stat-label">المعدل الموسمي المرجعي</span>
+      <div class="rainfall-value"><strong id="rainSeasonValue">--</strong><span>ملم</span></div>
+      <small id="rainSeasonMeta">المعدل المعتمد للمقارنة</small>
+    </article>
+    <article class="rainfall-stat rainfall-stat-today rainfall-stat-remaining">
+      <span class="rainfall-stat-label">المتبقي لبلوغ المعدل</span>
+      <div class="rainfall-value"><strong id="seasonProgressRemainingValue">--</strong><span>ملم</span></div>
+      <small>الفرق بين المتراكم والمعدل الموسمي</small>
+    </article>
+  </div>
+  <div aria-label="التقدم نحو المعدل الموسمي للأمطار" class="season-progress" role="group">
+    <div class="season-progress-heading">
+      <strong>مؤشر التقدم الموسمي</strong>
+      <span>المتراكم: <b id="seasonProgressCurrent">-- ملم</b></span>
+    </div>
+    <div aria-label="نسبة الأمطار المتراكمة من المعدل الموسمي" aria-valuemax="172.4" aria-valuemin="0" aria-valuenow="0" class="season-progress-track" role="progressbar">
+      <span id="seasonProgressFill" style="width:0%"></span>
+    </div>
+    <div class="season-progress-labels">
+      <span>المتبقي: <strong id="seasonProgressRemaining">-- ملم</strong></span>
+      <span>المعدل المرجعي: <strong id="rainSeasonTarget">-- ملم</strong></span>
+    </div>
+  </div>
+  <div class="rainfall-insight-strip">
+    <span class="rainfall-insight-icon" aria-hidden="true">📊</span>
+    <p>لوحة متابعة الموسم المطري في لواء البترا، تعرض القراءات المسجلة وتطور التراكم مقارنة بالمعدل الموسمي المعتمد.</p>
+  </div>
+  <div class="rainfall-footer">
+    <span>آخر تحديث للسجل: <strong id="rainfallUpdatedAt">بانتظار البيانات</strong></span>
+    <span id="rainfallDataSource">المصدر: سجل الأمطار اليدوي</span>
+  </div>
+  <p class="rainfall-note">تعتمد الإجماليات على القراءات اليدوية المسجلة في النظام، ولا تُخلط بتقديرات النماذج الجوية أو بيانات الهطول اللحظية.</p>
 </section>
 <section class="early-warning-box"><h2>⚠️ مؤشرات الطقس الخطرة (ليست تنبيهات رسمية مباشرة)</h2><p class="alert-note" style="margin:-4px 0 8px;color:#607080;font-size:.84rem">تُحسب هذه المؤشرات تلقائيًا لموقعك المختار من نماذج الطقس المفتوحة (Open-Meteo / ECMWF) وبيانات الغبار من Copernicus CAMS. هي مؤشرات استرشادية وليست تنبيهات رسمية؛ راجع الجهات الرسمية عند وجود حالة جوية مؤثرة.</p><p id="hazardUpdated">جارٍ فحص المؤشرات لموقعك…</p><div class="alerts-grid">
 <div class="alert-card" id="lightningActivityCard"><span class="title">⚡ نشاط البروق</span><span class="status">🟡 راقب خريطة البرق المباشر</span><span class="distance" id="lightningActivityDistance">تابع خريطة البرق المباشر لمعرفة النشاط القريب</span><span class="time">⚠️ خرائط المتابعة ليست بديلاً عن التحذيرات الرسمية.</span></div>
@@ -4247,7 +4265,7 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 <script id="weathermaster-inspired-feed-order">
 (function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
 </script>
-<link rel="stylesheet" href="petra-app-shell.css?v=35">
+<link rel="stylesheet" href="petra-app-shell.css?v=36">
 <script src="petra-rainfall.js?v=8" defer></script>
 <!-- App-shell tabs disabled: use the continuous WASM-inspired weather page layout. -->
 <script src="petra-current-rain.js?v=4" defer></script>
