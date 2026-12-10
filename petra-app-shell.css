@@ -1,5 +1,5 @@
 /* Petra Weather App Shell — pearl / silver design system */
-:root{--pw-ink:#182b3c;--pw-muted:#637789;--pw-line:rgba(112,135,153,.22);--pw-pearl:#f4f7fa;--pw-white:#fff;--pw-silver:#e6edf2;--pw-blue:#2d789d;--pw-blue-deep:#205c7b;--pw-shadow:0 18px 48px rgba(34,58,76,.09);--pw-radius:24px}
+:root{--pw-ink:#182b3c;--pw-muted:#637789;--pw-line:rgba(112,135,153,.22);--pw-pearl:#f4f7fa;--pw-white:#fff;--pw-silver:#e6edf2;--pw-blue:#2d789d;--pw-blue-deep:#205c7b;--pw-shadow:0 18px 48px rgba(34,58,76,.09);--pw-radius:24px;--pw-canvas:#f6f8fa;--pw-surface:#fff;--pw-surface-soft:#eef3f6;--pw-border:#d8e1e7;--pw-focus:#176b91;--pw-danger:#b42332;--pw-success:#167653;--pw-warning:#9a5c00;--pw-space-1:4px;--pw-space-2:8px;--pw-space-3:12px;--pw-space-4:16px;--pw-space-5:24px;--pw-space-6:32px;--pw-motion-fast:100ms;--pw-motion-base:200ms;--pw-motion-slow:320ms}
 html[data-theme="light"]{color-scheme:light}
 html:root body{background:radial-gradient(ellipse at 78% -10%,rgba(176,207,224,.42),transparent 42%),linear-gradient(180deg,#f7f9fb 0%,#eaf0f4 100%)!important;color:var(--pw-ink)!important}
 html:root body #mainHeader{width:min(100% - 34px,1440px)!important;max-width:1440px!important;min-height:210px!important;margin:18px auto 0!important;padding:26px 28px!important;align-items:flex-start!important;justify-content:center!important;text-align:right!important;border:1px solid rgba(255,255,255,.72)!important;border-radius:28px!important;background:linear-gradient(90deg,rgba(12,37,56,.83),rgba(18,57,78,.40)),url('hero-petra.jpg') center 48%/cover!important;box-shadow:0 22px 55px rgba(27,53,70,.18)!important}
@@ -36,3 +36,112 @@ body[data-pw-view="forecast"] .gfs-live-panel,body[data-pw-view="radar"] .gfs-fo
 @media(max-width:1099px){#pwMobileNav{position:fixed;z-index:120;bottom:max(10px,env(safe-area-inset-bottom));left:12px;right:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px;background:rgba(255,255,255,.94);border:1px solid rgba(126,150,168,.26);border-radius:20px;box-shadow:0 12px 40px rgba(26,55,73,.18);backdrop-filter:blur(20px);direction:rtl}.pw-mobile-btn{display:grid;justify-items:center;align-content:center;gap:2px;min-height:54px;border:0;border-radius:14px;background:transparent;color:#718595;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer}.pw-mobile-btn .pw-nav-icon{font-size:19px}.pw-mobile-btn[aria-current="page"]{background:#e8f1f5;color:#1d5e7e}.pw-mobile-title{display:block}html:root body .container{padding:14px!important;margin-bottom:105px!important}html:root body #mainHeader{width:calc(100% - 24px)!important;min-height:190px!important;margin-top:12px!important;padding:22px 18px!important}html:root body #mainHeader .site-logo{width:54px!important;height:54px!important;top:16px;left:16px}html:root body .container{width:calc(100% - 24px)!important}}
 @media(max-width:560px){html:root body #mainHeader{min-height:185px!important;border-radius:22px!important}html:root body #mainHeader h1{max-width:78%;font-size:1.5rem!important}html:root body #mainHeader p{max-width:82%;font-size:.85rem!important}html:root body #mainHeader .date-badge{font-size:.75rem!important}html:root body .container{padding:10px!important;gap:12px!important}html:root body :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box){padding:15px!important;border-radius:18px!important}html:root body #currentWeatherSection{padding:17px!important}html:root body #currentWeatherSection .weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html:root body #currentWeatherSection .weather-grid .w-item:first-child{grid-column:1/-1!important;grid-row:auto!important;min-height:145px!important;align-items:center!important;text-align:center!important}html:root body #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(3.7rem,18vw,5.4rem)!important}}
 @media(prefers-reduced-motion:reduce){.pw-nav-btn,.pw-mobile-btn{transition:none!important}}
+
+
+/* UI UX Pro Max refinement — dashboard / real-time weather, Arabic RTL */
+:root{
+  color-scheme:light;
+  --pw-canvas:#f6f8fa;
+  --pw-surface:#ffffff;
+  --pw-surface-soft:#eef3f6;
+  --pw-border:#d8e1e7;
+  --pw-focus:#176b91;
+  --pw-danger:#b42332;
+  --pw-success:#167653;
+  --pw-warning:#9a5c00;
+  --pw-shadow-1:0 2px 8px rgba(24,43,60,.045);
+  --pw-shadow-2:0 10px 30px rgba(24,43,60,.075);
+  --pw-shadow-3:0 18px 44px rgba(24,43,60,.10);
+}
+html,body{min-height:100%;background-color:var(--pw-canvas)!important}
+html:root body{
+  background:
+    radial-gradient(ellipse at 85% 0%,rgba(202,220,231,.42),transparent 34%),
+    linear-gradient(180deg,#f9fbfc 0%,#eef3f6 100%)!important;
+  color:var(--pw-ink)!important;
+}
+html:root body #mainHeader{
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    linear-gradient(100deg,rgba(12,35,52,.82),rgba(23,67,88,.54)),
+    url('hero-petra.jpg') center 48%/cover!important;
+  border:1px solid rgba(255,255,255,.75)!important;
+  border-bottom:1px solid rgba(255,255,255,.75)!important;
+  box-shadow:var(--pw-shadow-3)!important;
+}
+html:root body #mainHeader:after{
+  content:"";position:absolute;inset:auto 0 0;height:3px;z-index:-1;
+  background:linear-gradient(90deg,transparent,#c3d8e3,#fff,#c3d8e3,transparent);
+}
+html:root body .container{
+  background:rgba(255,255,255,.74)!important;
+  border-color:rgba(255,255,255,.9)!important;
+  box-shadow:var(--pw-shadow-2)!important;
+}
+html:root body :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box,#detailedBulletin,#psdPublicSafetyAlerts,#weatherNewsPanel,#weatherNotificationPanel,#rainfallTotalsPanel,#tenDayForecastPanel,#windySatellitePanel,#zoomEarthSatellitePanel,#sat24StormPanel,.gfs-live-panel){
+  border-color:var(--pw-border)!important;
+  box-shadow:var(--pw-shadow-1)!important;
+  transition:box-shadow var(--pw-motion-base) ease,border-color var(--pw-motion-base) ease,transform var(--pw-motion-base) ease!important;
+}
+html:root body :is(.panel,.early-warning-box,.social-footer-box):hover{
+  box-shadow:var(--pw-shadow-2)!important;border-color:#c5d5df!important;
+}
+html:root body :is(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--pw-focus)!important;
+  outline-offset:3px!important;
+}
+html:root body :is(button,.gps-btn,#searchLocationBtn,.notification-primary,.notification-secondary,.pw-nav-btn,.pw-mobile-btn){
+  min-height:44px;
+  touch-action:manipulation;
+}
+html:root body .w-item,
+html:root body .rainfall-stat,
+html:root body .alert-card{
+  box-shadow:var(--pw-shadow-1)!important;
+}
+html:root body .rainfall-stat{border-color:var(--pw-border)!important}
+html:root body .alert-card{line-height:1.65}
+#pwAppSidebar{
+  width:232px;
+  border-color:rgba(190,207,218,.75);
+  box-shadow:var(--pw-shadow-3);
+}
+.pw-side-brand img{background:#edf3f6;border:1px solid var(--pw-border)}
+.pw-nav-btn .pw-nav-icon,.pw-mobile-btn .pw-nav-icon{
+  display:inline-grid;place-items:center;
+  width:24px;height:24px;
+}
+.pw-nav-btn[aria-current="page"]{
+  background:linear-gradient(135deg,#e8f1f5,#f7fafb);
+  border-color:#c6d9e4;
+  color:#174e6a;
+  box-shadow:inset -3px 0 #397f9e,0 3px 10px rgba(32,92,123,.07);
+}
+.pw-mobile-btn[aria-current="page"]{
+  background:#e6f0f5;color:#174e6a;
+}
+.pw-view-heading{
+  padding:8px 2px 12px;
+  border-bottom:1px solid rgba(112,135,153,.18);
+}
+.pw-view-heading p{line-height:1.65}
+html:root body :is(input[type=text],input[type=search],input:not([type]),select,textarea){
+  min-height:44px;
+}
+@media(max-width:1099px){
+  #pwMobileNav{
+    bottom:max(12px,env(safe-area-inset-bottom));
+    box-shadow:0 14px 38px rgba(24,43,60,.16);
+    padding:8px;
+  }
+  .pw-mobile-btn{min-height:56px;font-size:11px}
+  html:root body .container{padding-bottom:120px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html:root body *,html:root body *:before,html:root body *:after{
+    scroll-behavior:auto!important;animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important;
+  }
+}
