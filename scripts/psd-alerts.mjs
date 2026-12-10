@@ -39,7 +39,7 @@ function extract(html,base){
   return out;
 }
 const GN_QUERIES=['"الأمن العام" الأحوال الجوية','"الأمن العام" حالة الطرق','"الأمن العام" تحذر منخفض جوي','"مديرية الأمن العام" ثلوج','"مديرية الأمن العام" سيول','"الأمن العام" إغلاق طريق الطقس','site:petra.gov.jo الأمن العام الطقس'];
-const GN_DOMAINS=['royanews.tv','royanews.com','royanews.net','roya.tv','almamlakatv.com','jo24.net','alrai.com','alghad.com','ammonnews.net','sarayanews.com','jordannews.jo','petra.gov.jo','khaberni.com','factjo.com','gerasanews.com','alawalnews.com','almadenahnews.com','jordanzad.com','hala.jo','psd.gov.jo'];
+const GN_DOMAINS=['psd.gov.jo','petra.gov.jo','org.petra.gov.jo','pt1.petra.gov.jo'];
 const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\\b[^>]*>([\\s\\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
 async function fromNews(debug){
   const out=[];
@@ -54,7 +54,7 @@ async function fromNews(debug){
         if(!title||!link||!Number.isFinite(pub))continue;
         if(!GN_DOMAINS.some(d=>h===d||h.endsWith('.'+d)))continue;
         if(!/الأمن العام|الأمن|المرور|الدفاع المدني/.test(title)||!KEYWORDS.test(title))continue;
-        out.push({title,url:link,date:{ms:pub,label:new Date(pub).toLocaleString('ar-JO',{timeZone:'Asia/Amman',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}});n++;
+        out.push({title,url:link,source:src||h,date:{ms:pub,label:new Date(pub).toLocaleString('ar-JO',{timeZone:'Asia/Amman',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}});n++;
       }
       debug.pages.push({url:'news:'+q,items:n});
     }catch(e){debug.errors.push('news '+q+': '+String(e.message||e))}
@@ -80,7 +80,7 @@ async function main(){
     if(!first){first=it.date?it.date.ms:(firstRun?0:now);state.seen[it.url]=first}
     const pub=it.date?it.date.ms:first;
     if(!pub||now-pub>72*36e5)continue;
-    items.push({title:it.title,url:it.url,summary:'',date:it.date?it.date.label:new Date(pub).toLocaleString('ar-JO',{timeZone:'Asia/Amman'}),publishedAt:new Date(pub).toISOString()});
+    items.push({title:it.title,url:it.url,summary:'',source:it.source||'مديرية الأمن العام',date:it.date?it.date.label:new Date(pub).toLocaleString('ar-JO',{timeZone:'Asia/Amman'}),publishedAt:new Date(pub).toISOString()});
   }
   items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
   for(const k of Object.keys(state.seen)){if(now-state.seen[k]>14*864e5&&state.seen[k]!==0)delete state.seen[k]}
