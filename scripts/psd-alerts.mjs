@@ -10,9 +10,7 @@ const statePath=path.join(root,'data','psd-state.json');
 const PAGES=(process.env.PSD_URLS||[
  'https://www.psd.gov.jo/ar-jo/المحتوى/أرشيف-الأخبار/',
  'https://www.psd.gov.jo/ar-jo/',
- 'https://psd.gov.jo/ar-jo/المحتوى/أرشيف-الأخبار/',
- 'https://org.petra.gov.jo/Include/ListNews.jsp?lang=ar&name=local_news',
- 'https://org.petra.gov.jo/Include/ListNews.jsp?lang=ar&name=news'
+ 'https://org.petra.gov.jo/Include/ListNews.jsp?lang=ar&name=local_news'
 ].join('|')).split('|');
 
 const KEYWORDS=/(الطقس|حالة جوية|أحوال جوية|الأحوال الجوية|منخفض جوي|كتلة هوائية|ثلوج|ثلج|صقيع|أمطار|مطر|سيول|سيل|ضباب|غبار|أتربة|رياح|عاصفة|رعدية|انزلاق|تحذير|تحذيرات|الحيطة والحذر|الطرق|الطريق|طريق|إغلاق|اغلاق|فتح الطريق|حركة السير|الحركة المرورية|تحويلات|الدوريات الخارجية|إدارة السير|الصحراوي|المتجمد|انعدام الرؤية|تدني الرؤية)/i;
@@ -32,7 +30,7 @@ function parseDate(txt){
  return Number.isFinite(ms)?{ms,hasTime,label:new Date(ms).toLocaleString('ar-JO',{timeZone:'Asia/Amman',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}:null;
 }
 async function get(url){
- const r=await fetch(url,{signal:AbortSignal.timeout(18000),headers:{
+ const r=await fetch(url,{signal:AbortSignal.timeout(12000),headers:{
   'user-agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36 PetraWeatherBot/2.0',
   'accept-language':'ar-JO,ar;q=0.9,en;q=0.7',
   'accept':'text/html,application/xhtml+xml,application/rss+xml,application/xml;q=0.9,*/*;q=0.8'
@@ -65,36 +63,38 @@ const GN_QUERIES=[
 const GN_DOMAINS=['psd.gov.jo','petra.gov.jo','org.petra.gov.jo','pt1.petra.gov.jo'];
 const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\\b[^>]*>([\\s\\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
 async function fromNews(debug){
- const out=[];
- for(const q of GN_QUERIES){
-  try{
-   const xml=await get('https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:7d')+'&hl=ar&gl=JO&ceid=JO:ar');
-   const re=/<item>([\s\S]*?)<\/item>/gi;let m,n=0;
-   while((m=re.exec(xml))){
-    const x=m[1];let title=tagx(x,'title'),link=tagx(x,'link');
-    const pub=Date.parse(tagx(x,'pubDate')),src=tagx(x,'source');
-    const su=(x.match(/<source\b[^>]*url=["']([^"']*)["']/i)||[])[1]||'';
-    let host='';try{host=new URL(su).hostname.replace(/^www\./,'')}catch{}
-    if(src&&title.endsWith(' - '+src))title=title.slice(0,-(src.length+3)).trim();
-    if(!title||!link||!Number.isFinite(pub)||!GN_DOMAINS.some(d=>host===d||host.endsWith('.'+d)))continue;
-    if(!/(الأمن العام|الأمن|المرور|الدفاع المدني)/.test(title)||!KEYWORDS.test(title))continue;
-    out.push({title,url:link,source:src||host,date:{ms:pub,label:new Date(pub).toLocaleString('ar-JO',{timeZone:'Asia/Amman',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}});
-    n++;
-   }
-   debug.pages.push({url:'Google News RSS: '+q,items:n});
-  }catch(e){debug.errors.push('RSS '+q+': '+String(e.message||e))}
- }
- return out;
+ const jobs=GN_QUERIES.map(async q=>{
+  const xml=await get('https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:7d')+'&hl=ar&gl=JO&ceid=JO:ar');
+  const out=[],re=/<item>([\\s\\S]*?)<\\/item>/gi;let m;
+  while((m=re.exec(xml))){
+   const x=m[1];let title=tagx(x,'title'),link=tagx(x,'link');
+   const pub=Date.parse(tagx(x,'pubDate')),src=tagx(x,'source');
+   const su=(x.match(/<source\\b[^>]*url=["']([^"']*)["']/i)||[])[1]||'';
+   let host='';try{host=new URL(su).hostname.replace(/^www\\./,'')}catch{}
+   if(src&&title.endsWith(' - '+src))title=title.slice(0,-(src.length+3)).trim();
+   if(!title||!link||!Number.isFinite(pub)||!GN_DOMAINS.some(d=>host===d||host.endsWith('.'+d)))continue;
+   if(!/(الأمن العام|الأمن|المرور|الدفاع المدني)/.test(title)||!KEYWORDS.test(title))continue;
+   out.push({title,url:link,source:src||host,date:{ms:pub,label:new Date(pub).toLocaleString('ar-JO',{timeZone:'Asia/Amman',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}});
+  }
+  return {q,items:out};
+ });
+ const settled=await Promise.allSettled(jobs),all=[];
+ settled.forEach((r,i)=>{
+  if(r.status==='fulfilled'){debug.pages.push({url:'Google News RSS: '+r.value.q,items:r.value.items.length});all.push(...r.value.items)}
+  else debug.errors.push('RSS '+GN_QUERIES[i]+': '+String(r.reason?.message||r.reason));
+ });
+ return all;
 }
-
 async function main(){
  let state={};try{state=JSON.parse(fs.readFileSync(statePath,'utf8'))}catch{}
  const firstRun=!state.seen;state.seen=state.seen||{};
  const debug={pages:[],anchors:0,matched:0,errors:[]};let all=[];
- for(const p of PAGES){
-  try{const html=await get(p);const found=extract(html,p);debug.pages.push({url:p,bytes:html.length,anchors:found.length});all=all.concat(found)}
-  catch(e){debug.errors.push(String(e.message||e));console.warn('source failed',p,String(e.message||e))}
- }
+ const pageJobs=PAGES.map(async p=>{const html=await get(p);return {p,found:extract(html,p),bytes:html.length}});
+ const pageResults=await Promise.allSettled(pageJobs);
+ pageResults.forEach((r,i)=>{
+  if(r.status==='fulfilled'){debug.pages.push({url:r.value.p,bytes:r.value.bytes,anchors:r.value.found.length});all.push(...r.value.found)}
+  else{debug.errors.push(String(r.reason?.message||r.reason));console.warn('source failed',PAGES[i],String(r.reason?.message||r.reason))}
+ });
  all=all.concat(await fromNews(debug));
  debug.anchors=all.length;
  const now=Date.now(),seen=new Set(),items=[];
