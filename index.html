@@ -2285,7 +2285,7 @@ document.addEventListener('DOMContentLoaded', function(){
   'use strict';
   /* كميات الأمطار: إدخال يدوي يومي فقط، والمجموع = الأساس الموسمي المعتمد + القراءات اليومية اليدوية اللاحقة،
      والمقارنة مع المعدل الموسمي. الإعدادات في rainfall.json، والرسوم في petra-rainfall.js */
-  var DEFAULTS = {manualDaily:[],name:'لواء البترا',lat:30.32,lon:35.48,seasonStart:'2026-09-01',seasonAverageMm:172.4,baselineMm:17.0,baselineAt:'2026-12-04T10:13'};
+  var DEFAULTS = {manualDaily:[],manual24hEntries:[],name:'لواء البترا',lat:30.32,lon:35.48,seasonStart:'2026-09-01',seasonAverageMm:172.4,baselineMm:17.0,baselineAt:'2026-12-04T10:13'};
 
   var TZ = 'Asia/Amman', DAY = 86400;
   var $ = function(id){ return document.getElementById(id); };
@@ -2299,7 +2299,7 @@ document.addEventListener('DOMContentLoaded', function(){
   function dayKey(sec){ return new Date(sec * 1000).toLocaleDateString('en-CA',{timeZone:TZ}); }
 
 
-  function sigOf(c){ return JSON.stringify([c.manualDaily || [], c.baselineMm, c.baselineAt, c.seasonAverageMm]); }
+  function sigOf(c){ return JSON.stringify([c.manualDaily || [], c.manual24hEntries || [], c.baselineMm, c.baselineAt, c.seasonAverageMm]); }
   async function loadConfig(force){
     if (!force && cfg && Date.now() - cfgAt < 60 * 1000) return cfg;
     var c = {}; try { var r = await fetch('rainfall.json?t=' + Date.now(), {cache:'no-store'}); if (r.ok) c = await r.json(); } catch(e) {}
@@ -2310,20 +2310,39 @@ document.addEventListener('DOMContentLoaded', function(){
     var baseDay=Number.isFinite(base)?dayKey(base):String(c.seasonStart||'').slice(0,10);
     var today=dayKey(nowSec), avg=Number.isFinite(+c.seasonAverageMm)?+c.seasonAverageMm:0;
     try{
-      var readings=(Array.isArray(c.manualDaily)?c.manualDaily:[]).filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(+x.mm)&&+x.mm>=0;}).map(function(x){return {d:x.date,mm:+x.mm,at:x.at||'',updatedAt:x.updatedAt||'',visibleDays:x.visibleDays};}).sort(function(a,b){return a.d.localeCompare(b.d);});
+      var readings=(Array.isArray(c.manualDaily)?c.manualDaily:[]).filter(function(x){return x&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date)&&Number.isFinite(+x.mm)&&+x.mm>=0;}).map(function(x){return {d:x.date,mm:+x.mm,at:x.at||'',updatedAt:x.updatedAt||'',visibleDays:x.visibleDays};}).sort(function(a,b){return a.d.localeCompare(b.d);});
+      var entries24=(Array.isArray(c.manual24hEntries)?c.manual24hEntries:[]).filter(function(x){return x&&Number.isFinite(+x.mm)&&+x.mm>=0&&Number.isFinite(ammanToSec(x.at));}).map(function(x){return {id:String(x.id||''),mm:+x.mm,at:x.at,sec:ammanToSec(x.at),note:String(x.note||'')};});
       function isRainVisible(x){if(x.visibleDays===undefined||+x.visibleDays===0)return true;var start=ammanToSec(x.updatedAt||x.at||x.d+'T23:59');return Number.isFinite(start)&&nowSec<start+(+x.visibleDays)*DAY;}
       var visibleReadings=readings.filter(isRainVisible), dailyMap={}; visibleReadings.forEach(function(x){dailyMap[x.d]=x.mm;});
-      var baseAt=String(c.baselineAt||''), added=readings.reduce(function(s,x){return s+(x.d>baseDay||(x.d===baseDay&&x.at>baseAt)?x.mm:0);},0);
+      var baseAt=String(c.baselineAt||''), addedDaily=readings.reduce(function(s,x){return s+(x.d>baseDay||(x.d===baseDay&&x.at>baseAt)?x.mm:0);},0);
+      var added24h=entries24.reduce(function(s,x){return s+(x.sec>base?x.mm:0);},0), added=addedDaily+added24h;
       var cumulative=(Number.isFinite(+c.baselineMm)?+c.baselineMm:0)+added;
       var todayHas=Object.prototype.hasOwnProperty.call(dailyMap,today), todayMm=todayHas?dailyMap[today]:0;
+      var recent24=entries24.filter(function(x){return x.sec>=nowSec-DAY&&x.sec<=nowSec;});
+      var rain24=recent24.reduce(function(sum,x){return sum+x.mm;},0);
+      if(!recent24.length&&todayHas)rain24=todayMm;
       var since=dayKey(nowSec-13*DAY), last14=visibleReadings.filter(function(x){return x.d>=since&&x.d<=today;}).map(function(x){return {d:x.d,mm:x.mm};});
+      var dailyTotals={};
+      visibleReadings.forEach(function(x){dailyTotals[x.d]=(dailyTotals[x.d]||0)+x.mm;});
+      entries24.forEach(function(x){var d=dayKey(x.sec);dailyTotals[d]=(dailyTotals[d]||0)+x.mm;});
+      var last7=[];for(var wi=6;wi>=0;wi--){var wd=dayKey(nowSec-wi*DAY);last7.push({d:wd,mm:dailyTotals[wd]||0});}
+      var nowParts=today.split('-'), monthBase=Date.UTC(+nowParts[0],+nowParts[1]-1,1), monthKeys=[];
+      for(var mi=5;mi>=0;mi--){var md=new Date(monthBase-mi*31*DAY*1000);var key=new Date(Date.UTC(+nowParts[0],+nowParts[1]-1-mi,1)).toISOString().slice(0,7);monthKeys.push(key);}
+      monthKeys=monthKeys.filter(function(x,i,a){return a.indexOf(x)===i;});
+      var monthlyTotals=monthKeys.map(function(m){var total=0;Object.keys(dailyTotals).forEach(function(d){if(d.slice(0,7)===m)total+=dailyTotals[d];});return {month:m,mm:total};});
+      var curveEvents=[];
+      readings.forEach(function(x){var sec=ammanToSec(x.at||x.d+'T23:59');if((x.d>baseDay||(x.d===baseDay&&x.at>baseAt))&&x.d<=today)curveEvents.push({d:x.d,sec:Number.isFinite(sec)?sec:0,mm:x.mm});});
+      entries24.forEach(function(x){if(x.sec>base&&x.sec<=nowSec)curveEvents.push({d:dayKey(x.sec),sec:x.sec,mm:x.mm});});
+      curveEvents.sort(function(a,b){return a.sec-b.sec;});
       var curve=[{d:baseDay||today,cum:Number.isFinite(+c.baselineMm)?+c.baselineMm:0}], run=curve[0].cum;
-      readings.forEach(function(x){if((x.d>baseDay||(x.d===baseDay&&x.at>baseAt))&&x.d<=today){run+=x.mm;curve.push({d:x.d,cum:run});}});
+      curveEvents.forEach(function(x){run+=x.mm;curve.push({d:x.d,cum:run});});
+      var logs=readings.map(function(x){return {type:'daily',date:x.d,mm:x.mm,at:x.updatedAt||x.at||x.d+'T23:59',note:'تسجيل يومي'};}).concat(entries24.map(function(x){return {type:'24h',date:dayKey(x.sec),mm:x.mm,at:x.at,note:x.note||'إضافة خلال 24 ساعة'};}));
+      logs.sort(function(a,b){return ammanToSec(b.at)-ammanToSec(a.at);});logs=logs.slice(0,12);
       var pct=avg>0?cumulative/avg*100:0, remain=Math.max(0,avg-cumulative);
       var baseLabel=baseDay||today, latest=todayHas?{mm:todayMm,date:today}:null;
-      set('rain24hValue',todayHas?num(todayMm):'--');
-      set('rain24hMeta',todayHas?'قراءة يدوية مسجلة لهذا اليوم · '+today:'لا توجد قراءة يدوية مسجلة لهذا اليوم');
-      set('rainCumulativeValue',num(cumulative)); set('rainCumulativeMeta',num(c.baselineMm)+' ملم أساس معتمد حتى '+baseLabel+' + '+num(added)+' ملم من القراءات اليومية اليدوية اللاحقة');
+      set('rain24hValue',recent24.length||todayHas?num(rain24):'--');
+      set('rain24hMeta',recent24.length?'مجموع '+recent24.length+' تسجيل خلال آخر 24 ساعة':todayHas?'قراءة اليوم اليدوية · '+today:'لا توجد قراءة خلال آخر 24 ساعة');
+      set('rainCumulativeValue',num(cumulative)); set('rainCumulativeMeta',num(c.baselineMm)+' ملم أساس معتمد + '+num(addedDaily)+' ملم تسجيلات يومية + '+num(added24h)+' ملم إضافات 24 ساعة');
       set('rainSeasonValue',num(avg)); set('rainSeasonMeta','المعدل الموسمي المعتمد · المتبقي للوصول إليه '+num(remain)+' ملم');
       set('seasonProgressPercent',num(pct)+'%'); set('seasonProgressCurrent',num(cumulative)+' ملم'); set('seasonProgressRemaining',num(remain)+' ملم');
       var fill=$('seasonProgressFill'); if(fill) fill.style.width=Math.min(100,pct).toFixed(2)+'%';
@@ -2331,8 +2350,8 @@ document.addEventListener('DOMContentLoaded', function(){
       var hd=document.querySelector('.season-progress-heading span'); if(hd) hd.innerHTML='<b id="seasonProgressPercent">'+num(pct)+'%</b> من معدل '+num(avg)+' ملم';
       var lbl=document.querySelectorAll('.season-progress-labels span'); if(lbl[2]) lbl[2].innerHTML='المعدل: <strong>'+num(avg)+' ملم</strong>';
       set('rainfallUpdatedAt',stamp()); set('rainfallDataSource','المصدر: سجل القراءات المطرية اليدوي · لا تُستخدم تقديرات النماذج');
-      var note=document.querySelector('.rainfall-note'); if(note) note.textContent='تُعرض كميات الأمطار من القراءات اليدوية فقط. المجموع التراكمي = الأساس الموسمي المعتمد حتى '+baseLabel+' + مجموع القراءات اليومية المسجلة بعده. الأيام التي لم تُسجّل لها قراءة لا تُحسب ضمن المجموع.';
-      var detail={ok:true,name:c.name||'لواء البترا',refName:c.name||'لواء البترا',r24:todayMm,r24Est:todayMm,manual:latest,hours24:[],todayMm:todayMm,todayRecorded:todayHas,cum:cumulative,added:added,avg:avg,pct:pct,remain:remain,baselineMm:Number.isFinite(+c.baselineMm)?+c.baselineMm:0,baselineAt:c.baselineAt,baseLabel:baseLabel,last14:last14,curve:curve,now:nowSec};
+      var note=document.querySelector('.rainfall-note'); if(note) note.textContent='تعتمد البيانات على التسجيلات اليدوية. المجموع التراكمي = الأساس المعتمد + القراءات اليومية + إضافات آخر 24 ساعة بعد تاريخ الأساس. تجنب تسجيل كمية الهطول نفسها في أكثر من سجل حتى لا تتكرر في الإجمالي.';
+      var detail={ok:true,name:c.name||'لواء البترا',refName:c.name||'لواء البترا',r24:rain24,r24Est:rain24,manual:latest,hours24:recent24,todayMm:todayMm,todayRecorded:todayHas,cum:cumulative,added:added,addedDaily:addedDaily,added24h:added24h,avg:avg,pct:pct,remain:remain,baselineMm:Number.isFinite(+c.baselineMm)?+c.baselineMm:0,baselineAt:c.baselineAt,baseLabel:baseLabel,last14:last14,last7:last7,monthlyTotals:monthlyTotals,logs:logs,curve:curve,now:nowSec};
       window.PetraRain=detail; window.__petraRainLast=detail; document.dispatchEvent(new CustomEvent('petra:rain',{detail:detail}));
     }catch(e){set('rain24hValue','--');set('rain24hMeta','تعذّر قراءة سجل الأمطار اليدوي');set('rainfallUpdatedAt','فشل تحديث السجل');document.dispatchEvent(new CustomEvent('petra:rain',{detail:{ok:false}}));}
   }  window.refreshRainfallTotals = refreshRainfall;
