@@ -2504,3 +2504,29 @@ html:root body #rainfallTotalsPanel .rf-cap{color:#5d7888!important}
 @media(prefers-reduced-motion:reduce){
  html:root body #rainfallTotalsPanel .season-progress-track span{transition:none!important}
 }
+
+/* Official team logo watermark directly behind the seasonal rainfall reading */
+html:root body #rainfallTotalsPanel:before{
+ background-image:none!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-copy{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-copy:before{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ inset:-10px 0 -8px!important;pointer-events:none!important;
+ background-image:url("logo-petra-weather.png")!important;
+ background-repeat:no-repeat!important;background-position:center center!important;
+ background-size:clamp(118px,42%,210px) auto!important;
+ opacity:.19!important;filter:none!important;mix-blend-mode:screen!important;
+}
+html:root body #rainfallTotalsPanel .rainfall-hero-number,
+html:root body #rainfallTotalsPanel .rainfall-hero-label,
+html:root body #rainfallTotalsPanel #rainCumulativeMeta{
+ position:relative!important;z-index:1!important;
+}
+@media(max-width:600px){
+ html:root body #rainfallTotalsPanel .rainfall-hero-copy:before{
+  background-size:clamp(130px,48%,190px)!important;opacity:.17!important;
+ }
+}
