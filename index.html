@@ -2616,6 +2616,9 @@ document.addEventListener('DOMContentLoaded', function(){
   var label=hz.level==='active'?'🔴 تنبيه نشط':hz.level==='watch'?'🔴 تنبيه متوقع':SAFE[id];
   if(st)st.textContent=label;
   if(di)di.textContent=hz.detail;
+  var src=card.querySelector('.hazard-source');
+  if(!src){src=document.createElement('small');src.className='hazard-source';card.appendChild(src)}
+  src.textContent=id==='dust'?'المصدر: Open-Meteo Air Quality · CAMS':'المصدر: Open-Meteo · ECMWF IFS';
   function fullDate(ms){
    return new Intl.DateTimeFormat('ar-JO',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Amman'}).format(new Date(ms));
   }
