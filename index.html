@@ -3061,11 +3061,11 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
    const data=await response.json(),now=Date.now(),upd=data.updatedAt?Date.parse(data.updatedAt):NaN;
    if(data.ok===false||!Number.isFinite(upd))throw new Error('بيانات المصدر غير صالحة');
    const stale=now-upd>90*60*1000;
+   const sourceLimited=Array.isArray(data.debug?.errors)&&data.debug.errors.length>0&&!(Array.isArray(data.debug?.pages)&&data.debug.pages.some(x=>x.bytes>0));
    const items=(Array.isArray(data.items)?data.items:[]).map(item=>({...item,_time:parseTime(item)}))
     .filter(item=>Number.isFinite(item._time)&&item._time<=now+5*60*1000&&now-item._time<=72*60*60*1000)
     .sort((a,b)=>b._time-a._time);
    if(!items.length){
-    const sourceLimited=Array.isArray(data.debug?.errors)&&data.debug.errors.length>0&&!(Array.isArray(data.debug?.pages)&&data.debug.pages.some(x=>x.bytes>0));
     itemsEl.innerHTML='<p class="psd-alert-item">'+(sourceLimited?'تعذّر الوصول المباشر إلى موقع الأمن العام في آخر محاولة، ولم تصل نتائج موثوقة كافية من القنوات البديلة. لا يمكن اعتبار ذلك تأكيداً بأن جميع الطرق سالكة أو خالية من الإغلاقات. تحقق من تطبيق أمن 911 أو اتصل بالطوارئ 911 عند الحاجة.':'لم تُرصد إعلانات رسمية حديثة مرتبطة بالطقس أو حالة الطرق خلال آخر 72 ساعة. تحقق من المصدر الرسمي قبل السفر.')+'</p>';
     statusEl.classList.toggle('offline',stale||sourceLimited);
     statusEl.textContent=sourceLimited?'تغطية محدودة: تعذّر الاتصال المباشر بالمصدر الرسمي.':'تم فحص البيانات · لا توجد تنبيهات منشورة خلال آخر 72 ساعة.';
@@ -3079,9 +3079,9 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
     return '<article class="psd-alert-item psd-c"><div class="psd-c-top"><span class="psd-c-time">'+timeLabel(item._time)+'</span><a class="psd-c-more" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">المصدر والتفاصيل ↗</a></div><h3>'+esc(item.title)+'</h3>'+(item.summary?'<p>'+esc(item.summary)+'</p>':'')+(tags.length?'<div class="psd-c-tags">'+tags.slice(0,5).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+'<div class="psd-c-source">المصدر: '+esc(item.source||'مديرية الأمن العام / وكالة الأنباء الأردنية')+'</div></article>';
    }).join('');
    const stamp=new Date(upd).toLocaleString('ar-JO',{timeZone:'Asia/Amman'});
-   statusEl.classList.toggle('offline',stale);
-   statusEl.textContent=(stale?'تنبيه: التحديث الآلي متأخر · ':'بيانات محدثة · ')+'آخر تحديث للمصدر: '+stamp+' · عرض آخر 72 ساعة';
-   if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',stale?'error':'active');
+   statusEl.classList.toggle('offline',stale||sourceLimited);
+   statusEl.textContent=(sourceLimited?'تغطية جزئية: تعذّر الوصول المباشر إلى موقع الأمن العام · ':stale?'تنبيه: التحديث الآلي متأخر · ':'بيانات محدثة · ')+'آخر تحديث آلي: '+stamp+' · عرض آخر 72 ساعة';
+   if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':'active');
   }catch(e){
    statusEl.classList.add('offline');
    statusEl.textContent='تعذّر جلب آخر بيانات الأمن العام تلقائياً. آخر الأخبار المعروضة قد لا تكون مكتملة؛ تحقق من المصدر الرسمي.';
