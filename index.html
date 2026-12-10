@@ -1912,7 +1912,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 @media(max-width:380px){html:root body .container,html:root body #mainHeader{width:calc(100% - 14px)!important}html:root body .rainfall-stats{grid-template-columns:1fr!important}html:root body .rainfall-stat:last-child{grid-column:auto!important}}
 @media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
 </style>
-  <link rel="stylesheet" href="petra-app-shell.css?v=19">
+  <link rel="stylesheet" href="petra-app-shell.css?v=20">
 <style id="petra-requested-forecast-order">
 /* ترتيب الأقسام: توقعات الساعات القادمة ثم توقعات 10 أيام ثم سجل الأمطار */
 html body .container section:has(#hourlyForecast){order:3!important;grid-column:1/-1!important}
@@ -3610,7 +3610,7 @@ body{margin:0!important;overflow-x:hidden!important;}
  function f12(ms){var p=ammanParts(ms),h=p.hour,m=p.minute,s=h>=12?'م':'ص';h=h%12||12;return h+':'+(m<10?'0':'')+m+' '+s}
  function cd(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
  var strip=document.createElement('div');strip.className='pr-strip';strip.id='prayerStrip';
- strip.innerHTML='<div class="pr-blk"><span class="pr-k">🕌 الصلاة الحالية</span><b id="prCur">—</b></div><div class="pr-blk pr-next"><span class="pr-k">الصلاة القادمة</span><b id="prNext">—</b></div><div class="pr-blk"><span class="pr-k">المتبقي</span><span class="pr-cd" id="prCd">--:--:--</span></div><div class="pr-chips" id="prChips"></div>';
+ strip.innerHTML='<div class="pr-board-head"><strong>🕌 مواقيت الصلاة – وادي موسى</strong><span class="pr-board-next">الصلاة القادمة: <b id="prNext">—</b> · <span id="prCd">--:--:--</span></span><span class="pr-current-label">الصلاة الحالية: <b id="prCur">—</b></span></div><div class="pr-chips" id="prChips" aria-label="مواقيت الصلوات اليومية"></div>';
  sec.appendChild(strip);
  var cache={key:'',t:null};
  function tick(){
@@ -3629,13 +3629,25 @@ body{margin:0!important;overflow-x:hidden!important;}
    if(next){set('prNext',NAMES[next[0]]+' · '+f12(next[1]));set('prCd',cd(next[1]-now))}
    var chips=$('prChips');
    if(chips){
-    var sig=key+'|'+(cur?cur[0]:'')+'|'+(next?next[0]:'');
+    var prayers=[
+     ['fajr','🌄'],['sunrise','🌅'],['dhuhr','☀️'],['asr','🌤️'],['maghrib','🌇'],['isha','🌙']
+    ];
+    var sig=key+'|'+prayers.map(function(x){return x[0]+':'+T[x[0]]}).join('|');
     if(chips.dataset.sig!==sig){
      chips.dataset.sig=sig;
-     chips.innerHTML=['fajr','dhuhr','asr','maghrib','isha'].map(function(k){
-      var cls='pr-chip'+(cur&&cur[0]===k?' cur':'')+(next&&next[0]===k&&!(cur&&cur[0]===k)?' nxt':'');
-      return '<div class="'+cls+'"><span>'+NAMES[k]+'</span><b>'+f12(T[k])+'</b></div>'}).join('')+'<div class="pr-chip"><span>'+NAMES.sunrise+'</span><b>'+f12(T.sunrise)+'</b></div>';
+     chips.innerHTML=prayers.map(function(x){
+      var k=x[0],label=NAMES[k],stamp=T[k],isPrayer=k!=='sunrise';
+      var cls='pr-chip'+(cur&&cur[0]===k?' cur':'')+(next&&next[0]===k?' nxt':'');
+      return '<div class="'+cls+'" data-prayer="'+k+'" data-at="'+stamp+'"><span class="pr-icon" aria-hidden="true">'+x[1]+'</span><strong>'+label+'</strong><b>'+f12(stamp)+'</b></div>';
+     }).join('');
     }
+    chips.querySelectorAll('.pr-chip').forEach(function(card){
+     var k=card.getAttribute('data-prayer'),stamp=Number(card.getAttribute('data-at'));
+     var entering=k!=='sunrise'&&now>=stamp&&now<stamp+60000;
+     card.classList.toggle('pr-entering',entering);
+     card.classList.toggle('cur',!!(cur&&cur[0]===k));
+     card.classList.toggle('nxt',!!(next&&next[0]===k));
+    });
    }
   }catch(e){console.warn('prayer',e)}
  }
@@ -4188,7 +4200,7 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 <script id="weathermaster-inspired-feed-order">
 (function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
 </script>
-<link rel="stylesheet" href="petra-app-shell.css?v=15">
+<link rel="stylesheet" href="petra-app-shell.css?v=16">
 <script src="petra-rainfall.js?v=8" defer></script>
 <!-- App-shell tabs disabled: use the continuous WASM-inspired weather page layout. -->
 <script src="petra-current-rain.js?v=4" defer></script>
