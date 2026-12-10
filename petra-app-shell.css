@@ -328,3 +328,31 @@ html:root body :is(.active,.selected,[aria-pressed="true"]){accent-color:#f28c28
 /* Fix: five equal tabs and explicit visibility for the rainfall view. */
 @media(max-width:1099px){#pwMobileNav{grid-template-columns:repeat(5,minmax(0,1fr))!important}.pw-mobile-btn{min-width:0;padding-inline:2px}}
 body[data-pw-view="rainfall"] #rainfallTotalsPanel{display:block!important}
+
+
+/* Final hotfix: isolate each tab and use the full mobile viewport. */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+html:root body .container{display:block!important;width:min(100% - 24px,1440px)!important;max-width:1440px!important;margin-inline:auto!important}
+html:root body .container>main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
+html:root body .container>aside{display:none!important}
+html:root body .container>main>*{box-sizing:border-box;min-width:0;max-width:100%}
+body[data-pw-view] [data-pw-views]{display:none!important}
+body[data-pw-view="home"] [data-pw-views~="home"],
+body[data-pw-view="forecast"] [data-pw-views~="forecast"],
+body[data-pw-view="radar"] [data-pw-views~="radar"],
+body[data-pw-view="rainfall"] [data-pw-views~="rainfall"],
+body[data-pw-view="alerts"] [data-pw-views~="alerts"]{display:block!important}
+body[data-pw-view="home"] .pw-bulletin-grid,
+body[data-pw-view="alerts"] .pw-bulletin-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;width:100%!important}
+body[data-pw-view="home"] .pw-bulletin-grid>[data-pw-views~="home"],
+body[data-pw-view="alerts"] .pw-bulletin-grid>[data-pw-views~="alerts"]{display:block!important;width:100%!important}
+body[data-pw-view="rainfall"] #rainfallTotalsPanel{display:block!important;width:100%!important}
+#pwMobileNav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#pwMobileNav .pw-mobile-btn{min-width:0!important;white-space:normal!important}
+@media(max-width:700px){
+ html:root body #mainHeader,html:root body .container{width:calc(100% - 16px)!important;max-width:none!important;margin-inline:auto!important}
+ html:root body .container{padding:10px 10px 118px!important}
+ html:root body .container>main{width:100%!important}
+ html:root body .container>main>*{width:100%!important}
+ html:root body #currentWeatherSection .weather-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
