@@ -87,7 +87,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 </head>
 <body>
 <h1>لوحة مشرف فريق طقس البتراء</h1>
-<p class="sub">نشر تحذيرات سلطة إقليم البترا (حالة الجو) على الموقع &middot; الإصدار 5.3.0</p>
+<p class="sub">نشر تحذيرات سلطة إقليم البترا (حالة الجو) على الموقع &middot; الإصدار 5.5.1</p>
 
 <div class="card" id="setup" hidden>
   <h2>الدخول (مرة واحدة على هذا الجهاز)</h2>
@@ -399,7 +399,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     try{
       var now=Date.now(), days=parseInt($('rfDailyVisibility').value,10)||0, replaceDate=rfEditingDate||date, replace=Array.isArray(rf.manualDaily)&&rf.manualDaily.some(function(x){return x&&x.date===replaceDate;});
       await rfWrite(function(o){o.manualDaily=Array.isArray(o.manualDaily)?o.manualDaily:[];var i=o.manualDaily.findIndex(function(x){return x&&x.date===replaceDate;});var old=i>=0?o.manualDaily[i]:null;var rec={date:date,mm:mm,at:old&&old.date===date&&old.at?old.at:amman(now),updatedAt:amman(now),visibleDays:days};if(i>=0)o.manualDaily.splice(i,1);var j=o.manualDaily.findIndex(function(x){return x&&x.date===date;});if(j>=0)o.manualDaily[j]=rec;else o.manualDaily.push(rec);o.manualDaily.sort(function(a,b){return a.date.localeCompare(b.date);});logPush(o,{at:amman(now),action:'manualDaily',date:date,mm:mm,mode:replace?'replace':'add',visibleDays:days});},(replace?'تحديث':'إضافة')+' قراءة أمطار يدوية ليوم '+date+' · '+mm+' ملم');
-      rfEditingDate=null;$('rfDailyMm').value='';$('rfDailySave').textContent='حفظ القراءة اليومية';$('rfDailyCancel').hidden=true;say('rfDailyMsg','تم حفظ القراءة اليومية يدويًا. المجموع الموسمي يُحدّث من السجل.','ok'); rfRender();
+      rfEditingDate=null;$('rfDailyMm').value='';$('rfDailySave').textContent='حفظ القراءة اليومية';$('rfDailyCancel').hidden=true;say('rfDailyMsg','تم حفظ القراءة اليومية يدويًا وإعادة احتساب المجموع التراكمي.','ok'); rfRender();
     }catch(e){say('rfDailyMsg',e&&e.code==='conflict'?'تعارض في الحفظ، أعد المحاولة.':rfErrorText(e),'err');}
     b.disabled=false;
   });
@@ -410,7 +410,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     try{
       var now=Date.now();
       await rfWrite(function(o){o.baselineMm=v;o.baselineAt=amman(now);o.seasonAverageMm=av;logPush(o,{at:amman(now),action:'season',mm:v});},'اعتماد المجموع الموسمي '+v+' ملم');
-      say('rfSeasonMsg','تم حفظ واعتماد المجموع الموسمي. أُعيد حساب المسجل حتى اليوم والمتبقي من المعدل.','ok'); rfRender();
+      say('rfSeasonMsg','تم تحديث نقطة الأساس للمجموع التراكمي. حُفظت السجلات السابقة وأُعيد حساب المتبقي من المعدل.','ok'); rfRender();
     }catch(e){ say('rfSeasonMsg',e&&e.code==='conflict'?'تعارض في الحفظ، أعد المحاولة.':rfErrorText(e),'err'); }
     b.disabled=false;
   });
