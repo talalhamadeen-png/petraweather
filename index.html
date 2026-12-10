@@ -2323,7 +2323,7 @@ document.addEventListener('DOMContentLoaded', function(){
       if(!recent24.length&&todayHas)rain24=todayMm;
       var since=dayKey(nowSec-13*DAY), last14=visibleReadings.filter(function(x){return x.d>=since&&x.d<=today;}).map(function(x){return {d:x.d,mm:x.mm};});
       var dailyTotals={};
-      visibleReadings.forEach(function(x){dailyTotals[x.d]=(dailyTotals[x.d]||0)+x.mm;});
+      readings.forEach(function(x){dailyTotals[x.d]=(dailyTotals[x.d]||0)+x.mm;});
       entries24.forEach(function(x){var d=dayKey(x.sec);dailyTotals[d]=(dailyTotals[d]||0)+x.mm;});
       var last7=[];for(var wi=6;wi>=0;wi--){var wd=dayKey(nowSec-wi*DAY);last7.push({d:wd,mm:dailyTotals[wd]||0});}
       var nowParts=today.split('-'), monthBase=Date.UTC(+nowParts[0],+nowParts[1]-1,1), monthKeys=[];
