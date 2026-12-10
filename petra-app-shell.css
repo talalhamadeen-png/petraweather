@@ -923,3 +923,7 @@ html:root body footer{
   margin-right:294px!important;
  }
 }
+
+/* PSD alert card attribution */
+html:root body #psdPublicSafetyAlerts .psd-c-source{margin-top:7px;color:#64748b;font-size:.72rem;line-height:1.5}
+html:root body #psdPublicSafetyAlerts .psd-c-time{direction:rtl}
