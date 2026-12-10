@@ -2687,7 +2687,7 @@ document.addEventListener('DOMContentLoaded', function(){
   var OS=window.PetraOneSignal;if(!OS||!settings.enabled)return;
   try{
    var z=nearestZone(loc.lat,loc.lon);if(!z)return;
-   var tags={zone:z.id,t_psd:'1'};Object.keys(IDS).forEach(function(k){tags['t_'+k]=settings[k]?'1':'0'});
+   var tags={zone:z.id,t_psd:settings.psd?'1':'0'};Object.keys(IDS).forEach(function(k){tags['t_'+k]=settings[k]?'1':'0'});
    await OS.User.addTags(tags);
   }catch(e){console.warn('push tag sync failed',e)}
  }
