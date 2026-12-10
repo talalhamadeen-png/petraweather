@@ -334,7 +334,7 @@ body[data-pw-view="rainfall"] #rainfallTotalsPanel{display:block!important}
 html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
 html:root body .container{display:block!important;width:min(100% - 24px,1440px)!important;max-width:1440px!important;margin-inline:auto!important}
 html:root body .container>main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
-html:root body .container>aside{display:none!important}
+html:root body .container>aside{display:contents!important;width:auto!important}
 html:root body .container>main>*{box-sizing:border-box;min-width:0;max-width:100%}
 body[data-pw-view] [data-pw-views]{display:none!important}
 body[data-pw-view="home"] [data-pw-views~="home"],
