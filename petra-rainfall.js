@@ -14,7 +14,7 @@
 
   function defs(s, id) {
     var d = sv('defs', {}, s), g = sv('linearGradient', { id: id, x1: 0, y1: 0, x2: 0, y2: 1 }, d);
-    sv('stop', { offset: '0', 'stop-color': '#38bdf8' }, g); sv('stop', { offset: '1', 'stop-color': '#0369a1' }, g);
+    sv('stop', { offset: '0', 'stop-color': '#f28c28' }, g); sv('stop', { offset: '1', 'stop-color': '#d86d12' }, g);
     var a = sv('linearGradient', { id: id + 'a', x1: 0, y1: 0, x2: 0, y2: 1 }, d);
     sv('stop', { offset: '0', 'stop-color': '#38bdf8', 'stop-opacity': '.55' }, a); sv('stop', { offset: '1', 'stop-color': '#38bdf8', 'stop-opacity': '0' }, a);
   }
@@ -58,8 +58,16 @@
     txt(s, S / 2, S / 2 + 4, num(pct) + '%', 'rf-big', 'middle'); txt(s, S / 2, S / 2 + 24, 'من المعدل', 'rf-ax', 'middle');
     return s;
   }
-  function card(title, chip, chart, cap, cls) {
-    var c = el('div', 'rf-card ' + (cls || '')), h = el('div', 'rf-h'); h.appendChild(el('span', 'rf-t', title)); if (chip) h.appendChild(el('span', 'rf-chip', chip));
+  function smallIcon(kind) {
+    var s = sv('svg', { viewBox: '0 0 24 24', 'class': 'rf-title-icon', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    if (kind === 'calendar') { sv('rect',{x:3,y:4,width:18,height:17,rx:3},s); sv('path',{d:'M16 2v4M8 2v4M3 9h18M8 14l-1 2M13 14l-1 2M18 14l-1 2'},s); }
+    else if (kind === 'trend') { sv('path',{d:'M3 17l6-6 4 3 8-9'},s); sv('path',{d:'M15 5h6v6'},s); }
+    else if (kind === 'target') { sv('circle',{cx:12,cy:12,r:9},s); sv('circle',{cx:12,cy:12,r:5},s); sv('circle',{cx:12,cy:12,r:1},s); }
+    else { sv('path',{d:'M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11z'},s); }
+    return s;
+  }
+  function card(title, chip, chart, cap, cls, iconName) {
+    var c = el('div', 'rf-card ' + (cls || '')), h = el('div', 'rf-h'), t = el('span', 'rf-t'); t.appendChild(smallIcon(iconName || 'drop')); t.appendChild(document.createTextNode(title)); h.appendChild(t); if (chip) h.appendChild(el('span', 'rf-chip', chip));
     c.appendChild(h); c.appendChild(chart); if (cap) c.appendChild(el('p', 'rf-cap', cap)); return c;
   }
   function ensure() {
@@ -71,12 +79,18 @@
   function render(d) {
     var v = ensure(); if (!v) return; v.textContent = '';
     if (!d || !d.ok) { v.appendChild(el('p', 'rf-cap', 'تعذّر تحميل بيانات الرسوم الآن، وسيُعاد المحاولة تلقائياً.')); return; }
-    v.appendChild(card('نسبة المعدل الموسمي', null, ring(d.pct, 'المتراكم ' + num(d.cum) + ' ملم من معدل ' + num(d.avg) + ' ملم، أي ' + num(d.pct) + ' بالمئة'), 'متراكم ' + num(d.cum) + ' ملم من ' + num(d.avg) + ' ملم', 'rf-gauge'));
-    v.appendChild(card('مصدر كميات الأمطار', 'يدوي فقط', el('p', 'rf-cap', 'تُعرض القراءات اليومية التي يدخلها مشرف الموقع. لا تُستبدل القراءة بتقدير آلي.'), 'يُضاف كل تاريخ مرة واحدة؛ تعديل التاريخ يحدّث كميته.', 'rf-manual'));
+    v.appendChild(card('نسبة المعدل الموسمي', null, ring(d.pct, 'المتراكم ' + num(d.cum) + ' ملم من معدل ' + num(d.avg) + ' ملم، أي ' + num(d.pct) + ' بالمئة'), 'متراكم ' + num(d.cum) + ' ملم من ' + num(d.avg) + ' ملم', 'rf-gauge', 'target'));
+    v.appendChild(card('مصدر كميات الأمطار', 'يدوي فقط', el('p', 'rf-cap', 'تُعرض القراءات التي يدخلها مشرف الموقع. لا تُستبدل القراءة بتقدير آلي.'), 'تُعتمد قراءة واحدة لكل تاريخ عند حساب إجماليات الفترات.', 'rf-manual', 'drop'));
     var tot14 = d.last14.reduce(function (a, x) { return a + x.mm; }, 0);
     var dl = d.last14.map(function (x, i) { return { s: dayLabel(x.d), show: i % 2 === (d.last14.length - 1) % 2, tip: dayLabel(x.d) }; });
-    v.appendChild(card('القراءات اليدوية · آخر 14 يوماً', num(tot14) + ' ملم', bars(d.last14.map(function (x) { return x.mm; }), dl, { aria: 'مجموع القراءات اليومية اليدوية لآخر 14 يوماً: ' + num(tot14) + ' ملم' }), d.todayRecorded ? 'قراءة اليوم: ' + num(d.todayMm) + ' ملم' : 'لم تُدخل قراءة يدوية لهذا اليوم. الأيام غير المسجلة مستثناة.'));
-    v.appendChild(card('التراكم منذ آخر قياس', '+' + num(d.added) + ' ملم', curve(d.curve, d.baselineMm, 'منحنى المجموع التراكمي من ' + num(d.baselineMm) + ' إلى ' + num(d.cum) + ' ملم'), 'يبدأ من ' + num(d.baselineMm) + ' ملم (' + d.baseLabel + ') وينتهي عند ' + num(d.cum) + ' ملم'));
+    v.appendChild(card('القراءات اليدوية · آخر 14 يوماً', num(tot14) + ' ملم', bars(d.last14.map(function (x) { return x.mm; }), dl, { aria: 'مجموع القراءات اليومية اليدوية لآخر 14 يوماً: ' + num(tot14) + ' ملم' }), d.todayRecorded ? 'قراءة 24 ساعة: ' + num(d.todayMm) + ' ملم' : 'لا توجد قراءة 24 ساعة حديثة. الأيام غير المسجلة مستثناة.', null, 'calendar'));
+    var week = Array.isArray(d.last7) && d.last7.length ? d.last7 : [{d:new Date().toISOString().slice(0,10),mm:0}];
+    var weekLabels = week.map(function(x){return {s:dayLabel(x.d),show:true,tip:dayLabel(x.d)};});
+    v.appendChild(card('كميات أمطار الأسبوع', num(d.last7Total || 0) + ' ملم', bars(week.map(function(x){return x.mm;}), weekLabels, {aria:'مجموع الأمطار اليدوية خلال آخر سبعة أيام: '+num(d.last7Total||0)+' ملم'}), 'آخر سبعة أيام · تُحتسب القراءة مرة واحدة لكل تاريخ.', 'rf-week', 'calendar'));
+    var month = Array.isArray(d.monthDaily) && d.monthDaily.length ? d.monthDaily : [{d:new Date().toISOString().slice(0,10),mm:0}];
+    var monthLabels = month.map(function(x,i){return {s:dayLabel(x.d),show:i%2===0||i===month.length-1,tip:dayLabel(x.d)};});
+    v.appendChild(card('كميات أمطار الشهر', num(d.monthTotal || 0) + ' ملم', bars(month.map(function(x){return x.mm;}), monthLabels, {aria:'مجموع الأمطار اليدوية خلال الشهر الحالي: '+num(d.monthTotal||0)+' ملم'}), 'من بداية الشهر الحالي · سجل الأمطار اليدوي.', 'rf-month', 'calendar'));
+    v.appendChild(card('التراكم منذ آخر اعتماد', '+' + num(d.added) + ' ملم', curve(d.curve, d.baselineMm, 'منحنى المجموع التراكمي من ' + num(d.baselineMm) + ' إلى ' + num(d.cum) + ' ملم'), 'الأساس ' + num(d.baselineMm) + ' ملم ثم الإدخالات اليدوية الجديدة · الإجمالي ' + num(d.cum) + ' ملم', 'rf-curve', 'trend'));
   }
   document.addEventListener('petra:rain', function (e) { render(e.detail); });
   function boot() { if (window.__petraRainLast) render(window.__petraRainLast); }
