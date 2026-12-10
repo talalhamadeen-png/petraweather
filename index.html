@@ -2005,8 +2005,8 @@ html body #rainfallTotalsPanel{order:5!important;grid-column:1/-1!important}
     </div>
     <div class="rainfall-hero-side">
       <span class="rainfall-hero-caption">نسبة الإنجاز من المعدل الموسمي</span>
-      <strong id="seasonProgressPercent">--%</strong>
-      <span class="rainfall-hero-target">المعدل المعتمد: <b id="rainSeasonValue">--</b> ملم</span>
+      <strong id="seasonProgressHeroPercent">--%</strong>
+      <span class="rainfall-hero-target">المعدل المعتمد: <b id="rainSeasonHeroValue">--</b> ملم</span>
     </div>
   </div>
   <div class="rainfall-stats">
@@ -2295,7 +2295,7 @@ document.addEventListener('DOMContentLoaded', function(){
       set('rain24hMeta',recent24.length?'مجموع '+recent24.length+' تسجيل خلال آخر 24 ساعة':todayHas?'قراءة اليوم اليدوية · '+today:'لا توجد قراءة خلال آخر 24 ساعة');
       set('rainCumulativeValue',num(cumulative)); set('rainCumulativeMeta',num(c.baselineMm)+' ملم أساس معتمد + '+num(addedDaily)+' ملم تسجيلات يومية + '+num(added24h)+' ملم إضافات 24 ساعة');
       set('rainSeasonValue',num(avg)); set('rainSeasonMeta','المعدل الموسمي المعتمد · المتبقي للوصول إليه '+num(remain)+' ملم');
-      set('seasonProgressPercent',num(pct)+'%'); set('seasonProgressCurrent',num(cumulative)+' ملم'); set('seasonProgressRemaining',num(remain)+' ملم');
+      set('seasonProgressPercent',num(pct)+'%'); set('seasonProgressCurrent',num(cumulative)+' ملم'); set('seasonProgressRemaining',num(remain)+' ملم'); set('seasonProgressHeroPercent',num(pct)+'%'); set('rainSeasonHeroValue',num(avg)); set('seasonProgressRemainingValue',num(remain)); set('rainSeasonTarget',num(avg)+' ملم');
       var fill=$('seasonProgressFill'); if(fill) fill.style.width=Math.min(100,pct).toFixed(2)+'%';
       var track=document.querySelector('.season-progress-track'); if(track){track.setAttribute('aria-valuenow',cumulative.toFixed(1));track.setAttribute('aria-valuemax',String(avg));}
       var hd=document.querySelector('.season-progress-heading span'); if(hd) hd.innerHTML='<b id="seasonProgressPercent">'+num(pct)+'%</b> من معدل '+num(avg)+' ملم';
