@@ -12,10 +12,12 @@
  function assign(selector,viewsList){$$(selector).forEach(el=>el.setAttribute('data-pw-views',viewsList));}
  function init(){
   const body=document.body,container=$('.container'),main=$('.container>main');
-  if(!container||!main||$$('#pwMobileNav'))return;
+  if(!container||!main||$('#pwMobileNav'))return;
   main.id='pwMainContent';main.setAttribute('role','tabpanel');
   document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('petraTheme','light')}catch(e){}
-  assign('.bulletin-warning-grid','home alerts');
+  const bulletinGrid=$('.bulletin-warning-grid');if(bulletinGrid)bulletinGrid.classList.add('pw-bulletin-grid');
+  assign('#detailedBulletin','home');
+  assign('#psdPublicSafetyAlerts','alerts');
   assign('#weatherNotificationPanel','alerts');
   assign('#weatherNewsPanel','alerts');
   assign('.early-warning-box','alerts');
