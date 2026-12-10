@@ -9,6 +9,10 @@ on:
     paths:
       - 'warnings.json'
       - 'data/psd-alerts.json'
+  workflow_run:
+    workflows: ["PSD Alerts Update"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
