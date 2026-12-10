@@ -2674,3 +2674,39 @@ html:root body #weatherNotificationPanel .notification-options label:has(input:c
 html:root body #weatherNotificationPanel .notification-options input{
  accent-color:#ff941f!important;
 }
+
+
+/* GFS dark dashboard contrast repair — scoped overrides only */
+html:root body #gfsLivePanel,
+html:root body #gfsLivePanel .gfs-dashboard{
+ color:#edf6ff!important;
+}
+html:root body #gfsLivePanel :is(h1,h2,h3,h4,strong,b,.gfs-dashboard-heading,.gfs-dashboard-heading h2){
+ color:#f4f8ff!important;
+}
+html:root body #gfsLivePanel :is(p,span,small,label,.gfs-cycle-cell,.gfs-cycle-cell span,.gfs-cycle-cell strong,.gfs-dashboard-heading p){
+ color:#d5e3f0!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-heading h2{
+ color:#f6a43b!important;
+ text-shadow:0 2px 12px rgba(0,0,0,.24)!important;
+}
+html:root body #gfsLivePanel .gfs-dashboard-heading p{
+ color:#c5d7e8!important;
+}
+html:root body #gfsLivePanel .gfs-live-badge{
+ color:#ffd08a!important;
+}
+html:root body #gfsLivePanel .gfs-cycle-cell{
+ background:rgba(255,255,255,.10)!important;
+ border-color:rgba(219,235,248,.25)!important;
+}
+html:root body #gfsLivePanel .gfs-cycle-cell :is(span,strong){
+ color:#eaf4ff!important;
+}
+html:root body #gfsLivePanel :is(.gfs-dashboard-note,.gfs-status-text,.gfs-cycle-meta){
+ color:#c6d8e7!important;
+}
+html:root body #gfsLivePanel a:not(.gfs-open-link){
+ color:#8edcff!important;
+}
