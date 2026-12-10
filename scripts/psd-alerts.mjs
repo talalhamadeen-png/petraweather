@@ -61,16 +61,16 @@ const GN_QUERIES=[
  'site:petra.gov.jo "الأمن العام" (الطقس OR الطرق OR سيول OR إغلاقات OR ضباب)'
 ];
 const GN_DOMAINS=['psd.gov.jo','petra.gov.jo','org.petra.gov.jo','pt1.petra.gov.jo'];
-const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\\b[^>]*>([\\s\\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
+const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\b[^>]*>([\s\\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
 async function fromNews(debug){
  const jobs=GN_QUERIES.map(async q=>{
   const xml=await get('https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:7d')+'&hl=ar&gl=JO&ceid=JO:ar');
-  const out=[],re=/<item>([\\s\\S]*?)<\\/item>/gi;let m;
+  const out=[],re=/<item>([\s\\S]*?)<\/item>/gi;let m;
   while((m=re.exec(xml))){
    const x=m[1];let title=tagx(x,'title'),link=tagx(x,'link');
    const pub=Date.parse(tagx(x,'pubDate')),src=tagx(x,'source');
-   const su=(x.match(/<source\\b[^>]*url=["']([^"']*)["']/i)||[])[1]||'';
-   let host='';try{host=new URL(su).hostname.replace(/^www\\./,'')}catch{}
+   const su=(x.match(/<source\b[^>]*url=["']([^"']*)["']/i)||[])[1]||'';
+   let host='';try{host=new URL(su).hostname.replace(/^www\./,'')}catch{}
    if(src&&title.endsWith(' - '+src))title=title.slice(0,-(src.length+3)).trim();
    if(!title||!link||!Number.isFinite(pub)||!GN_DOMAINS.some(d=>host===d||host.endsWith('.'+d)))continue;
    if(!/(الأمن العام|الأمن|المرور|الدفاع المدني)/.test(title)||!KEYWORDS.test(title))continue;
