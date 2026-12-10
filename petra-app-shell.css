@@ -2651,3 +2651,26 @@ html:root body #mainHeader{
  html:root body :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box,#detailedBulletin,#psdPublicSafetyAlerts,#weatherNewsPanel,#weatherNotificationPanel,#tenDayForecastPanel,#windySatellitePanel,#zoomEarthSatellitePanel,#sat24StormPanel,.gfs-live-panel),
  #pwAppSidebar,#pwMobileNav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-color:#f3f7fa!important}
 }
+
+
+/* Weather notification choices — vivid orange, bold and high-contrast labels */
+html:root body #weatherNotificationPanel .notification-options label{
+ color:#ff9a24!important;
+ font-weight:900!important;
+ text-shadow:0 1px 8px rgba(255,151,35,.13)!important;
+}
+html:root body #weatherNotificationPanel .notification-options label span:not(.notify-icon){
+ color:#ff9a24!important;
+ font-weight:900!important;
+}
+html:root body #weatherNotificationPanel .notification-options .notify-icon{
+ color:#ffb04d!important;
+ font-weight:900!important;
+}
+html:root body #weatherNotificationPanel .notification-options label:has(input:checked){
+ color:#ffad42!important;
+ border-color:rgba(255,157,48,.42)!important;
+}
+html:root body #weatherNotificationPanel .notification-options input{
+ accent-color:#ff941f!important;
+}
