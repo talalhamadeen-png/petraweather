@@ -5,8 +5,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const outPath=path.join(root,'data','psd-alerts.json'),statePath=path.join(root,'data','psd-state.json');
-const PAGES=(process.env.PSD_URLS||'https://www.psd.gov.jo/ar-jo/المحتوى/أرشيف-الأخبار/|https://www.psd.gov.jo/ar-jo/').split('|');
-const KEYWORDS=/الطقس|أحوال جوية|الأحوال الجوية|منخفض جوي|كتلة هوائية|ثلوج|ثلج|صقيع|أمطار|مطر|سيول|سيل|ضباب|غبار|أتربة|رياح|عاصفة|رعدية|انزلاق|تحذير|الطرق|الطريق|طريق|إغلاق|اغلاق|فتح|حركة السير|تحويلات|الصحراوي|المتجمد/;
+const PAGES=(process.env.PSD_URLS||'https://www.psd.gov.jo/ar-jo/المحتوى/أرشيف-الأخبار/|https://www.psd.gov.jo/ar-jo/|https://org.petra.gov.jo/Include/ListNews.jsp?lang=ar&name=local_news|https://org.petra.gov.jo/Include/ListNews.jsp?lang=ar&name=news').split('|');
+const KEYWORDS=/الطقس|حالة جوية|أحوال جوية|الأحوال الجوية|منخفض جوي|كتلة هوائية|ثلوج|ثلج|صقيع|أمطار|مطر|سيول|سيل|ضباب|غبار|أتربة|رياح|عاصفة|رعدية|انزلاق|تحذير|تحذيرات|الحيطة والحذر|الطرق|الطريق|طريق|إغلاق|اغلاق|فتح|حركة السير|تحويلات|الصحراوي|المتجمد/;
 const AR='٠١٢٣٤٥٦٧٨٩';
 const latin=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
 const decode=s=>String(s).replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(+n));
@@ -84,7 +84,7 @@ async function main(){
   }
   items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
   for(const k of Object.keys(state.seen)){if(now-state.seen[k]>14*864e5&&state.seen[k]!==0)delete state.seen[k]}
-  const ok=debug.pages.length>0;
+  const ok=debug.pages.some(p=>!String(p.url).startsWith('news:'))||debug.pages.some(p=>String(p.url).startsWith('news:')&&p.items>0);
   console.log(JSON.stringify(debug),'items',items.length);
   if(!ok){console.error('No official PSD / Petra source could be fetched. Keeping the last successful data file unchanged.');process.exit(1)}
   const out={updatedAt:new Date().toISOString(),ok,source:'مديرية الأمن العام / وكالة الأنباء الأردنية',items:items.slice(0,12),debug};
