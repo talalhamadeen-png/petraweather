@@ -25,7 +25,7 @@ html:root body .container #pwAppSidebar{display:none}
 .pw-side-foot{border-top:1px solid var(--pw-line);margin-top:12px;padding:12px 8px 2px;color:#8193a0;font-size:11px}
 #pwMobileNav{display:none}
 body[data-pw-view] [data-pw-views]{display:none!important}
-body[data-pw-view="home"] [data-pw-views~="home"],body[data-pw-view="forecast"] [data-pw-views~="forecast"],body[data-pw-view="radar"] [data-pw-views~="radar"],body[data-pw-view="alerts"] [data-pw-views~="alerts"]{display:block!important}
+body[data-pw-view="home"] [data-pw-views~="home"],body[data-pw-view="forecast"] [data-pw-views~="forecast"],body[data-pw-view="radar"] [data-pw-views~="radar"],body[data-pw-view="rainfall"] [data-pw-views~="rainfall"],body[data-pw-view="alerts"] [data-pw-views~="alerts"]{display:block!important}
 body[data-pw-view="home"] .bulletin-warning-grid,body[data-pw-view="alerts"] .bulletin-warning-grid{display:grid!important}
 body[data-pw-view="home"] .bulletin-warning-grid{grid-template-columns:1fr!important}
 body[data-pw-view="alerts"] .bulletin-warning-grid{grid-template-columns:1fr!important}
@@ -324,3 +324,7 @@ html:root body button:not(.pw-mobile-btn):not(.notification-secondary):not(.ghos
  border-color:#f28c28;
 }
 html:root body :is(.active,.selected,[aria-pressed="true"]){accent-color:#f28c28}
+
+/* Fix: five equal tabs and explicit visibility for the rainfall view. */
+@media(max-width:1099px){#pwMobileNav{grid-template-columns:repeat(5,minmax(0,1fr))!important}.pw-mobile-btn{min-width:0;padding-inline:2px}}
+body[data-pw-view="rainfall"] #rainfallTotalsPanel{display:block!important}
