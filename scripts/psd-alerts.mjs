@@ -60,7 +60,7 @@ const GN_QUERIES=[
  '"مديرية الأمن العام" الأردن (حالة الطرق OR إغلاقات الطرق OR تحويلات مرورية)'
 ];
 const GN_DOMAINS=['psd.gov.jo','petra.gov.jo','org.petra.gov.jo','pt1.petra.gov.jo'];
-const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\b[^>]*>([\s\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
+const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\\b[^>]*>([\\s\\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
 async function fromNews(debug){
  const jobs=GN_QUERIES.map(async q=>{
   const xml=await get('https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=ar&gl=JO&ceid=JO:ar');
