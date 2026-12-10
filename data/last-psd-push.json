@@ -1,4 +1,5 @@
 {
-  "initialized": false,
-  "seen": []
+  "initialized": true,
+  "seen": [],
+  "initializedAt": "2026-12-10T14:26:50.559Z"
 }
