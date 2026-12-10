@@ -657,3 +657,42 @@ html:root body #rainfallTotalsPanel .rf-ring,
 html:root body #rainfallTotalsPanel .rf-ring.over{stroke:#f28c28!important}
 html:root body #rainfallTotalsPanel .rf-dot0,
 html:root body #rainfallTotalsPanel .rf-dot1{fill:#f28c28!important}
+
+
+/* Final navigation corrections: five equal mobile tabs and a visible desktop sidebar. */
+#pwAppSidebar{display:none}
+#pwAppSidebar .pw-side-brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;border-bottom:1px solid var(--pw-line);margin-bottom:12px;font-weight:900;color:#1d4058}
+#pwAppSidebar .pw-side-brand>span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#edf3f6;font-size:21px}
+#pwAppSidebar .pw-side-brand small{display:block;font-size:11px;color:var(--pw-muted);font-weight:600}
+#pwAppSidebar .pw-nav-label{flex:1}
+#pwAppSidebar .pw-nav-btn{font-family:inherit}
+@media(min-width:1100px){
+ #pwAppSidebar{display:block!important}
+ #pwMobileNav{display:none!important}
+}
+@media(max-width:1099px){
+ #pwAppSidebar{display:none!important}
+ #pwMobileNav{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:stretch;gap:3px!important;left:8px!important;right:8px!important;
+  width:auto!important;padding:6px!important;
+ }
+ #pwMobileNav .pw-mobile-btn{
+  display:grid!important;grid-template-rows:21px auto;justify-items:center;align-content:center;
+  min-width:0!important;min-height:50px!important;height:auto!important;
+  padding:5px 1px!important;gap:2px!important;font-size:clamp(9px,2.5vw,11px)!important;
+  line-height:1.2!important;white-space:nowrap;
+ }
+ #pwMobileNav .pw-mobile-btn svg{display:block;width:19px!important;height:19px!important}
+ #pwMobileNav .pw-mobile-btn span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){
+ #pwMobileNav{left:5px!important;right:5px!important;padding:4px!important;gap:2px!important}
+ #pwMobileNav .pw-mobile-btn{font-size:8px!important}
+ #pwMobileNav .pw-mobile-btn svg{width:17px!important;height:17px!important}
+}
+body[data-pw-view="home"] .bulletin-warning-grid,
+body[data-pw-view="alerts"] .bulletin-warning-grid{display:grid!important}
+body[data-pw-view="alerts"] #psdPublicSafetyAlerts,
+body[data-pw-view="alerts"] #weatherNewsPanel,
+body[data-pw-view="alerts"] .early-warning-box{display:block!important}
