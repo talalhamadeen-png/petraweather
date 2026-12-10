@@ -16,14 +16,25 @@
   main.id='pwMainContent';main.setAttribute('role','tabpanel');
   document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('petraTheme','light')}catch(e){}
   const bulletinGrid=$('.bulletin-warning-grid');if(bulletinGrid)bulletinGrid.classList.add('pw-bulletin-grid');
+  // Start with a strict home-page default so unclassified legacy sections cannot leak into other tabs.
+  Array.from(main.children).forEach(el=>{if(!el.classList.contains('pw-view-heading'))el.setAttribute('data-pw-views','home')});
+  const bulletin=$('.bulletin-warning-grid');
+  if(bulletin)Array.from(bulletin.children).forEach(el=>el.setAttribute('data-pw-views','home'));
   assign('#detailedBulletin','home');
   assign('#psdPublicSafetyAlerts','alerts');
+  assign('#officialCapWarning','alerts');
+  assign('#officialWeatherWarnings','alerts');
+  assign('#weatherAlertsPanel','alerts');
+  assign('.notification-subscribe-panel','alerts');
+  assign('.psd-alert-panel','alerts');
   assign('#weatherNotificationPanel','alerts');
   assign('#weatherNewsPanel','alerts');
   assign('.early-warning-box','alerts');
+  assign('.alert-indicators-panel','alerts');
   assign('.location-toolbar','home');
   assign('#currentWeatherSection','home');
   const hourly=$('#hourlyForecast');if(hourly&&hourly.closest('.panel'))hourly.closest('.panel').setAttribute('data-pw-views','forecast');
+  assign('.forecast-panel','forecast');
   assign('#tenDayForecastPanel','forecast');
   assign('.gfs-live-panel','forecast');
   assign('#windySatellitePanel','radar');
@@ -31,7 +42,9 @@
   assign('#sat24StormPanel','radar');
   assign('#petraRainViewerPanel','radar');
   assign('#petraLightningMapPanel','radar');
+  assign('.radar-panel','radar');
   assign('#rainfallTotalsPanel','rainfall');
+  assign('.rainfall-panel','rainfall');
   const side=$('.container>aside');if(side)side.style.display='contents';
   const social=$('.social-footer-box');if(social)social.setAttribute('data-pw-views','home alerts');
   const heading=document.createElement('div');heading.className='pw-view-heading';heading.id='pwViewHeading';
