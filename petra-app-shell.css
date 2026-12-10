@@ -910,3 +910,16 @@ html:root body footer{
   html:root body .container>main,
   html:root body .container>main .bulletin-warning-grid{gap:8px!important}
 }
+
+
+/* Keep desktop content clear of the fixed right-hand navigation rail. */
+@media(min-width:1100px){
+ html:root body #mainHeader,
+ html:root body .container,
+ html:root body footer{
+  width:calc(100% - 318px)!important;
+  max-width:1320px!important;
+  margin-left:24px!important;
+  margin-right:294px!important;
+ }
+}
