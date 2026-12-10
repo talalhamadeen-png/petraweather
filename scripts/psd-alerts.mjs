@@ -64,7 +64,7 @@ const GN_DOMAINS=['psd.gov.jo','petra.gov.jo','org.petra.gov.jo','pt1.petra.gov.
 const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\b[^>]*>([\s\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
 async function fromNews(debug){
  const jobs=GN_QUERIES.map(async q=>{
-  const xml=await get('https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:7d')+'&hl=ar&gl=JO&ceid=JO:ar');
+  const xml=await get('https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=ar&gl=JO&ceid=JO:ar');
   const out=[],re=/<item>([\s\S]*?)<\/item>/gi;let m;
   while((m=re.exec(xml))){
    const x=m[1];let title=tagx(x,'title'),link=tagx(x,'link');
@@ -80,7 +80,7 @@ async function fromNews(debug){
  });
  const settled=await Promise.allSettled(jobs),all=[];
  settled.forEach((r,i)=>{
-  if(r.status==='fulfilled'){debug.pages.push({url:'Google News RSS: '+r.value.q,items:r.value.items.length});all.push(...r.value.items)}
+  if(r.status==='fulfilled'){debug.pages.push({url:'Google News RSS: '+r.value.q,fetched:true,items:r.value.items.length});all.push(...r.value.items)}
   else debug.errors.push('RSS '+GN_QUERIES[i]+': '+String(r.reason?.message||r.reason));
  });
  return all;
@@ -113,7 +113,7 @@ async function main(){
  }
  items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  for(const k of Object.keys(state.seen)){if(now-state.seen[k]>14*864e5)delete state.seen[k]}
- const successfulSources=debug.pages.filter(p=>p.bytes||p.items>0).length;
+ const successfulSources=debug.pages.filter(p=>p.bytes||p.fetched===true).length;
  if(!successfulSources){console.error('All official/news sources failed; preserving last good JSON.');process.exit(1)}
  const out={updatedAt:new Date().toISOString(),ok:true,source:'مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية',windowHours:72,items:items.slice(0,20),debug};
  fs.mkdirSync(path.dirname(outPath),{recursive:true});
