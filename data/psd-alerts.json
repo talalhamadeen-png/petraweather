@@ -1,25 +1,34 @@
 {
- "updatedAt": "2026-12-10T19:32:10.474Z",
+ "updatedAt": "2026-12-10T19:34:02.669Z",
  "ok": true,
  "source": "مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية",
  "windowHours": 72,
- "items": [],
+ "items": [
+  {
+   "title": "الأمن العام يحذر من تشكل الصقيع والضباب خلال ساعات الليل",
+   "url": "https://news.google.com/rss/articles/CBMi2wNBVV95cUxQdzJnV2JhanNZcURDVC1fY2htQU9mVWJYWkhHdkN3TTZHY3RyZEpwQ195S1g2a1VDc0pFYi1GZEZYRWxIN1doajhlVnFGZ1ZJcnpueFpGZkM0S2pid2YyUjdFYUw0OHZVRnNGOEMwX3ZCVHBmSEV6dTE4YXY0THo3ZG5wdGtiVFdKZG82QVAyZjM0cjVmdWN4OFdoMElUMUdwMXpDWE10OFR4a2dOZW9UWEU1WUYxVk43eGpoa1dpYl8tUXN0aGJEMDRYQ05UdVlmV1lZek12SGRfZU5vaGhvQUJnYndyVGxCcTlvcUtqWGtrLXJYN0h3ckgyS2VnbVhQNkVZcmZ4Wm1kdVhlTVZoVTNJTDAwQWVFdmFNaXprdHNsZjRpM1RXdnRidzlZWnZEVTVDeS1xYnEySE1Id0UxZXBYYW93MkJnMldaYVR2dUFrRndhaVJiSk5IYjRoU1Atdm1Ed1JfOGREX1phdF9wUXJ1MXJ4WHlPU2NBUVZKeTE1WVBkanV2WENkdEVoajYxVzI0SUx0RGdPdnFnU29jbGlnanp4TTZnUEZqQ2hQcUpSU1pOUnQ4TURydXhwaXpjMFdXbWNlamdpbkRoR3JUVWNaam1kYzdodFdB?oc=5",
+   "summary": "",
+   "source": "وكالة الانباء الاردنية",
+   "date": "٠٨‏/١٢‏/٢٠٢٦، ٢١:٠٨",
+   "publishedAt": "2026-12-08T18:08:17.000Z"
+  }
+ ],
  "debug": {
   "pages": [
    {
     "url": "Google News RSS: \"مديرية الأمن العام\" (أمطار OR سيول OR ثلوج OR ضباب OR الطرق)",
     "fetched": true,
-    "items": 0
+    "items": 8
    },
    {
     "url": "Google News RSS: site:petra.gov.jo \"الأمن العام\" (الطقس OR الطرق OR سيول)",
     "fetched": true,
-    "items": 0
+    "items": 11
    },
    {
     "url": "Google News RSS: site:psd.gov.jo/ar-jo \"الأمن العام\" (طقس OR أمطار OR سيول OR ثلوج OR ضباب OR صقيع)",
     "fetched": true,
-    "items": 0
+    "items": 13
    },
    {
     "url": "Google News RSS: \"مديرية الأمن العام\" الأردن (حالة الطرق OR إغلاقات الطرق OR تحويلات مرورية)",
@@ -27,8 +36,8 @@
     "items": 0
    }
   ],
-  "anchors": 0,
-  "matched": 0,
+  "anchors": 32,
+  "matched": 26,
   "errors": [
    "fetch failed",
    "fetch failed",
