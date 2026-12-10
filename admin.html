@@ -397,7 +397,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           del.disabled=true;say('rfDailyMsg','جاري حذف القراءة...');
           try{var now=Date.now();await rfWrite(function(o){
             var rec=(o.manualDaily||[]).find(function(y){return y&&y.date===x.date;});
-            var paired24=(o.manual24hLog||[]).some(function(y){return y&&y.date===x.date;});if(!paired24&&rec&&Number.isFinite(+rec.baselineIncludedMm)&&+rec.baselineIncludedMm>0)o.baselineMm=Math.max(0,(+o.baselineMm||0)-(+rec.baselineIncludedMm));
+            var paired24=(o.manual24hLog||[]).find(function(y){return y&&y.date===x.date;});var pairedIncluded=paired24&&Number.isFinite(+paired24.baselineIncludedMm)?+paired24.baselineIncludedMm:0;if((!paired24||pairedIncluded<=0)&&rec&&Number.isFinite(+rec.baselineIncludedMm)&&+rec.baselineIncludedMm>0)o.baselineMm=Math.max(0,(+o.baselineMm||0)-(+rec.baselineIncludedMm));
             o.manualDaily=(Array.isArray(o.manualDaily)?o.manualDaily:[]).filter(function(y){return !(y&&y.date===x.date);});
             logPush(o,{at:amman(now),action:'manualDailyDelete',date:x.date,mm:+x.mm});
           },'حذف قراءة الأمطار اليومية '+x.date);say('rfDailyMsg','تم حذف القراءة وإعادة حساب المجموع.','ok');await rfGet();rfRender();
