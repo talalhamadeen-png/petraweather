@@ -1432,3 +1432,96 @@ html body #currentWeatherSection #prayerStrip .pr-chip.pr-entering{
  html body #currentWeatherSection #prayerStrip .pr-chip strong,
  html body #currentWeatherSection #prayerStrip .pr-chip b{font-size:.76rem}
 }
+
+
+/* Final mobile density pass: remove oversized empty stage and chart whitespace. */
+@media(max-width:760px){
+ html:root body #currentWeatherSection{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"ttl" "stage" "sum" "grid" "meta" "pray"!important;
+  gap:7px!important;padding:10px!important;
+ }
+ html:root body #currentWeatherSection>.wx-stage{
+  width:104px!important;height:94px!important;min-height:94px!important;
+  max-width:104px!important;justify-self:center!important;border-radius:15px!important;
+  margin:0 auto!important;box-shadow:none!important;
+ }
+ html:root body #currentWeatherSection>.wx-stage svg{
+  width:100%!important;height:100%!important;max-width:100px!important;
+ }
+ html:root body #currentWeatherSection>.weather-details-text{
+  padding:8px 10px!important;margin:0!important;line-height:1.55!important;
+ }
+ html:root body #currentWeatherSection .weather-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;
+ }
+ html:root body #currentWeatherSection .weather-grid .w-item{
+  min-height:67px!important;height:67px!important;padding:6px 5px!important;
+  border-radius:12px!important;
+ }
+ html:root body #currentWeatherSection .weather-grid .w-item span{margin-bottom:2px!important;font-size:.72rem!important}
+ html:root body #currentWeatherSection .weather-grid .w-item strong{font-size:.95rem!important}
+ html:root body #currentWeatherSection>.live-data-meta{margin:0!important;padding:0!important}
+ html:root body .alerts-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:6px!important;align-items:stretch!important;
+ }
+ html:root body .alert-card{
+  min-height:0!important;height:auto!important;padding:8px 5px!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  gap:5px!important;border-radius:11px!important;font-size:.72rem!important;
+ }
+ html:root body .alert-card .title{font-size:.72rem!important;line-height:1.3!important}
+ html:root body .alert-card .alert-icon,
+ html:root body .alert-card .icon{font-size:1.05rem!important}
+ html:root body .location-toolbar{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  gap:6px!important;padding:7px!important;margin:0!important;
+ }
+ html:root body .location-toolbar .location-search-wrap{
+  grid-column:1/-1!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important;
+ }
+ html:root body .location-toolbar input,
+ html:root body .location-toolbar select{min-width:0!important;width:100%!important;padding:9px!important}
+ html:root body .location-toolbar button{min-width:0!important;padding:9px 11px!important}
+ html:root body .rf-viz{gap:0!important;margin:4px 0 0!important}
+ html:root body #rainfallTotalsPanel .rf-card{
+  padding:8px 0!important;gap:5px!important;min-height:0!important;
+ }
+ html:root body #rainfallTotalsPanel .rf-card svg,
+ html:root body #rainfallTotalsPanel .rf-card .rf-svg{
+  display:block!important;width:100%!important;height:82px!important;
+  max-height:82px!important;min-height:0!important;overflow:hidden!important;
+ }
+ html:root body #rainfallTotalsPanel .rf-card .rf-chart,
+ html:root body #rainfallTotalsPanel .rf-card .rf-chart-wrap{
+  height:82px!important;min-height:0!important;max-height:82px!important;
+  padding:0!important;margin:0!important;overflow:hidden!important;
+ }
+ html:root body #rainfallTotalsPanel .rf-card .rf-empty,
+ html:root body #rainfallTotalsPanel .rf-card .rf-cap{
+  margin:2px 0 0!important;padding:0!important;line-height:1.45!important;
+ }
+ html:root body #rainfallTotalsPanel .rf-h{margin:0!important;gap:5px!important}
+ html:root body #rainfallTotalsPanel .rf-t{font-size:.9rem!important}
+ html:root body #rainfallTotalsPanel .rainfall-stats{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:6px!important;margin:7px 0!important;
+ }
+ html:root body #rainfallTotalsPanel .rainfall-stat{
+  min-width:0!important;min-height:76px!important;padding:7px 5px!important;
+ }
+ html:root body #rainfallTotalsPanel .season-progress{padding:9px 0!important}
+ html:root body #rainfallTotalsPanel .season-progress-heading{margin-bottom:6px!important}
+ html:root body #rainfallTotalsPanel .season-progress-labels{gap:5px!important}
+ html:root body .container>main{gap:7px!important}
+ html:root body .container main>.panel,
+ html:root body .container main>.early-warning-box{margin:0!important}
+}
+@media(max-width:390px){
+ html:root body .alerts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html:root body #currentWeatherSection>.wx-stage{width:88px!important;height:82px!important;min-height:82px!important}
+ html:root body #rainfallTotalsPanel .rf-card svg,
+ html:root body #rainfallTotalsPanel .rf-card .rf-svg{height:72px!important;max-height:72px!important}
+}
