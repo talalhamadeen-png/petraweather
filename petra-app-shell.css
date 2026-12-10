@@ -603,3 +603,16 @@ html:root body #rainfallTotalsPanel .rf-log-mm{background:#fff0df!important;colo
  html:root body #rainfallTotalsPanel .rf-card{padding:15px 0!important}
  html:root body #rainfallTotalsPanel .rf-svg{max-height:190px!important}
 }
+
+
+/* Rainfall chart monochrome palette: black bars, line and progress ring. */
+html:root body #rainfallTotalsPanel .rf-bar,
+html:root body .rf-bar{fill:#111111!important}
+html:root body #rainfallTotalsPanel .rf-bar.hi,
+html:root body .rf-bar.hi{fill:#000000!important}
+html:root body #rainfallTotalsPanel .rf-line,
+html:root body .rf-line{stroke:#111111!important}
+html:root body #rainfallTotalsPanel .rf-ring,
+html:root body .rf-ring{stroke:#111111!important}
+html:root body #rainfallTotalsPanel .rf-dot0,
+html:root body #rainfallTotalsPanel .rf-dot1{fill:#000000!important}
