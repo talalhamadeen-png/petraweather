@@ -1,29 +1,35 @@
 {
- "updatedAt": "2026-12-10T14:26:16.296Z",
+ "updatedAt": "2026-12-10T14:34:31.911Z",
  "ok": true,
  "source": "مديرية الأمن العام / وكالة الأنباء الأردنية",
- "items": [],
+ "items": [
+  {
+   "title": "الأمن العام يحذر من تشكل الصقيع والضباب خلال ساعات الليل",
+   "url": "https://news.google.com/rss/articles/CBMi2wNBVV95cUxQdzJnV2JhanNZcURDVC1fY2htQU9mVWJYWkhHdkN3TTZHY3RyZEpwQ195S1g2a1VDc0pFYi1GZEZYRWxIN1doajhlVnFGZ1ZJcnpueFpGZkM0S2pid2YyUjdFYUw0OHZVRnNGOEMwX3ZCVHBmSEV6dTE4YXY0THo3ZG5wdGtiVFdKZG82QVAyZjM0cjVmdWN4OFdoMElUMUdwMXpDWE10OFR4a2dOZW9UWEU1WUYxVk43eGpoa1dpYl8tUXN0aGJEMDRYQ05UdVlmV1lZek12SGRfZU5vaGhvQUJnYndyVGxCcTlvcUtqWGtrLXJYN0h3ckgyS2VnbVhQNkVZcmZ4Wm1kdVhlTVZoVTNJTDAwQWVFdmFNaXprdHNsZjRpM1RXdnRidzlZWnZEVTVDeS1xYnEySE1Id0UxZXBYYW93MkJnMldaYVR2dUFrRndhaVJiSk5IYjRoU1Atdm1Ed1JfOGREX1phdF9wUXJ1MXJ4WHlPU2NBUVZKeTE1WVBkanV2WENkdEVoajYxVzI0SUx0RGdPdnFnU29jbGlnanp4TTZnUEZqQ2hQcUpSU1pOUnQ4TURydXhwaXpjMFdXbWNlamdpbkRoR3JUVWNaam1kYzdodFdB?oc=5",
+   "summary": "",
+   "source": "وكالة الانباء الاردنية",
+   "date": "٠٨‏/١٢‏/٢٠٢٦، ٢١:٠٨",
+   "publishedAt": "2026-12-08T18:08:17.000Z"
+  }
+ ],
  "debug": {
   "pages": [
    {
-    "url": "news:\"مديرية الأمن العام\" سيول",
-    "items": 4
+    "url": "news:\"مديرية الأمن العام\" (أمطار OR سيول OR ثلوج OR ضباب OR الطرق)",
+    "items": 8
    },
    {
-    "url": "news:site:petra.gov.jo الأمن العام الطقس",
-    "items": 3
+    "url": "news:site:petra.gov.jo \"الأمن العام\" (الطقس OR الطرق OR سيول)",
+    "items": 13
    }
   ],
-  "anchors": 7,
-  "matched": 6,
+  "anchors": 21,
+  "matched": 14,
   "errors": [
    "fetch failed",
    "fetch failed",
-   "news \"الأمن العام\" الأحوال الجوية: HTTP 429 https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%22%20%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84%20%D8%A7%D9%84%D8%AC%D9%88%D9%8A%D8%A9&hl=ar&gl=JO&ceid=JO:ar",
-   "news \"الأمن العام\" حالة الطرق: HTTP 429 https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%22%20%D8%AD%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82&hl=ar&gl=JO&ceid=JO:ar",
-   "news \"الأمن العام\" تحذر منخفض جوي: HTTP 429 https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%22%20%D8%AA%D8%AD%D8%B0%D8%B1%20%D9%85%D9%86%D8%AE%D9%81%D8%B6%20%D8%AC%D9%88%D9%8A&hl=ar&gl=JO&ceid=JO:ar",
-   "news \"مديرية الأمن العام\" ثلوج: HTTP 429 https://news.google.com/rss/search?q=%22%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%22%20%D8%AB%D9%84%D9%88%D8%AC&hl=ar&gl=JO&ceid=JO:ar",
-   "news \"الأمن العام\" إغلاق طريق الطقس: HTTP 429 https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%22%20%D8%A5%D8%BA%D9%84%D8%A7%D9%82%20%D8%B7%D8%B1%D9%8A%D9%82%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3&hl=ar&gl=JO&ceid=JO:ar"
+   "fetch failed",
+   "fetch failed"
   ]
  }
 }
