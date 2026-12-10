@@ -3050,31 +3050,45 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
  const statusEl=document.getElementById('psdAlertsStatus');
  const itemsEl=document.getElementById('psdAlertsItems');
  if(!statusEl||!itemsEl)return;
- const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const TAGS=[['انزلاق','⚠️ انزلاقات'],['رؤية','🌫️ تدني الرؤية'],['ضباب','🌫️ ضباب'],['سيول','🌊 سيول'],['سيل','🌊 سيول'],['أمطار','🌧️ أمطار'],['مطر','🌧️ أمطار'],['ثلوج','❄️ ثلوج'],['ثلج','❄️ ثلوج'],['جليد','🧊 صقيع'],['صقيع','🧊 صقيع'],['إغلاق','⛔ إغلاق طرق'],['اغلاق','⛔ إغلاق طرق'],['تحويل','🚧 تحويلات'],['ازدحام','🚗 حركة مرورية'],['حركة السير','🚗 حركة مرورية'],['الدوريات','🚓 الدوريات الخارجية'],['رياح','💨 رياح'],['غبار','🌪️ غبار'],['منخفض','🌀 منخفض جوي'],['حذر','🚗 قيادة بحذر'],['سرعة','🚗 خفض السرعة']];
+ function parseTime(item){let raw=item.publishedAt||item.dateTime||'';let t=Date.parse(raw);if(!Number.isFinite(t)&&item.date){const m=String(item.date).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)t=Date.parse(m[3]+'-'+m[2]+'-'+m[1]+'T12:00:00+03:00')}return t}
+ function timeLabel(t){const m=Math.max(1,Math.round((Date.now()-t)/60000)),hh=new Date(t).toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Amman'});return (m<60?'قبل '+m+' دقيقة':m<1440?'قبل '+Math.round(m/60)+' ساعة':'قبل '+Math.floor(m/1440)+' يوم')+' · '+hh}
  async function loadPsdAlerts(){
   try{
    const response=await fetch(dataUrl+'?t='+Date.now(),{cache:'no-store'});
    if(!response.ok)throw new Error('HTTP '+response.status);
-   const data=await response.json();
-   const upd=data.updatedAt?Date.parse(data.updatedAt):NaN;
-   if(data.ok===false||!Number.isFinite(upd)||Date.now()-upd>90*60*1000){
-    statusEl.classList.add('offline');
-    statusEl.textContent=(Number.isFinite(upd)?'بيانات الأمن العام لم تُحدّث منذ '+Math.max(1,Math.round((Date.now()-upd)/36e5))+' ساعات':'بيانات الأمن العام غير متاحة حاليًا');
-    itemsEl.innerHTML='<p class="psd-alert-item">تعذّر تحديث التنبيهات تلقائيًا. راجع الروابط الرسمية أدناه، ولا تعتمد على هذه اللوحة وحدها للتحقق من إغلاق الطرق أو الحالات الطارئة.</p>';
-    if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd','error');return;}
-   const rawItems=Array.isArray(data.items)?data.items:[];
-   const now=Date.now(), maxAge=24*60*60*1000;
-   const items=rawItems.filter(item=>{const raw=item.publishedAt||item.dateTime||item.date||'';if(!raw)return false;let t=Date.parse(raw);if(!Number.isFinite(t))return false;if(/^\d{4}-\d{2}-\d{2}$/.test(String(raw))){const d=new Date(String(raw)+'T12:00:00+03:00');t=d.getTime();}return now>=t-5*60*1000 && now-t<=maxAge;});
-   if(!items.length){itemsEl.innerHTML='<p class="psd-alert-item">لا توجد تنبيهات حديثة عن الطقس أو الطرق منشورة خلال آخر 24 ساعة.</p>';statusEl.textContent='لا توجد تنبيهات حديثة خلال آخر 24 ساعة.';statusEl.classList.remove('offline');if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd','clear');return;}
-   const TAGS=[['انزلاق','⚠️ انزلاقات'],['رؤية','🌫️ تدني الرؤية'],['ضباب','🌫️ ضباب'],['سيول','🌊 سيول'],['أمطار','🌧️ أمطار'],['مطر','🌧️ أمطار'],['ثلوج','❄️ ثلوج'],['ثلج','❄️ ثلوج'],['جليد','🧊 صقيع'],['إغلاق','⛔ إغلاق طرق'],['اغلاق','⛔ إغلاق طرق'],['رياح','💨 رياح'],['غبار','🌪️ غبار'],['منخفض','🌀 منخفض جوي'],['حذر','🚗 قيادة بحذر'],['سرعة','🚗 خفض السرعة']];
-   const fmt=(it)=>{const t=Date.parse(it.publishedAt||it.dateTime||'');if(!Number.isFinite(t))return esc(it.date||'');const m=Math.round((Date.now()-t)/6e4);const hh=new Date(t).toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit'});return (m<60?'قبل '+Math.max(1,m)+' دقيقة':m<1440?'قبل '+Math.round(m/60)+' ساعة':'أمس')+' · '+hh};
-   itemsEl.innerHTML=items.slice(0,4).map(item=>{const txt=(item.title||'')+' '+(item.summary||'');const tg=[];TAGS.forEach(x=>{if(txt.indexOf(x[0])>-1&&tg.indexOf(x[1])<0)tg.push(x[1])});return '<article class="psd-alert-item psd-c"><div class="psd-c-top"><span class="psd-c-time">'+fmt(item)+'</span><a class="psd-c-more" href="'+esc(item.url||'https://www.psd.gov.jo/ar-jo/')+'" target="_blank" rel="noopener noreferrer">التفاصيل ↗</a></div><h3>'+esc(item.title)+'</h3>'+(item.summary?'<p>'+esc(item.summary)+'</p>':'')+(tg.length?'<div class="psd-c-tags">'+tg.slice(0,4).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+'</article>'}).join('');
-   if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd','active');
-   const stamp=data.updatedAt?new Date(data.updatedAt):null;
-   statusEl.classList.remove('offline');statusEl.textContent='تنبيهات منشورة خلال آخر 24 ساعة · آخر تحديث آلي: '+(stamp&&!isNaN(stamp)?stamp.toLocaleString('ar-JO'):'وقت التحديث غير متاح');
-  }catch(e){statusEl.classList.add('offline');statusEl.textContent=(String(e&&e.message).indexOf('HTTP 404')>-1?'خدمة تحديث تنبيهات الأمن العام لم تُفعَّل بعد (ملف البيانات غير موجود).':'تعذّر تحميل بيانات الأمن العام. راجع الروابط الرسمية أدناه.');itemsEl.innerHTML='<p class="psd-alert-item">قد تكون بيانات الأرشيف غير متاحة مؤقتًا. لا تعتمد على هذه اللوحة وحدها للتحقق من إغلاق الطرق أو الحالات الطارئة.</p>';if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd','error');}
+   const data=await response.json(),now=Date.now(),upd=data.updatedAt?Date.parse(data.updatedAt):NaN;
+   if(data.ok===false||!Number.isFinite(upd))throw new Error('بيانات المصدر غير صالحة');
+   const stale=now-upd>90*60*1000;
+   const items=(Array.isArray(data.items)?data.items:[]).map(item=>({...item,_time:parseTime(item)}))
+    .filter(item=>Number.isFinite(item._time)&&item._time<=now+5*60*1000&&now-item._time<=72*60*60*1000)
+    .sort((a,b)=>b._time-a._time);
+   if(!items.length){
+    itemsEl.innerHTML='<p class="psd-alert-item">لا توجد إعلانات رسمية مرتبطة بالطقس أو حالة الطرق خلال آخر 72 ساعة. عند وجود إغلاق أو تحويلة جديدة ستظهر هنا بعد تحديث المصدر.</p>';
+    statusEl.classList.toggle('offline',stale);
+    statusEl.textContent=stale?'آخر اتصال بمصدر البيانات قديم؛ جارٍ انتظار التحديث الآلي.':'تم فحص البيانات · لا توجد تنبيهات منشورة خلال آخر 72 ساعة.';
+    if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',stale?'error':'clear');
+    return;
+   }
+   itemsEl.innerHTML=items.slice(0,8).map(item=>{
+    const txt=(item.title||'')+' '+(item.summary||''),tags=[];
+    TAGS.forEach(x=>{if(txt.includes(x[0])&&!tags.includes(x[1]))tags.push(x[1])});
+    const url=/^https:\/\//i.test(item.url||'')?item.url:'https://www.psd.gov.jo/ar-jo/';
+    return '<article class="psd-alert-item psd-c"><div class="psd-c-top"><span class="psd-c-time">'+timeLabel(item._time)+'</span><a class="psd-c-more" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">المصدر والتفاصيل ↗</a></div><h3>'+esc(item.title)+'</h3>'+(item.summary?'<p>'+esc(item.summary)+'</p>':'')+(tags.length?'<div class="psd-c-tags">'+tags.slice(0,5).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+'<div class="psd-c-source">المصدر: '+esc(item.source||'مديرية الأمن العام / وكالة الأنباء الأردنية')+'</div></article>';
+   }).join('');
+   const stamp=new Date(upd).toLocaleString('ar-JO',{timeZone:'Asia/Amman'});
+   statusEl.classList.toggle('offline',stale);
+   statusEl.textContent=(stale?'تنبيه: التحديث الآلي متأخر · ':'بيانات محدثة · ')+'آخر تحديث للمصدر: '+stamp+' · عرض آخر 72 ساعة';
+   if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',stale?'error':'active');
+  }catch(e){
+   statusEl.classList.add('offline');
+   statusEl.textContent='تعذّر جلب آخر بيانات الأمن العام تلقائياً. آخر الأخبار المعروضة قد لا تكون مكتملة؛ تحقق من المصدر الرسمي.';
+   itemsEl.innerHTML='<p class="psd-alert-item">لم نتمكن من الاتصال بملف التحديث. استخدم الروابط الرسمية أدناه للتحقق من حالة الطرق والتنبيهات العاجلة.</p>';
+   if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd','error');
+  }
  }
- loadPsdAlerts();setInterval(loadPsdAlerts,10*60*1000);
+ loadPsdAlerts();setInterval(loadPsdAlerts,5*60*1000);
 })();
 </script>
 <style id="petra-warning-box-red-green-final">
