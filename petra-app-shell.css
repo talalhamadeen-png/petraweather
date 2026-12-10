@@ -262,3 +262,9 @@ html:root body .rf-log-info small{font-size:.72rem;color:#666;white-space:normal
 html:root body .rf-log-mm{flex:0 0 auto;background:#fff0df;color:#171717;padding:5px 9px;border-radius:9px;font-size:.82rem}
 body[data-pw-view="home"] [data-pw-views~="home"].bulletin-warning-grid,
 body[data-pw-view="alerts"] [data-pw-views~="alerts"].bulletin-warning-grid{display:grid!important;grid-template-columns:1fr!important}
+
+/* Lock the requested bright orange / black visual identity; the old theme switch is intentionally hidden. */
+#pwTheme{display:none!important}
+html[data-theme="dark"],html[data-theme="dark"] body,body.dark-mode{color-scheme:light!important;background:#f4f5f6!important;color:#171717!important}
+html[data-theme="dark"] body :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box,#detailedBulletin,#psdPublicSafetyAlerts,#weatherNewsPanel,#weatherNotificationPanel,#rainfallTotalsPanel,#tenDayForecastPanel,#windySatellitePanel,#zoomEarthSatellitePanel,#sat24StormPanel,.weather-now-box){background:#fff!important;color:#171717!important}
+html[data-theme="dark"] body :is(h1,h2,h3,h4,p,label,small,strong,span){color:inherit}
