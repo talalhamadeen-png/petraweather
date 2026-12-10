@@ -32,8 +32,8 @@ function extract(html,base){
     const title=strip(m[2]);if(title.length<14||title.length>400)continue;
     let url;try{url=new URL(decode(href),base).href}catch(e){continue}
     const end=m.index+m[0].length;
-    let after=html.slice(end,end+450);const nx=after.search(/<a\b[^>]*href/i);if(nx>60)after=after.slice(0,nx);
-    const before=html.slice(Math.max(0,m.index-160),m.index);
+    let after=html.slice(end,end+1600);const nx=after.search(/<a\b[^>]*href/i);if(nx>60)after=after.slice(0,nx);
+    const before=html.slice(Math.max(0,m.index-900),m.index);
     out.push({title,url,date:parseDate(strip(after))||parseDate(strip(before))});
   }
   return out;
