@@ -1946,3 +1946,39 @@ html:root body #psdPublicSafetyAlerts :is(h2,p,span,b,strong,a,small,div){
  html:root body #psdPublicSafetyAlerts .psd-c-time,
  html:root body #psdPublicSafetyAlerts .psd-c-more{font-size:.85rem!important}
 }
+
+
+/* Public Security alert panel: green on verified clear, pulsing red when an alert is present. */
+@keyframes psdSecurityAlertPulse{
+  0%,100%{
+    border-color:#ff6b6b!important;
+    box-shadow:0 0 0 0 rgba(239,68,68,.24),0 8px 24px rgba(127,29,29,.38)!important;
+    filter:brightness(1);
+  }
+  50%{
+    border-color:#fff!important;
+    box-shadow:0 0 0 7px rgba(239,68,68,.30),0 0 30px rgba(255,35,35,.78)!important;
+    filter:brightness(1.12);
+  }
+}
+html:root body #psdPublicSafetyAlerts.warning-state-green.warning-state-green{
+  background:linear-gradient(145deg,#15803d,#14532d)!important;
+  border:3px solid #4ade80!important;border-top:6px solid #86efac!important;
+  box-shadow:0 0 0 2px rgba(34,197,94,.22),0 10px 28px rgba(20,83,45,.38)!important;
+  animation:none!important;filter:none!important;
+}
+html:root body #psdPublicSafetyAlerts.warning-state-red.warning-state-red{
+  background:linear-gradient(145deg,#b91c1c,#7f1d1d)!important;
+  border:3px solid #ff6b6b!important;border-top:6px solid #fecaca!important;
+  animation:psdSecurityAlertPulse 1.15s ease-in-out infinite!important;
+}
+html:root body #psdPublicSafetyAlerts.warning-state-unknown.warning-state-unknown{
+  background:linear-gradient(145deg,#334155,#1e293b)!important;
+  border:3px solid #94a3b8!important;border-top:6px solid #cbd5e1!important;
+  animation:none!important;filter:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html:root body #psdPublicSafetyAlerts.warning-state-red.warning-state-red{
+    animation:none!important;box-shadow:0 0 0 3px rgba(239,68,68,.35),0 0 22px rgba(255,35,35,.6)!important;
+  }
+}
