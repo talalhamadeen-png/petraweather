@@ -7,7 +7,6 @@ on:
     paths:
       - "rainfall.json"
       - "warnings.json"
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,7 +22,7 @@ jobs:
       - name: Checkout repository history
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Detect new or updated admin records and send OneSignal push
         env:
