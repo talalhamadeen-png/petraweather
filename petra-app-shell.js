@@ -13,7 +13,7 @@
  function makeButton(v,desktop){
   const b=document.createElement('button');b.type='button';b.className=desktop?'pw-nav-btn':'pw-mobile-btn';b.dataset.view=v.id;
   b.setAttribute('role','tab');b.setAttribute('aria-controls','pwMainContent');b.setAttribute('aria-label',v.label);
-  b.innerHTML=(desktop?'<span class="pw-nav-icon" aria-hidden="true">':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">')+v.icon+(desktop?'</span><span class="pw-nav-label">'+v.label+'</span>':'</svg><span>'+v.label+'</span>');
+  b.innerHTML=(desktop?'<span class="pw-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">')+v.icon+(desktop?'</svg></span><span class="pw-nav-label">'+v.label+'</span>':'</svg><span>'+v.label+'</span>');
   b.addEventListener('click',()=>setView(v.id));return b;
  }
  let body,main,nav,side;
