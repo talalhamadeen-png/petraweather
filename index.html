@@ -1913,6 +1913,12 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 @media(prefers-reduced-motion:reduce){html:root body :is(.w-item,.alert-card){transition:none!important}}
 </style>
   <link rel="stylesheet" href="petra-app-shell.css?v=11">
+<style id="petra-requested-forecast-order">
+/* ترتيب الأقسام: توقعات الساعات القادمة ثم توقعات 10 أيام ثم سجل الأمطار */
+html body .container section:has(#hourlyForecast){order:3!important;grid-column:1/-1!important}
+html body #tenDayForecastPanel{order:4!important;grid-column:1/-1!important}
+html body #rainfallTotalsPanel{order:5!important;grid-column:1/-1!important}
+</style>
 </head>
 <body>
 <header id="mainHeader">
