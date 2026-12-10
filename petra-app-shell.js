@@ -45,6 +45,7 @@
   assign('#petraLightningMapPanel','radar');
   assign('.radar-panel','radar');
   assign('#rainfallTotalsPanel','rainfall');
+  assign('#petraCurrentRainPanel','rainfall');
   assign('.rainfall-panel','rainfall');
   const side=$('.container>aside');if(side)side.style.display='contents';
   const social=$('.social-footer-box');if(social)social.setAttribute('data-pw-views','home alerts');
