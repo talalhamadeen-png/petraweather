@@ -69,8 +69,13 @@
     var panel = $('rainfallTotalsPanel'); if (!panel) return null;
     if (viz && panel.contains(viz)) return viz;
     var stats = panel.querySelector('.rainfall-stats'); if (!stats) return null;
-    viz = panel.querySelector('.rf-viz'); if (viz) return viz;
-    viz = el('div', 'rf-viz'); viz.setAttribute('aria-live', 'polite'); stats.insertAdjacentElement('afterend', viz); return viz;
+    /* Keep exactly one chart container even if an older script version injected duplicates. */
+    var containers = Array.prototype.slice.call(panel.querySelectorAll('.rf-viz'));
+    viz = containers.shift() || null;
+    containers.forEach(function (node) { node.remove(); });
+    if (!viz) { viz = el('div', 'rf-viz'); stats.insertAdjacentElement('afterend', viz); }
+    viz.id = 'petraRainfallCharts'; viz.setAttribute('aria-live', 'polite');
+    return viz;
   }
   function render(d) {
     var v = ensure(); if (!v) return; v.textContent = '';
