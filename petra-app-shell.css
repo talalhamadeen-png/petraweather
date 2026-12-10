@@ -275,3 +275,31 @@ html[data-theme="dark"] body :is(h1,h2,h3,h4,p,label,small,strong,span){color:in
 #pwNav .pw-bar :is(span,strong,p){color:#171717!important}
 #pwNav .pw-bar :is(button,.pw-loc,.pw-ico){background:#fff1e2!important;color:#171717!important;border:1px solid #f3c18e!important;box-shadow:none!important}
 #pwNav .pw-chips{display:none!important}
+
+/* Final responsive orange/black UI: the five-tab navigation is fixed on desktop and mobile. */
+:root{--pw-ink:#171717;--pw-muted:#5b5b5b;--pw-focus:#f28c28;--pw-orange:#f28c28;--pw-border:#ead8c5;--pw-canvas:#f7f7f7;--pw-surface:#fff;--pw-surface-soft:#fff4e8}
+html:root body{background:linear-gradient(180deg,#fff 0%,#f5f5f5 100%)!important;color:#171717!important}
+html:root body :is(.panel,.location-toolbar,.early-warning-box,.social-footer-box,#detailedBulletin,#psdPublicSafetyAlerts,#weatherNewsPanel,#weatherNotificationPanel,#rainfallTotalsPanel,#tenDayForecastPanel,#windySatellitePanel,#zoomEarthSatellitePanel,#sat24StormPanel,.weather-now-box){background:#fff!important;color:#171717!important;border-color:#ead8c5!important}
+html:root body :is(h1,h2,h3,h4,h5,p,label,small,strong,span,b){color:inherit}
+html:root body :is(button,.btn,.action-button,.pw-action){border-color:#f28c28!important}
+html:root body :is(button,.btn,.action-button,.pw-action):not(.pw-mobile-btn){color:#171717}
+html:root body :is(.panel h2,.section-title,.pw-view-heading h2){color:#171717!important}
+html:root body :is(.panel h2,.section-title):after{background:#f28c28!important}
+#pwMobileNav{position:fixed!important;z-index:9999!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:max(8px,env(safe-area-inset-bottom))!important;width:min(760px,calc(100% - 24px))!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;padding:7px!important;direction:rtl!important;background:rgba(255,255,255,.97)!important;border:1px solid #edc9a4!important;border-top:3px solid #f28c28!important;border-radius:19px!important;box-shadow:0 12px 38px rgba(0,0,0,.16)!important;backdrop-filter:blur(18px)!important}
+.pw-mobile-btn{display:grid!important;justify-items:center!important;align-content:center!important;gap:3px!important;min-width:0!important;min-height:56px!important;padding:5px 2px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#171717!important;font-family:inherit!important;font-size:clamp(9px,1.5vw,12px)!important;font-weight:800!important;white-space:nowrap!important}
+.pw-mobile-btn svg{width:21px!important;height:21px!important}
+.pw-mobile-btn[aria-current="page"]{background:#fff0df!important;border-color:#f28c28!important;color:#171717!important;box-shadow:inset 0 -3px 0 #f28c28!important}
+.pw-view-heading{border-right:4px solid #f28c28!important;padding:8px 12px!important;background:#fff!important;border-radius:12px!important;color:#171717!important}
+.pw-view-heading p{color:#555!important}
+body[data-pw-view] [data-pw-views]{display:none!important}
+body[data-pw-view="home"] [data-pw-views~="home"],
+body[data-pw-view="forecast"] [data-pw-views~="forecast"],
+body[data-pw-view="radar"] [data-pw-views~="radar"],
+body[data-pw-view="rainfall"] [data-pw-views~="rainfall"],
+body[data-pw-view="alerts"] [data-pw-views~="alerts"]{display:block!important}
+body[data-pw-view="home"] .bulletin-warning-grid,body[data-pw-view="alerts"] .bulletin-warning-grid{display:grid!important;grid-template-columns:1fr!important}
+body[data-pw-view="rainfall"] #rainfallTotalsPanel{display:block!important}
+html:root body .container{padding-bottom:112px!important}
+@media(min-width:1100px){html:root body #mainHeader,html:root body .container{margin-left:auto!important;margin-right:auto!important;width:min(1440px,calc(100% - 40px))!important;max-width:1440px!important}#pwAppSidebar{display:none!important}#pwMobileNav{display:grid!important}}
+@media(max-width:560px){#pwMobileNav{width:calc(100% - 16px)!important;bottom:max(6px,env(safe-area-inset-bottom))!important;padding:5px!important;gap:2px!important}.pw-mobile-btn{min-height:52px!important;font-size:9px!important}.pw-mobile-btn svg{width:19px!important;height:19px!important}html:root body .container{padding-bottom:104px!important}}
+@media(prefers-reduced-motion:reduce){#pwMobileNav,.pw-mobile-btn{scroll-behavior:auto!important;transition:none!important}}
