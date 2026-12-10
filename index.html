@@ -2016,7 +2016,7 @@ html[data-theme="light"]:root body .hourly-temp,html[data-theme="light"]:root bo
 <span>آخر تحديث: <strong id="rainfallUpdatedAt">بانتظار البيانات</strong></span>
 <span id="rainfallDataSource">المصدر: سجل الأمطار اليدوي</span>
 </div>
-<p class="rainfall-note">ملاحظة: إجمالي الموسم معروض بقيمة 172.4 ملم كما حددها مشرف الموقع. لا يُضاف إليها هطول جديد تلقائياً حالياً، لأن المصدر المستخدم لا يوفر في هذا الطلب سجلاً موسمياً كاملاً يمكن الاعتماد عليه للجمع دون تكرار. القيم المسترجعة آلياً قد تختلف عن القياس الميداني في محطة البترا.</p>
+<p class="rainfall-note">تُحدّث الكميات من سجل المشرف اليدوي. عند وجود تسجيل يومي وإضافة 24 ساعة للتاريخ نفسه، يُحتسب التسجيل اليومي مرة واحدة في التراكمي منعاً للازدواجية. تُستخدم إضافات 24 ساعة مستقلة عندما لا يوجد تسجيل يومي لذلك التاريخ.</p>
 </section>
 <section class="early-warning-box"><h2>⚠️ مؤشرات الطقس الخطرة (ليست تنبيهات رسمية مباشرة)</h2><p class="alert-note" style="margin:-4px 0 8px;color:#607080;font-size:.84rem">تُحسب هذه المؤشرات تلقائيًا لموقعك المختار من نماذج الطقس المفتوحة (Open-Meteo / ECMWF) وبيانات الغبار من Copernicus CAMS. هي مؤشرات استرشادية وليست تنبيهات رسمية؛ راجع الجهات الرسمية عند وجود حالة جوية مؤثرة.</p><p id="hazardUpdated">جارٍ فحص المؤشرات لموقعك…</p><div class="alerts-grid">
 <div class="alert-card" id="lightningActivityCard"><span class="title">⚡ نشاط البروق</span><span class="status">🟡 راقب خريطة البرق المباشر</span><span class="distance" id="lightningActivityDistance">تابع خريطة البرق المباشر لمعرفة النشاط القريب</span><span class="time">⚠️ خرائط المتابعة ليست بديلاً عن التحذيرات الرسمية.</span></div>
@@ -2316,7 +2316,8 @@ document.addEventListener('DOMContentLoaded', function(){
       function isRainVisible(x){if(x.visibleDays===undefined||+x.visibleDays===0)return true;var start=ammanToSec(x.updatedAt||x.at||x.d+'T23:59');return Number.isFinite(start)&&nowSec<start+(+x.visibleDays)*DAY;}
       var visibleReadings=readings.filter(isRainVisible), dailyMap={}; visibleReadings.forEach(function(x){dailyMap[x.d]=x.mm;});
       var baseAt=String(c.baselineAt||''), addedDaily=readings.reduce(function(s,x){return s+(x.d>baseDay||(x.d===baseDay&&x.at>baseAt)?x.mm:0);},0);
-      var added24h=entries24.reduce(function(s,x){return s+(x.sec>base?x.mm:0);},0), added=addedDaily+added24h;
+      var dailyDates={};readings.forEach(function(x){dailyDates[x.d]=true;});
+      var added24h=entries24.reduce(function(s,x){return s+(x.sec>base&&!dailyDates[dayKey(x.sec)]?x.mm:0);},0), added=addedDaily+added24h;
       var cumulative=(Number.isFinite(+c.baselineMm)?+c.baselineMm:0)+added;
       var todayHas=Object.prototype.hasOwnProperty.call(dailyMap,today), todayMm=todayHas?dailyMap[today]:0;
       var recent24=entries24.filter(function(x){return x.sec>=nowSec-DAY&&x.sec<=nowSec;});
@@ -2325,7 +2326,7 @@ document.addEventListener('DOMContentLoaded', function(){
       var since=dayKey(nowSec-13*DAY), last14=visibleReadings.filter(function(x){return x.d>=since&&x.d<=today;}).map(function(x){return {d:x.d,mm:x.mm};});
       var dailyTotals={};
       readings.forEach(function(x){dailyTotals[x.d]=(dailyTotals[x.d]||0)+x.mm;});
-      entries24.forEach(function(x){var d=dayKey(x.sec);dailyTotals[d]=(dailyTotals[d]||0)+x.mm;});
+      entries24.forEach(function(x){var d=dayKey(x.sec);if(!dailyDates[d])dailyTotals[d]=(dailyTotals[d]||0)+x.mm;});
       var last7=[];for(var wi=6;wi>=0;wi--){var wd=dayKey(nowSec-wi*DAY);last7.push({d:wd,mm:dailyTotals[wd]||0});}
       var nowParts=today.split('-'), monthBase=Date.UTC(+nowParts[0],+nowParts[1]-1,1), monthKeys=[];
       for(var mi=5;mi>=0;mi--){var md=new Date(monthBase-mi*31*DAY*1000);var key=new Date(Date.UTC(+nowParts[0],+nowParts[1]-1-mi,1)).toISOString().slice(0,7);monthKeys.push(key);}
