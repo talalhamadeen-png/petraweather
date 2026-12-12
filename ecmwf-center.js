@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var root=document.getElementById('petraEcmwfCenter');if(!root||root.dataset.initialized==='1')return;root.dataset.initialized='1';
-var B={s:23,n:39,w:27,e:45},NY=33,NX=37,G=[],R=[],T=[],H=0,M=null,O=null,busy=false,playTimer=null,CACHE_KEY='petra_ecmwf_ifs_hres_v4';
+var B={s:23,n:39,w:27,e:45},NY=33,NX=37,G=[],R=[],T=[],H=0,M=null,O=null,busy=false,playTimer=null,CACHE_KEY='petra_ecmwf_ifs_hres_v5';
 for(var y=0;y<NY;y++)for(var x=0;x<NX;x++)G.push({lat:B.s+(B.n-B.s)*y/(NY-1),lon:B.w+(B.e-B.w)*x/(NX-1)});
 var P=G;
 var F={precipitation:{label:'كمية الهطول خلال الساعة السابقة',unit:'ملم/ساعة',min:0,max:8},accumulation_24:{label:'تراكم 24 ساعة',unit:'ملم',min:0,max:35,h:24},accumulation_48:{label:'تراكم 48 ساعة',unit:'ملم',min:0,max:60,h:48},accumulation_72:{label:'تراكم 72 ساعة',unit:'ملم',min:0,max:85,h:72},precipitation_probability:{label:'احتمال الهطول (ECMWF ENS 0.25°)',unit:'%',min:0,max:100},snowfall:{label:'تساقط الثلوج (تقديري)',unit:'سم/ساعة',min:0,max:3},temperature_2m:{label:'درجة الحرارة',unit:'°م',min:-5,max:35},wind_speed_10m:{label:'سرعة الرياح',unit:'كم/س',min:0,max:80},cloud_cover:{label:'الغطاء السحابي',unit:'%',min:0,max:100}};
