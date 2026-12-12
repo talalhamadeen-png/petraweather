@@ -1,16 +1,16 @@
 {
- "updatedAt": "2026-12-12T18:15:46.421Z",
+ "updatedAt": "2026-12-12T22:30:15.960Z",
  "ok": true,
  "source": "مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية",
  "windowHours": 72,
  "items": [
   {
-   "title": "الأمن العام يحذّر من الأحوال الجوية المتوقعة ويدعو إلى أخذ الاحتياطات اللازمة",
-   "url": "https://news.google.com/rss/articles/CBMi9ARBVV95cUxOWlZYN09zTlFZb3FKUVkxMk00QmNnQVRSTDd3bFU3NElDc2NsZTdzcE5SWEFqZzVYV1ZBUDZaeldCZHl1dERsNjlWamQtd29PbWh1ZFdYOFpsZkFidkZsTGxjV1AwbnVhNndBWHBtMlhrc1NBbnFiM2JKckN3VDZDRDVtLUIzNGRwQVpGU3RsbDBYRC1zMHItaFVZODdGRkVOeEwtVEQ5Vkl4WlUtWjVtUUxMWWZFclVCdTFGSDgyNTBSMDZxSTdvejM1bTcyVV9CeWczUWVEUGI3YzE1azFlS3Z1ZXRFT1ZUUVRiX3h6MHFVaVpLLW1BY054YjBFa0IwRXBHMUo0TXBzRDVNX3Vyc0RWT1N5ZmZ0VFVjcFFGZmU1UHVkQTA2OWRKTDR5R3A0Y0dybXU5ZDRVNmVfRTRKeThZZ1NUQmtxdUo3dmE3cGMwUU1MSm5pdUVkdWxGbThPMUFFdWw2ekdlNHBZazZCTjhFYkJON2Q2c0xkd3ZYSmlHZWsybm1tRmR3OURoTDBsdlRCOERNU1ZOUzdYMUtGYXQ4NEVURVZxeUdoRU9SMjFFVEhYYXlma0VXZjZodnI2cldORFBVNlRIV0hCUzZZVnItSmJEeEtncnBJdWZQM0swSG92dHZlaGZLRmlJVEpKLU5YeTdEbHNna1Q3dTBvb1hndXhDMlg1dEFWYzZvem9wTEVyRzNKcW5aalIxZGFrdGZ5TlRocWJsOU54S3NoSnp5VXRaUzVlb29NcXF4RlB2UWQ1YlRQbks3UFd2eWoyWFU3dmhPc0w2REVmVEVHa0ZvYjNUT2xrdEU2UGhKYkUtVU51?oc=5",
+   "title": "الأمن العام يدعو إلى الحيطة والحذر خلال المنخفض الجوي السائد",
+   "url": "https://news.google.com/rss/articles/CBMi-wNBVV95cUxNbUJYazlwSUVqdzcwZ1VuR3phN05ZVkdDYXA5ODNHT1hmMk8tSkdtNUppMWxINVYzOUxXWXpRWC1pTEVvZWlxd05lcEl6WXlCazJjUGJYMnByU2xYSDdZajZsbFFuZ0tnTnhsTEhENlcyWGZ6dm5ZMHBQdHRqYTVkVWgzT0RFUW84Vmg0YmNQVFQ1Wk9Mc3pqM0FfeXZ1ZzJIQllzZ3JyRnZ5cV8zS0pHTktuYlVENTM4U09mb21Jc00teEZrWlFGcHpqMDZlUVI3cXFDV1lFUjc0a2dwdWQ4NVkzVVNaVi1sb1lFSDQzX2I2OU9PVG1TX19hRWJwcHNLZ2xqN3dZYUNHX3Z1bWZSaUlKUlNXc0xrdWl4YjNuMUp2eVVoREFwdWJISlc5RlM2VWtRMjFDSEgzR2JrMUZENXZLS2dmMDhZYm9Fc0RNV1VIaVF3MThQalE3dmdGWDhVeTZXQ0JIN3BnZFlBVnVGdFhtWjFGTjE5V3RKZWZjYS1PcWVnYWlKTk9qV3VxQjVIUjJBZXNDX0ZWRUMyRzZ1QU8zcm5tQm91dlNNNnJEdXE3OHoyQUJzbUVKSUtOOVpVYW92LUFxY0gtS0Q4QThCeWN3ZjltRE5tcFhMMmdKZ25iU3AyOWVYdGotS3o4cVBEVGcyNGlTUDlYd2M?oc=5",
    "summary": "",
    "source": "وكالة الانباء الاردنية",
-   "date": "٠٩‏/١٢‏/٢٠٢٦، ٢٣:١٦",
-   "publishedAt": "2026-12-09T20:16:57.000Z"
+   "date": "١٢‏/١٢‏/٢٠٢٦، ١٨:٤٠",
+   "publishedAt": "2026-12-12T15:40:09.000Z"
   }
  ],
  "debug": {
@@ -23,7 +23,7 @@
    {
     "url": "Google News RSS: site:petra.gov.jo \"الأمن العام\" (الطقس OR الطرق OR سيول)",
     "fetched": true,
-    "items": 10
+    "items": 11
    },
    {
     "url": "Google News RSS: site:psd.gov.jo/ar-jo \"الأمن العام\" (طقس OR أمطار OR سيول OR ثلوج OR ضباب OR صقيع)",
@@ -36,8 +36,8 @@
     "items": 0
    }
   ],
-  "anchors": 30,
-  "matched": 24,
+  "anchors": 31,
+  "matched": 25,
   "errors": [
    "fetch failed",
    "fetch failed",
