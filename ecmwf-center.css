@@ -9,3 +9,18 @@
 #petraEcmwfCenter .ecmwf-regional-table th{position:sticky;top:0;background:#123b66;color:#fff;text-align:right;padding:10px}
 #petraEcmwfCenter .ecmwf-regional-table td{padding:9px 10px;border-bottom:1px solid var(--border,#dbe3ec);text-align:right}
 #petraEcmwfCenter .ecmwf-regional-table td:last-child{font-weight:900;color:var(--blue,#123b66)}
+
+/* Weather-map-first presentation */
+#petraEcmwfCenter .ecmwf-head{margin-bottom:10px}
+#petraEcmwfCenter .ecmwf-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+#petraEcmwfCenter .ecmwf-map-shell{position:relative;border:1px solid rgba(100,116,139,.35);border-radius:15px;overflow:hidden;background:#dce7ee}
+#petraEcmwfCenter #petraEcmwfMap{height:clamp(390px,62vw,650px);min-height:390px;border:0;border-radius:0}
+#petraEcmwfCenter .ecmwf-country-label{background:transparent;border:0;white-space:nowrap}
+#petraEcmwfCenter .ecmwf-country-label span{display:inline-block;padding:4px 9px;border-radius:7px;background:rgba(7,25,42,.78);border:1px solid rgba(255,255,255,.65);color:#fff;font-size:13px;font-weight:900;text-shadow:0 1px 2px #000;box-shadow:0 2px 9px #0004}
+#petraEcmwfCenter .ecmwf-map-caption{position:absolute;z-index:500;top:10px;right:10px;padding:7px 11px;border-radius:8px;background:rgba(8,24,40,.86);color:#fff;font-size:.78rem;font-weight:900;pointer-events:none}
+#petraEcmwfCenter .ecmwf-map-bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+#petraEcmwfCenter .ecmwf-map-bottom .ecmwf-legend{flex:1;min-width:180px;margin:0}
+#petraEcmwfCenter .ecmwf-map-bottom button{border:0;border-radius:9px;padding:9px 13px;background:#075985;color:#fff;font:inherit;font-size:.8rem;font-weight:900;cursor:pointer}
+#petraEcmwfCenter .ecmwf-gradient{background:linear-gradient(90deg,#2dbe6e,#1496e1,#1450d2,#ffdc00,#ff7d00,#e12323,#911996)}
+#petraEcmwfCenter .ecmwf-status{margin:8px 0}
+@media(max-width:560px){#petraEcmwfCenter .ecmwf-controls{grid-template-columns:1fr}#petraEcmwfCenter #petraEcmwfMap{height:440px}#petraEcmwfCenter .ecmwf-map-bottom{gap:7px}#petraEcmwfCenter .ecmwf-map-bottom button{padding:8px 10px}}
