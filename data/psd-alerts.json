@@ -1,18 +1,9 @@
 {
- "updatedAt": "2026-12-12T23:11:50.715Z",
+ "updatedAt": "2026-12-12T23:14:27.261Z",
  "ok": true,
  "source": "مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية",
  "windowHours": 72,
- "items": [
-  {
-   "title": "الأمن العام يدعو إلى الحيطة والحذر خلال المنخفض الجوي السائد",
-   "url": "https://news.google.com/rss/articles/CBMi-wNBVV95cUxNbUJYazlwSUVqdzcwZ1VuR3phN05ZVkdDYXA5ODNHT1hmMk8tSkdtNUppMWxINVYzOUxXWXpRWC1pTEVvZWlxd05lcEl6WXlCazJjUGJYMnByU2xYSDdZajZsbFFuZ0tnTnhsTEhENlcyWGZ6dm5ZMHBQdHRqYTVkVWgzT0RFUW84Vmg0YmNQVFQ1Wk9Mc3pqM0FfeXZ1ZzJIQllzZ3JyRnZ5cV8zS0pHTktuYlVENTM4U09mb21Jc00teEZrWlFGcHpqMDZlUVI3cXFDV1lFUjc0a2dwdWQ4NVkzVVNaVi1sb1lFSDQzX2I2OU9PVG1TX19hRWJwcHNLZ2xqN3dZYUNHX3Z1bWZSaUlKUlNXc0xrdWl4YjNuMUp2eVVoREFwdWJISlc5RlM2VWtRMjFDSEgzR2JrMUZENXZLS2dmMDhZYm9Fc0RNV1VIaVF3MThQalE3dmdGWDhVeTZXQ0JIN3BnZFlBVnVGdFhtWjFGTjE5V3RKZWZjYS1PcWVnYWlKTk9qV3VxQjVIUjJBZXNDX0ZWRUMyRzZ1QU8zcm5tQm91dlNNNnJEdXE3OHoyQUJzbUVKSUtOOVpVYW92LUFxY0gtS0Q4QThCeWN3ZjltRE5tcFhMMmdKZ25iU3AyOWVYdGotS3o4cVBEVGcyNGlTUDlYd2M?oc=5",
-   "summary": "",
-   "source": "وكالة الانباء الاردنية",
-   "date": "١٢‏/١٢‏/٢٠٢٦، ١٨:٤٠",
-   "publishedAt": "2026-12-12T15:40:09.000Z"
-  }
- ],
+ "items": [],
  "debug": {
   "pages": [
    {
@@ -23,7 +14,7 @@
    {
     "url": "Google News RSS: site:petra.gov.jo \"الأمن العام\" (الطقس OR الطرق OR سيول)",
     "fetched": true,
-    "items": 11
+    "items": 10
    },
    {
     "url": "Google News RSS: site:psd.gov.jo/ar-jo \"الأمن العام\" (طقس OR أمطار OR سيول OR ثلوج OR ضباب OR صقيع)",
@@ -36,8 +27,8 @@
     "items": 0
    }
   ],
-  "anchors": 30,
-  "matched": 25,
+  "anchors": 29,
+  "matched": 24,
   "errors": [
    "fetch failed",
    "fetch failed",
