@@ -1880,6 +1880,7 @@ html body #weatherNotificationPanel .notification-options label:has(input:checke
 }
 </style>
 
+<link rel="stylesheet" href="ecmwf-center.css?v=1">
 </head>
 <body>
 <header id="mainHeader">
@@ -2028,6 +2029,39 @@ html body #weatherNotificationPanel .notification-options label:has(input:checke
 <script src="open-rain-forecast.js?v=1" defer></script>
 </main>
 <aside>
+<section class="panel" id="petraEcmwfCenter" aria-labelledby="petraEcmwfTitle">
+  <div class="ecmwf-head">
+    <div><h2 id="petraEcmwfTitle">🌧️ مركز النموذج الأوروبي ECMWF</h2><p class="ecmwf-sub">تحليل توقعات ECMWF IFS للبترا ووادي موسى والمناطق المجاورة</p></div>
+    <span class="ecmwf-tag">ECMWF IFS · توقعات عددية</span>
+  </div>
+  <div class="ecmwf-controls">
+    <div class="ecmwf-control"><label for="petraEcmwfMetric">عنصر الطقس</label>
+      <select id="petraEcmwfMetric">
+        <option value="precipitation">الهطول المطري (ملم/ساعة)</option>
+        <option value="precipitation_probability">احتمال الهطول (%)</option>
+        <option value="snowfall">تساقط الثلوج (سم/ساعة)</option>
+        <option value="temperature_2m">درجة الحرارة (°م)</option>
+        <option value="wind_speed_10m">سرعة الرياح (كم/س)</option>
+        <option value="cloud_cover">الغطاء السحابي (%)</option>
+      </select>
+    </div>
+    <div class="ecmwf-control"><label for="petraEcmwfHour">ساعة التوقع</label>
+      <input id="petraEcmwfHour" type="range" min="0" max="72" step="1" value="0">
+      <div class="ecmwf-time" id="petraEcmwfHourLabel">بانتظار البيانات</div>
+    </div>
+  </div>
+  <div id="petraEcmwfMap" role="region" aria-label="خريطة تفاعلية لتوقعات النموذج الأوروبي حول لواء البترا"></div>
+  <div class="ecmwf-summary" id="petraEcmwfSummary">بانتظار تحميل بيانات النموذج.</div>
+  <div class="ecmwf-actions"><button type="button" id="petraEcmwfRefresh">↻ تحديث بيانات ECMWF</button></div>
+  <p class="ecmwf-status" id="petraEcmwfStatus" aria-live="polite">جارٍ تهيئة مركز النماذج…</p>
+  <div class="ecmwf-table-wrap"><table><thead><tr><th>المنطقة</th><th>القيمة المتوقعة</th></tr></thead><tbody id="petraEcmwfTable"></tbody></table></div>
+  <h3 style="font-size:.95rem;margin:16px 0 8px;color:var(--blue,#123b66)">خرائط النموذج الجاهزة</h3>
+  <div class="ecmwf-map-links">
+    <a href="https://charts.ecmwf.int/" target="_blank" rel="noopener noreferrer">خرائط ECMWF الرسمية<span>عارض خرائط وتوقعات المركز الأوروبي</span></a>
+    <a href="https://www.windy.com/30.32/35.47?ecmwf,30.32,35.47,8" target="_blank" rel="noopener noreferrer">خرائط Windy – ECMWF<span>عرض طبقات النموذج على خريطة تفاعلية</span></a>
+  </div>
+  <p class="ecmwf-note">المصدر الرقمي للخريطة التفاعلية: Open-Meteo باستخدام نموذج ECMWF IFS. القيم تمثل نقاط توقع مختارة حول لواء البترا وليست خريطة شبكية أصلية أو قياسات محطات أرضية. الخرائط الخارجية تُفتح لدى مزوّدها، وقد تختلف أوقات التحديث وتوافر الطبقات. هذه البيانات استرشادية وليست تحذيراً رسمياً.</p>
+</section>
 <section class="panel gfs-live-panel" id="gfsLivePanel">
 <div class="gfs-live-card gfs-dashboard">
   <div class="gfs-dashboard-head">
@@ -4258,4 +4292,5 @@ html:root body header#mainHeader .date-badge{
 }
 </style>
 
+<script src="ecmwf-center.js?v=1" defer></script>
 </body></html>
