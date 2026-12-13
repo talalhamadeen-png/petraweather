@@ -1,15 +1,29 @@
 {
- "updatedAt": "2026-12-13T20:01:44.237Z",
+ "updatedAt": "2026-12-13T20:02:45.507Z",
  "ok": true,
  "source": "مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية",
  "windowHours": 72,
- "items": [],
+ "items": [
+  {
+   "title": "الأمن العام يدعو إلى الحيطة والحذر خلال المنخفض الجوي السائد",
+   "url": "https://news.google.com/rss/articles/CBMi-wNBVV95cUxNbUJYazlwSUVqdzcwZ1VuR3phN05ZVkdDYXA5ODNHT1hmMk8tSkdtNUppMWxINVYzOUxXWXpRWC1pTEVvZWlxd05lcEl6WXlCazJjUGJYMnByU2xYSDdZajZsbFFuZ0tnTnhsTEhENlcyWGZ6dm5ZMHBQdHRqYTVkVWgzT0RFUW84Vmg0YmNQVFQ1Wk9Mc3pqM0FfeXZ1ZzJIQllzZ3JyRnZ5cV8zS0pHTktuYlVENTM4U09mb21Jc00teEZrWlFGcHpqMDZlUVI3cXFDV1lFUjc0a2dwdWQ4NVkzVVNaVi1sb1lFSDQzX2I2OU9PVG1TX19hRWJwcHNLZ2xqN3dZYUNHX3Z1bWZSaUlKUlNXc0xrdWl4YjNuMUp2eVVoREFwdWJISlc5RlM2VWtRMjFDSEgzR2JrMUZENXZLS2dmMDhZYm9Fc0RNV1VIaVF3MThQalE3dmdGWDhVeTZXQ0JIN3BnZFlBVnVGdFhtWjFGTjE5V3RKZWZjYS1PcWVnYWlKTk9qV3VxQjVIUjJBZXNDX0ZWRUMyRzZ1QU8zcm5tQm91dlNNNnJEdXE3OHoyQUJzbUVKSUtOOVpVYW92LUFxY0gtS0Q4QThCeWN3ZjltRE5tcFhMMmdKZ25iU3AyOWVYdGotS3o4cVBEVGcyNGlTUDlYd2M?oc=5",
+   "summary": "",
+   "source": "وكالة الانباء الاردنية",
+   "date": "١٢‏/١٢‏/٢٠٢٦، ١٨:٤٠",
+   "publishedAt": "2026-12-12T15:40:09.000Z"
+  }
+ ],
  "debug": {
   "pages": [
    {
     "url": "Google News RSS: \"مديرية الأمن العام\" (أمطار OR سيول OR ثلوج OR ضباب OR الطرق)",
     "fetched": true,
-    "items": 7
+    "items": 6
+   },
+   {
+    "url": "Google News RSS: site:petra.gov.jo \"الأمن العام\" (الطقس OR الطرق OR سيول)",
+    "fetched": true,
+    "items": 12
    },
    {
     "url": "Google News RSS: site:psd.gov.jo/ar-jo \"الأمن العام\" (طقس OR أمطار OR سيول OR ثلوج OR ضباب OR صقيع)",
@@ -22,13 +36,12 @@
     "items": 0
    }
   ],
-  "anchors": 19,
-  "matched": 17,
+  "anchors": 30,
+  "matched": 24,
   "errors": [
    "fetch failed",
    "fetch failed",
-   "fetch failed",
-   "RSS site:petra.gov.jo \"الأمن العام\" (الطقس OR الطرق OR سيول): HTTP 429 https://news.google.com/rss/search?q=site%3Apetra.gov.jo%20%22%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%22%20(%D8%A7%D9%84%D8%B7%D9%82%D8%B3%20OR%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82%20OR%20%D8%B3%D9%8A%D9%88%D9%84)&hl=ar&gl=JO&ceid=JO:ar"
+   "fetch failed"
   ]
  }
 }
