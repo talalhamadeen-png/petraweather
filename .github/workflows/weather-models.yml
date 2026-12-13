@@ -1,0 +1,41 @@
+name: Update Petra weather model data
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/weather-models.yml"
+      - "scripts/update_weather_models.py"
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: petra-weather-model-data
+  cancel-in-progress: true
+jobs:
+  update-model-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download numerical model data
+        run: python scripts/update_weather_models.py
+      - name: Publish static weather data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/weather/*.json
+          if git diff --cached --quiet; then
+            echo "Forecast data unchanged; nothing to publish."
+          else
+            git commit -m "Update static weather model data [skip ci]"
+            git push origin main
+          fi
