@@ -47,9 +47,9 @@ def fetch_batch(cfg, points):
     url = cfg["url"] + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "PetraWeather/1.0"})
     last = None
-    for attempt in range(4):
+    for attempt in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=45) as response:
+            with urllib.request.urlopen(req, timeout=20) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             if isinstance(payload, dict) and payload.get("error"):
                 raise RuntimeError(payload.get("reason", "Open-Meteo returned an error"))
@@ -62,7 +62,7 @@ def fetch_batch(cfg, points):
             if exc.code not in (429, 500, 502, 503, 504):
                 raise RuntimeError(f'HTTP {exc.code}: {body}')
             last = RuntimeError(f'HTTP {exc.code}: {body}')
-            if attempt < 3:
+            if attempt < 1:
                 time.sleep(5 * (2 ** attempt))
         except Exception as exc:
             last = exc
@@ -77,9 +77,8 @@ def main():
     for name, cfg in MODELS.items():
         try:
             rows = []
-            for start in range(0, len(POINTS), 50):
-                rows.extend(fetch_batch(cfg, POINTS[start:start+50]))
-                time.sleep(1)
+            for start in range(0, len(POINTS), len(POINTS)):
+                rows.extend(fetch_batch(cfg, POINTS[start:start+len(POINTS)]))
             if len(rows) != len(POINTS):
                 raise RuntimeError(f"Expected {len(POINTS)} points, received {len(rows)}")
             payload = {"model": name, "generated_at": generated, "points": rows}
