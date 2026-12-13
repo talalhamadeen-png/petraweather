@@ -2036,7 +2036,7 @@ html body #weatherNotificationPanel .notification-options label:has(input:checke
 <div class="ecmwf-map-shell"><div id="petraEcmwfMap" role="region" aria-label="خريطة الطقس المتوقعة للشرق الأوسط وشرق البحر المتوسط"></div><div class="ecmwf-map-caption" id="petraEcmwfMapCaption">توقعات الطقس</div></div>
 <div class="ecmwf-map-bottom"><div class="ecmwf-legend" id="petraEcmwfLegend"><span>منخفض</span><div class="ecmwf-gradient"></div><span>مرتفع</span></div><button type="button" id="petraEcmwfPlay">▶ تشغيل التوقعات</button><button type="button" id="petraEcmwfRefresh">↻ تحديث</button></div>
 <p class="ecmwf-status" id="petraEcmwfStatus" aria-live="polite">جارٍ تهيئة خريطة الطقس…</p><p class="ecmwf-status" id="petraEcmwfRadarTime">جارٍ تحميل بيانات الرادار…</p><div class="ecmwf-note" style="margin-top:10px">مصدر الرادار: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (حسب التغطية المتاحة؛ ليس بديلاً عن رادار وطني معتمد). بيانات ECMWF HRES الأصلية 9 كم، وتُعرض شبكة القيم بعد استيفاء بصري.</div><div class="ecmwf-note" style="margin-top:10px"><strong>COSMO-IL 2.8 km:</strong> <a href="https://ims.gov.il/en/node/179" target="_blank" rel="noopener">مصدر النموذج وطلب الوصول الرسمي</a> · يتطلب موافقة وشروط استخدام من دائرة الأرصاد الإسرائيلية قبل دمج ملفات البيانات في الخريطة.</div>
-<p class="ecmwf-note">المصدر: Open-Meteo – ECMWF IFS. تمثل الألوان توقعات النموذج وليست صور رادار مباشر.</p></section>
+<p class="ecmwf-note">مصدر التوقعات: Open-Meteo / ECMWF. التوقيت حتى 300 ساعة؛ بعد 90 ساعة تكون خطوات النموذج الأصلية أقل تكراراً، وتُستكمل السلسلة الزمنية بالاستيفاء.</p></section>
 <section class="panel gfs-live-panel" id="gfsLivePanel">
 <div class="gfs-live-card gfs-dashboard">
   <div class="gfs-dashboard-head">
@@ -4267,5 +4267,5 @@ html:root body header#mainHeader .date-badge{
 }
 </style>
 
-<script src="ecmwf-center.js?v=11" defer></script>
+<script src="ecmwf-center.js?v=12" defer></script>
 </body></html>
