@@ -29,8 +29,6 @@ MODELS = {
     "gfs": {"url": "https://api.open-meteo.com/v1/gfs", "days": 16, "fields": COMMON + ["relative_humidity_2m", "cape", "visibility"]},
     "gem": {"url": "https://api.open-meteo.com/v1/gem", "days": 10, "fields": COMMON + ["relative_humidity_2m", "cape"]},
     "ukmo": {"url": "https://api.open-meteo.com/v1/forecast", "days": 7, "model": "ukmo_global_deterministic_10km", "fields": [v for v in COMMON if v != "precipitation_probability"] + ["relative_humidity_2m"]},
-    "hres": {"url": "https://api.open-meteo.com/v1/ecmwf", "days": 15, "fields": [v for v in COMMON if v != "precipitation_probability"]},
-    "ifs025": {"url": "https://api.open-meteo.com/v1/forecast", "days": 15, "model": "ecmwf_ifs025", "fields": [v for v in COMMON if v not in ("relative_humidity_2m", "precipitation_probability")]},
 }
 
 def fetch_batch(cfg, points):
