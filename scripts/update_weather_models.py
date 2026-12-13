@@ -5,6 +5,7 @@ The browser reads these files from GitHub Pages, avoiding cross-origin API calls
 import json
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -48,7 +49,7 @@ def fetch_batch(cfg, points):
     last = None
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(req, timeout=90) as response:
+            with urllib.request.urlopen(req, timeout=45) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             if isinstance(payload, dict) and payload.get("error"):
                 raise RuntimeError(payload.get("reason", "Open-Meteo returned an error"))
@@ -56,6 +57,13 @@ def fetch_batch(cfg, points):
             if len(rows) != len(points) or not rows or not rows[0].get("hourly", {}).get("time"):
                 raise RuntimeError(f"Unexpected response shape: expected {len(points)} locations, got {len(rows)}")
             return rows
+        except urllib.error.HTTPError as exc:
+            body = exc.read(1000).decode('utf-8', errors='replace')
+            if exc.code not in (429, 500, 502, 503, 504):
+                raise RuntimeError(f'HTTP {exc.code}: {body}')
+            last = RuntimeError(f'HTTP {exc.code}: {body}')
+            if attempt < 3:
+                time.sleep(5 * (2 ** attempt))
         except Exception as exc:
             last = exc
             if attempt < 3:
@@ -69,8 +77,8 @@ def main():
     for name, cfg in MODELS.items():
         try:
             rows = []
-            for start in range(0, len(POINTS), 20):
-                rows.extend(fetch_batch(cfg, POINTS[start:start+20]))
+            for start in range(0, len(POINTS), 50):
+                rows.extend(fetch_batch(cfg, POINTS[start:start+50]))
                 time.sleep(1)
             if len(rows) != len(POINTS):
                 raise RuntimeError(f"Expected {len(POINTS)} points, received {len(rows)}")
