@@ -24,3 +24,16 @@
 #petraEcmwfCenter .ecmwf-gradient{background:linear-gradient(90deg,#2dbe6e,#1496e1,#1450d2,#ffdc00,#ff7d00,#e12323,#911996)}
 #petraEcmwfCenter .ecmwf-status{margin:8px 0}
 @media(max-width:560px){#petraEcmwfCenter .ecmwf-controls{grid-template-columns:1fr}#petraEcmwfCenter #petraEcmwfMap{height:440px}#petraEcmwfCenter .ecmwf-map-bottom{gap:7px}#petraEcmwfCenter .ecmwf-map-bottom button{padding:8px 10px}}
+
+/* Clean map footer: retain only the weather colour scale; geographic scale lives on-map. */
+#petraEcmwfCenter .ecmwf-map-toolbar{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+#petraEcmwfCenter .ecmwf-map-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#petraEcmwfCenter .ecmwf-map-actions button{border:0;border-radius:10px;padding:9px 13px;background:linear-gradient(135deg,#123b66,#168aad);color:#fff;font:inherit;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(18,59,102,.16)}
+#petraEcmwfCenter .ecmwf-map-actions button:hover{filter:brightness(1.08)}
+#petraEcmwfCenter .ecmwf-map-bottom{margin-top:8px;padding:9px 12px;border:1px solid rgba(100,116,139,.25);border-radius:11px;background:rgba(255,255,255,.72)}
+#petraEcmwfCenter .ecmwf-map-bottom .ecmwf-legend{width:100%;gap:12px;font-size:.76rem}
+#petraEcmwfCenter .ecmwf-gradient{height:13px;border:1px solid rgba(15,35,55,.12);box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+#petraEcmwfCenter .leaflet-control-scale{margin:0 0 12px 12px!important}
+#petraEcmwfCenter .leaflet-control-scale-line{border:2px solid #102b40;border-top:0;background:rgba(255,255,255,.88);color:#102b40;font-weight:900;font-size:11px;line-height:1.2;padding:3px 6px;box-shadow:0 1px 5px rgba(0,0,0,.25);text-shadow:none}
+html[data-theme=dark] #petraEcmwfCenter .leaflet-control-scale-line{background:rgba(10,25,40,.9);color:#fff;border-color:#fff}
+@media(max-width:560px){#petraEcmwfCenter .ecmwf-map-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#petraEcmwfCenter .ecmwf-map-actions button{padding:9px 6px;font-size:.74rem}#petraEcmwfCenter .ecmwf-map-bottom{padding:8px}}
