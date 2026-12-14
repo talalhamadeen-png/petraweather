@@ -11,6 +11,12 @@
   "manualDaily": [],
   "log": [
     {
+      "at": "2026-12-14T17:30",
+      "action": "manual24h",
+      "mm": 3,
+      "note": ""
+    },
+    {
       "at": "2026-12-10T21:39",
       "action": "season",
       "mm": 32
@@ -90,5 +96,12 @@
       "mm": 17
     }
   ],
-  "manual24hEntries": []
+  "manual24hEntries": [
+    {
+      "id": "r24-1797258638679",
+      "mm": 3,
+      "note": "",
+      "at": "2026-12-14T17:30"
+    }
+  ]
 }
