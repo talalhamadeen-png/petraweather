@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="5.5.3">
+<meta name="site-version" content="5.5.4">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -4348,6 +4348,73 @@ html:root body .social-footer-box{margin:8px auto!important}
 @media(max-width:380px){
  html:root body .rainfall-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html:root body .rainfall-stat{min-height:88px!important}
+}
+</style>
+
+
+<style id="petra-psd-mobile-layout-fix">
+/* إصلاح بطاقات تنبيهات الأمن العام: منع تكدس الحروف وتداخل رابط المصدر */
+html:root body #psdPublicSafetyAlerts{width:100%!important;min-width:0!important;overflow:hidden!important}
+html:root body #psdPublicSafetyAlerts .psd-alert-items{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-alert-item{
+ display:block!important;position:relative!important;box-sizing:border-box!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ padding:10px 12px!important;margin:0!important;overflow:hidden!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-alert-item *{
+ box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+ writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:anywhere!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-c-top{
+ display:flex!important;position:static!important;flex-direction:row!important;
+ justify-content:space-between!important;align-items:center!important;
+ flex-wrap:wrap!important;gap:5px 10px!important;width:100%!important;
+ white-space:normal!important;direction:rtl!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-c-time{
+ display:inline-block!important;position:static!important;width:auto!important;
+ white-space:normal!important;line-height:1.5!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-c-more{
+ display:inline-flex!important;position:static!important;float:none!important;
+ transform:none!important;inset:auto!important;width:auto!important;
+ max-width:100%!important;white-space:normal!important;line-height:1.5!important;
+ margin:3px 0!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-c h3,
+html:root body #psdPublicSafetyAlerts .psd-c p{
+ display:block!important;width:100%!important;max-width:100%!important;
+ white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important;
+ text-align:right!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-c-tags{
+ display:flex!important;position:static!important;flex-wrap:wrap!important;
+ width:100%!important;gap:5px!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-c-tags span{
+ display:inline-flex!important;width:auto!important;white-space:normal!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-alert-links{
+ display:flex!important;position:static!important;flex-wrap:wrap!important;
+ width:100%!important;gap:6px!important;margin-top:9px!important;
+}
+html:root body #psdPublicSafetyAlerts .psd-alert-links a{
+ display:inline-flex!important;position:static!important;float:none!important;
+ width:auto!important;max-width:100%!important;white-space:normal!important;
+}
+@media(min-width:760px){
+ html:root body #psdPublicSafetyAlerts .psd-alert-items{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+}
+@media(max-width:700px){
+ html:root body #psdPublicSafetyAlerts{padding:10px!important}
+ html:root body #psdPublicSafetyAlerts .psd-alert-item{padding:9px 11px!important}
+ html:root body #psdPublicSafetyAlerts .psd-c-top{align-items:flex-start!important}
+ html:root body #psdPublicSafetyAlerts .psd-c-more{font-size:.78rem!important}
 }
 </style>
 
