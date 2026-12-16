@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="5.5.2">
+<meta name="site-version" content="5.5.3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -4291,5 +4291,64 @@ html:root body header#mainHeader .date-badge{
 }
 </style>
 
+
+
+<style id="petra-compact-layout">
+/* Compact layout: reduce vertical scrolling without changing weather data or features. */
+html:root body{padding:6px!important;line-height:1.52!important}
+html:root body #mainHeader{min-height:0!important;padding:18px 14px!important;border-radius:17px 17px 0 0!important}
+html:root body #mainHeader .site-logo{width:60px!important;height:60px!important;margin:0 auto 6px!important}
+html:root body #mainHeader h1{font-size:clamp(1.35rem,3vw,2rem)!important;margin:3px 0!important}
+html:root body #mainHeader p{font-size:.9rem!important;margin:3px 0 7px!important}
+html:root body #mainHeader .date-badge{padding:4px 10px!important;font-size:.78rem!important}
+html:root body .container{max-width:1180px!important;padding:10px!important;gap:9px!important;border-radius:0 0 16px 16px!important}
+html:root body .panel,html:root body .location-toolbar,html:root body .early-warning-box,html:root body .social-footer-box,html:root body #detailedBulletin,html:root body #psdPublicSafetyAlerts,html:root body #weatherNewsPanel,html:root body #weatherNotificationPanel,html:root body #rainfallTotalsPanel,html:root body #tenDayForecastPanel,html:root body #windySatellitePanel,html:root body #zoomEarthSatellitePanel,html:root body #sat24StormPanel,html:root body #petraRainRadarPanel{padding:11px!important;margin-bottom:9px!important;border-radius:14px!important}
+html:root body .panel h2,html:root body .early-warning-box h2{font-size:1rem!important;padding-bottom:7px!important;margin-bottom:9px!important;gap:7px!important}
+html:root body #currentWeatherSection{padding:13px!important;border-radius:16px!important}
+html:root body #currentWeatherSection h3{margin-bottom:8px!important}
+html:root body #currentWeatherSection .weather-details-text{padding:8px 10px!important;margin-bottom:8px!important}
+html:root body #currentWeatherSection .weather-grid{gap:7px!important}
+html:root body #currentWeatherSection .weather-grid .w-item{min-height:68px!important;padding:8px!important;border-radius:11px!important}
+html:root body #currentWeatherSection .weather-grid .w-item:first-child{min-height:135px!important}
+html:root body #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(3rem,7vw,4.5rem)!important}
+html:root body .hourly-scroll{gap:7px!important;padding:4px 1px 8px!important}
+html:root body .hourly-item{min-width:76px!important;padding:8px 6px!important;border-radius:11px!important}
+html:root body .alerts-grid{gap:7px!important}
+html:root body .alert-card{padding:10px 7px 8px!important;border-radius:12px!important}
+html:root body .alert-card .title{gap:4px!important;margin:1px 0 6px!important}
+html:root body .alert-card .status{padding:3px 6px!important;margin-bottom:5px!important}
+html:root body .alert-card .distance{margin-bottom:4px!important}
+html:root body .alert-card .time{padding-top:5px!important}
+html:root body .rainfall-stats{gap:8px!important}
+html:root body .rainfall-stat{min-height:100px!important;padding:11px!important;border-radius:13px!important}
+html:root body .rf-viz{gap:9px!important;margin:9px 0!important}
+html:root body .rf-card{padding:10px!important;gap:6px!important;border-radius:12px!important}
+html:root body .radar-frame-container{height:clamp(220px,48vw,330px)!important}
+html:root body .wo-toolbar{margin-bottom:8px!important;padding:6px!important}
+html:root body .wo-btn{padding:7px 8px!important}
+html:root body .link-list li{margin-bottom:5px!important}
+html:root body .link-list a{padding:8px 10px!important}
+html:root body footer{margin-top:8px!important;padding:10px!important}
+html:root body .social-footer-box{margin:8px auto!important}
+@media(min-width:900px){
+ html:root body .container{padding:13px!important;gap:12px!important}
+ html:root body #mainHeader{padding:20px!important}
+ html:root body #mainHeader .site-logo{width:66px!important;height:66px!important}
+ html:root body .radar-frame-container{height:350px!important}
+}
+@media(max-width:700px){
+ html:root body{padding:4px!important}
+ html:root body #mainHeader{min-height:0!important;padding:14px 10px!important}
+ html:root body .container{padding:7px!important;gap:7px!important}
+ html:root body .panel,html:root body .location-toolbar,html:root body .early-warning-box,html:root body .social-footer-box,html:root body #detailedBulletin,html:root body #psdPublicSafetyAlerts,html:root body #weatherNewsPanel,html:root body #weatherNotificationPanel,html:root body #rainfallTotalsPanel,html:root body #tenDayForecastPanel,html:root body #windySatellitePanel,html:root body #zoomEarthSatellitePanel,html:root body #sat24StormPanel,html:root body #petraRainRadarPanel{padding:9px!important;margin-bottom:7px!important}
+ html:root body #currentWeatherSection .weather-grid .w-item:first-child{min-height:110px!important}
+ html:root body #currentWeatherSection .weather-grid .w-item:first-child strong{font-size:clamp(2.8rem,15vw,4rem)!important}
+ html:root body .radar-frame-container{height:260px!important}
+}
+@media(max-width:380px){
+ html:root body .rainfall-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html:root body .rainfall-stat{min-height:88px!important}
+}
+</style>
 
 </body></html>
