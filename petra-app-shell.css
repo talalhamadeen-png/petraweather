@@ -3023,3 +3023,51 @@ html:root body #petraEcmwfCenter .ecmwf-map-shell .leaflet-container{height:300p
  html:root body #gfsLivePanel .gfs-brand-icon.gfs-original-logo{width:46px!important;height:46px!important;min-width:46px!important;max-width:46px!important}
  html:root body #gfsLivePanel .gfs-cycle-cell{min-height:58px!important}
 }
+
+
+/* Compact pass v44: target the actual rainfall panel and beat legacy fixed-height rules. */
+html:root body #rainfallTotalsPanel .rf-viz{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:8px!important;margin:8px 0 0!important;padding:8px 0 0!important;
+}
+html:root body #rainfallTotalsPanel .rf-viz .rf-card{
+ min-width:0!important;padding:8px!important;gap:5px!important;
+ border:1px solid rgba(122,153,171,.20)!important;border-radius:12px!important;
+ background:rgba(255,255,255,.55)!important;
+}
+html:root body #rainfallTotalsPanel .rf-viz .rf-card>svg.rf-svg{
+ width:100%!important;height:145px!important;min-height:145px!important;max-height:145px!important;
+ aspect-ratio:auto!important;overflow:hidden!important;
+}
+html:root body #rainfallTotalsPanel .rf-viz .rf-card.rf-gauge>svg.rf-svg{
+ width:min(100%,170px)!important;height:170px!important;min-height:170px!important;max-height:170px!important;
+}
+html:root body #detailedBulletin .db-slots,
+html:root body #psdPublicSafetyAlerts .psd-alert-items{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+}
+html:root body #detailedBulletin .db-slot,
+html:root body #psdPublicSafetyAlerts .psd-alert-item{
+ min-width:0!important;padding:7px 9px!important;line-height:1.4!important;
+}
+html:root body .container{gap:8px!important}
+html:root body :is(.panel,.weather-now-box,.early-warning-box,.social-footer-box,.location-toolbar){
+ margin-bottom:6px!important
+}
+@media(max-width:900px){
+ html:root body #rainfallTotalsPanel .rf-viz{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html:root body #rainfallTotalsPanel .rf-viz .rf-card>svg.rf-svg{height:135px!important;min-height:135px!important;max-height:135px!important}
+ html:root body #rainfallTotalsPanel .rf-viz .rf-card.rf-gauge>svg.rf-svg{
+  width:min(100%,155px)!important;height:155px!important;min-height:155px!important;max-height:155px!important
+ }
+}
+@media(max-width:519px){
+ html:root body #rainfallTotalsPanel .rf-viz{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html:root body #rainfallTotalsPanel .rf-viz .rf-card{padding:6px!important}
+ html:root body #rainfallTotalsPanel .rf-viz .rf-card>svg.rf-svg{height:120px!important;min-height:120px!important;max-height:120px!important}
+ html:root body #rainfallTotalsPanel .rf-viz .rf-card.rf-gauge>svg.rf-svg{
+  width:min(100%,130px)!important;height:130px!important;min-height:130px!important;max-height:130px!important
+ }
+ html:root body #detailedBulletin .db-slots,
+ html:root body #psdPublicSafetyAlerts .psd-alert-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
