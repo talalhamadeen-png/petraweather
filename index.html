@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="5.5.1">
+<meta name="site-version" content="5.5.2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1880,7 +1880,7 @@ html body #weatherNotificationPanel .notification-options label:has(input:checke
 }
 </style>
 
-<link rel="stylesheet" href="ecmwf-center.css?v=2">
+
 </head>
 <body>
 <header id="mainHeader">
@@ -2029,13 +2029,38 @@ html body #weatherNotificationPanel .notification-options label:has(input:checke
 <script src="open-rain-forecast.js?v=1" defer></script>
 </main>
 <aside>
-<section class="panel" id="petraEcmwfCenter" aria-labelledby="petraEcmwfTitle">
-<div class="ecmwf-head"><div><h2 id="petraEcmwfTitle">🌦️ خريطة التوقعات الجوية الإقليمية</h2><p class="ecmwf-sub">توقعات النموذج الأوروبي ECMWF للأردن وفلسطين ومصر والسعودية وسوريا ولبنان والبحر المتوسط</p></div><span class="ecmwf-tag">ECMWF IFS</span></div>
- <p class="ecmwf-note">مصادر النماذج: NOAA GFS، Canadian GEM Global، وUK Met Office Global عبر واجهات Open-Meteo. بيانات النماذج الأصلية متاحة وفق تراخيص الجهات المنتجة؛ لا تعني هذه الواجهة اشتراكاً مدفوعاً مباشراً لدى تلك الجهات.</p><div class="ecmwf-controls"><div class="ecmwf-control"><label for="petraEcmwfModel">النموذج العددي</label><select id="petraEcmwfModel"><option value="gfs">🇺🇸 NOAA GFS · الأمريكي</option><option value="gem">🇨🇦 GEM Global · الكندي</option><option value="ukmo">🇬🇧 UKMO Global 10 km · البريطاني</option></select></div><div class="ecmwf-control"><label for="petraEcmwfLayerMode">مصدر / طبقة الخريطة</label><select id="petraEcmwfLayerMode"><option value="forecast">توقعات النموذج</option><option value="radar">رادار الأمطار المباشر</option><option value="clouds">الغطاء السحابي الكلي</option><option value="cloud_low">الغيوم المنخفضة</option><option value="cloud_mid">الغيوم المتوسطة</option><option value="cloud_high">الغيوم المرتفعة</option></select></div><div class="ecmwf-control"><label for="petraEcmwfMetric">عنصر الطقس</label><select id="petraEcmwfMetric"><option value="precipitation">الأمطار ساعة بساعة</option><option value="accumulation_3">تراكم 3 ساعات</option><option value="accumulation_6">تراكم 6 ساعات</option><option value="accumulation_12">تراكم 12 ساعة</option><option value="accumulation_24">تراكم 24 ساعة</option><option value="accumulation_48">تراكم 48 ساعة</option><option value="accumulation_72">تراكم 72 ساعة</option><option value="accumulation_300">إجمالي الهطول خلال 300 ساعة</option><option value="precipitation_probability">احتمال الهطول</option><option value="cloud_cover">الغطاء السحابي الكلي</option><option value="cloud_cover_low">الغيوم المنخفضة</option><option value="cloud_cover_mid">الغيوم المتوسطة</option><option value="cloud_cover_high">الغيوم المرتفعة</option><option value="temperature_2m">درجة الحرارة</option><option value="snowfall">تساقط الثلوج</option><option value="wind_speed_10m">سرعة الرياح</option><option value="relative_humidity_2m">الرطوبة النسبية</option><option value="dew_point_2m">نقطة الندى</option><option value="pressure_msl">الضغط الجوي</option><option value="wind_direction_10m">اتجاه الرياح</option><option value="wind_gusts_10m">هبات الرياح</option><option value="cape">طاقة الحمل الحراري CAPE</option><option value="visibility">مدى الرؤية</option></select></div>
-<div class="ecmwf-control"><label for="petraEcmwfHour">توقيت التوقع</label><input id="petraEcmwfHour" type="range" min="0" max="300" step="1" value="0"><div class="ecmwf-time" id="petraEcmwfHourLabel">بانتظار البيانات</div></div></div>
-<div class="ecmwf-map-toolbar"><div class="ecmwf-map-actions"><button type="button" id="petraEcmwfPlay">▶ تشغيل التوقعات</button><button type="button" id="petraEcmwfRadarPlay">▶ تشغيل حركة الرادار</button><button type="button" id="petraEcmwfRadarCoverage">إظهار تغطية الرادار</button><button type="button" id="petraEcmwfRefresh">↻ تحديث</button></div><p class="ecmwf-status" id="petraEcmwfStatus" aria-live="polite">جارٍ تهيئة خريطة الطقس…</p><p class="ecmwf-status" id="petraEcmwfRadarTime">جارٍ تحميل بيانات الرادار…</p></div>
-<div class="ecmwf-map-shell"><div id="petraEcmwfMap" role="region" aria-label="خريطة الطقس المتوقعة للشرق الأوسط وشرق البحر المتوسط"></div><div class="ecmwf-map-caption" id="petraEcmwfMapCaption">توقعات الطقس</div></div>
-<div class="ecmwf-map-bottom" aria-label="مقياس ألوان عناصر الطقس"><div class="ecmwf-legend" id="petraEcmwfLegend"><span>منخفض</span><div class="ecmwf-gradient"></div><span>مرتفع</span></div></div></section>
+<section class="panel" id="petraRainRadarPanel" aria-labelledby="petraRainRadarTitle">
+<div class="rain-radar-head"><div><h2 id="petraRainRadarTitle">🌧️ رادار الأمطار</h2><p class="rain-radar-sub">خريطة رادار الأمطار المباشرة من Vexil Medical</p></div><span class="rain-radar-tag">رادار مباشر</span></div>
+<div class="rain-radar-controls" role="group" aria-label="التحكم برادار الأمطار"><button type="button" id="petraRainRadarReload">↻ إعادة تحميل</button><button type="button" id="petraRainRadarExpand" aria-expanded="false">⛶ تكبير الخريطة</button><a href="https://weather.vexilmedical.com/radar" target="_blank" rel="noopener noreferrer">فتح الرادار في نافذة جديدة ↗</a></div>
+<div class="rain-radar-frame-wrap" id="petraRainRadarFrameWrap"><iframe id="petraRainRadarFrame" src="https://weather.vexilmedical.com/radar" title="رادار الأمطار المباشر" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p class="rain-radar-note" role="status">يعرض الرادار من الموقع الخارجي. إذا لم يظهر داخل الإطار بسبب قيود الموقع المستضيف، استخدم زر فتح الرادار.</p>
+</section>
+<style id="petra-rain-radar-panel-style">
+#petraRainRadarPanel{direction:rtl;width:100%;min-width:0}
+#petraRainRadarPanel .rain-radar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#petraRainRadarPanel .rain-radar-head h2{margin:0;font-weight:900}
+#petraRainRadarPanel .rain-radar-sub{margin:5px 0 0;color:var(--gray,#64748b);font-size:.84rem}
+#petraRainRadarPanel .rain-radar-tag{padding:6px 11px;border-radius:999px;background:#e0f2fe;color:#075985;font-size:.76rem;font-weight:900}
+#petraRainRadarPanel .rain-radar-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#petraRainRadarPanel .rain-radar-controls button,#petraRainRadarPanel .rain-radar-controls a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border:0;border-radius:10px;background:linear-gradient(135deg,#123b66,#168aad);color:#fff;text-decoration:none;font:inherit;font-size:.84rem;font-weight:850;cursor:pointer}
+#petraRainRadarPanel .rain-radar-frame-wrap{position:relative;width:100%;height:clamp(420px,65vw,720px);min-height:360px;overflow:hidden;border:1px solid rgba(100,116,139,.3);border-radius:15px;background:#0b1727}
+#petraRainRadarPanel iframe{display:block;width:100%;height:100%;border:0;background:#0b1727}
+#petraRainRadarPanel .rain-radar-note{margin:9px 0 0;color:var(--gray,#64748b);font-size:.78rem;line-height:1.7}
+#petraRainRadarPanel.is-expanded{position:fixed!important;inset:8px!important;z-index:99999!important;width:auto!important;height:auto!important;margin:0!important;overflow:auto!important;background:var(--card,#fff)!important;padding:14px!important;box-shadow:0 0 0 100vmax rgba(0,0,0,.72)!important}
+#petraRainRadarPanel.is-expanded .rain-radar-frame-wrap{height:calc(100vh - 150px);min-height:300px}
+@media(max-width:600px){#petraRainRadarPanel .rain-radar-controls{display:grid;grid-template-columns:1fr 1fr}#petraRainRadarPanel .rain-radar-controls a{grid-column:1/-1}#petraRainRadarPanel .rain-radar-frame-wrap{height:65vh;min-height:360px}}
+html[data-theme=dark] #petraRainRadarPanel .rain-radar-tag{background:#164e63;color:#cffafe}
+</style>
+<script id="petra-rain-radar-panel-controller">
+(function(){
+ var panel=document.getElementById('petraRainRadarPanel');if(!panel||panel.dataset.ready==='1')return;panel.dataset.ready='1';
+ var frame=document.getElementById('petraRainRadarFrame'),reload=document.getElementById('petraRainRadarReload'),expand=document.getElementById('petraRainRadarExpand');
+ if(reload)reload.addEventListener('click',function(){frame.src='about:blank';setTimeout(function(){frame.src='https://weather.vexilmedical.com/radar'},80);});
+ function setExpanded(on){panel.classList.toggle('is-expanded',on);expand.setAttribute('aria-expanded',String(on));expand.textContent=on?'✕ إغلاق التكبير':'⛶ تكبير الخريطة';document.body.style.overflow=on?'hidden':'';}
+ if(expand)expand.addEventListener('click',function(){setExpanded(!panel.classList.contains('is-expanded'));});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('is-expanded'))setExpanded(false);});
+})();
+</script>
 <section class="panel gfs-live-panel" id="gfsLivePanel">
 <div class="gfs-live-card gfs-dashboard">
   <div class="gfs-dashboard-head">
@@ -4266,5 +4291,5 @@ html:root body header#mainHeader .date-badge{
 }
 </style>
 
-<script src="ecmwf-center.js?v=21" defer></script>
+
 </body></html>
