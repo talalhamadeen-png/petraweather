@@ -112,6 +112,19 @@ async function main(){
  }
  items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  for(const k of Object.keys(state.seen)){if(now-state.seen[k]>14*864e5)delete state.seen[k]}
+ // Keep the last known-good alerts if a refresh returns zero items.
+ let previous=null;
+ try{previous=JSON.parse(fs.readFileSync(outPath,'utf8'))}catch{}
+ const previousFresh=Array.isArray(previous?.items)&&previous.items.length>0&&
+   previous.items.some(x=>Number.isFinite(Date.parse(x.publishedAt))&&now-Date.parse(x.publishedAt)<=72*36e5);
+ if(items.length===0&&previousFresh){
+   const retained=previous.items.filter(x=>Number.isFinite(Date.parse(x.publishedAt))&&now-Date.parse(x.publishedAt)<=72*36e5);
+   if(retained.length){
+     console.warn('Empty refresh result; preserving last known-good PSD alerts.');
+     items.push(...retained);
+     debug.preservedPreviousItems=retained.length;
+   }
+ }
  const successfulSources=debug.pages.filter(p=>p.bytes||p.fetched===true).length;
  if(!successfulSources){console.error('All official/news sources failed; preserving last good JSON.');process.exit(1)}
  const out={updatedAt:new Date().toISOString(),ok:true,source:'مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية',windowHours:72,items:items.slice(0,20),debug};
