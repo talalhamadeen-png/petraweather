@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="6.0.0">
+<meta name="site-version" content="6.0.1">>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -3103,11 +3103,11 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
     if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':'clear');
     return;
    }
-   itemsEl.innerHTML=items.slice(0,8).map(item=>{
+   itemsEl.innerHTML=items.slice(0,8).map((item,index)=>{
     const txt=(item.title||'')+' '+(item.summary||''),tags=[];
     TAGS.forEach(x=>{if(txt.includes(x[0])&&!tags.includes(x[1]))tags.push(x[1])});
     const url=/^https:\/\//i.test(item.url||'')?item.url:'https://www.psd.gov.jo/ar-jo/';
-    return '<article class="psd-alert-item psd-c"><div class="psd-c-top"><span class="psd-c-time">'+timeLabel(item._time)+'</span><a class="psd-c-more" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">المصدر والتفاصيل ↗</a></div><h3>'+esc(item.title)+'</h3>'+(item.summary?'<p>'+esc(item.summary)+'</p>':'')+(tags.length?'<div class="psd-c-tags">'+tags.slice(0,5).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+'<div class="psd-c-source">المصدر: '+esc(item.source||'مديرية الأمن العام / وكالة الأنباء الأردنية')+'</div></article>';
+    return '<article class="psd-alert-item psd-c'+(index===0?' psd-latest-alert':'')+'"><div class="psd-c-top"><span class="psd-c-time">'+timeLabel(item._time)+'</span><a class="psd-c-more" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">المصدر والتفاصيل ↗</a></div><h3>'+esc(item.title)+'</h3>'+(item.summary?'<p>'+esc(item.summary)+'</p>':'')+(tags.length?'<div class="psd-c-tags">'+tags.slice(0,5).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+'<div class="psd-c-source">المصدر: '+esc(item.source||'مديرية الأمن العام / وكالة الأنباء الأردنية')+'</div></article>';
    }).join('');
    const stamp=new Date(upd).toLocaleString('ar-JO',{timeZone:'Asia/Amman'});
    statusEl.classList.toggle('offline',stale||sourceLimited);
@@ -4575,5 +4575,52 @@ footer{background:transparent!important;color:#b7cad7!important;border-color:rgb
  }
 })();
 </script>
+
+
+<style id="petra-active-alert-flash-v1">
+@keyframes petraRedAlertPulse{
+ 0%,100%{box-shadow:0 0 0 1px rgba(255,65,65,.25),0 0 12px rgba(255,0,0,.22);filter:saturate(1)}
+ 50%{box-shadow:0 0 0 3px rgba(255,65,65,.58),0 0 26px rgba(255,0,0,.58);filter:saturate(1.35)}
+}
+@keyframes petraRedAlertGlow{
+ 0%,100%{background-color:rgba(127,29,29,.88)}
+ 50%{background-color:rgba(185,28,28,.98)}
+}
+/* Latest official Public Security bulletin */
+#psdPublicSafetyAlerts .psd-latest-alert{
+ position:relative!important;overflow:hidden!important;
+ border:2px solid #ff5555!important;border-right:6px solid #ff3030!important;
+ background:linear-gradient(135deg,rgba(153,27,27,.98),rgba(69,10,10,.97))!important;
+ color:#fff!important;border-radius:14px!important;
+ animation:petraRedAlertPulse 1.65s ease-in-out infinite,petraRedAlertGlow 1.65s ease-in-out infinite!important;
+}
+#psdPublicSafetyAlerts .psd-latest-alert:before{
+ content:"🔴 أحدث تنبيه رسمي";display:inline-flex;align-items:center;
+ margin:0 0 7px auto;padding:3px 10px;border-radius:999px;
+ background:#fff;color:#991b1b;font-size:.72rem;font-weight:950;
+}
+#psdPublicSafetyAlerts .psd-latest-alert h3,
+#psdPublicSafetyAlerts .psd-latest-alert p,
+#psdPublicSafetyAlerts .psd-latest-alert .psd-c-time,
+#psdPublicSafetyAlerts .psd-latest-alert .psd-c-source{color:#fff!important}
+#psdPublicSafetyAlerts .psd-latest-alert .psd-c-more{color:#fff!important;background:rgba(20,5,5,.35)!important;border-radius:8px;padding:4px 8px}
+#psdPublicSafetyAlerts .psd-latest-alert .psd-c-tags span{background:rgba(30,5,5,.28)!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important}
+/* Only hazard indicators whose existing engine state is active blink red. */
+.early-warning-box .alert-card.alert-active{
+ border:2px solid #ff4b4b!important;border-right:6px solid #ff2626!important;
+ background:linear-gradient(145deg,rgba(153,27,27,.98),rgba(69,10,10,.96))!important;
+ color:#fff!important;animation:petraRedAlertPulse 1.55s ease-in-out infinite,petraRedAlertGlow 1.55s ease-in-out infinite!important;
+}
+.early-warning-box .alert-card.alert-active :is(.title,.status,.distance,.time,.hazard-source,.impact-time,b,strong,span){color:#fff!important}
+.early-warning-box .alert-card.alert-active .status{display:inline-flex!important;background:rgba(30,0,0,.36)!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:999px!important;padding:4px 9px!important;font-weight:950!important}
+.early-warning-box .alert-card.alert-watch{
+ border:2px solid #f59e0b!important;border-right:5px solid #fbbf24!important;
+ background:linear-gradient(145deg,rgba(120,53,15,.88),rgba(69,36,10,.9))!important;
+}
+.early-warning-box .alert-card.alert-watch :is(.title,.status,.distance,.time,.hazard-source,.impact-time,b,strong,span){color:#fff!important}
+@media(prefers-reduced-motion:reduce){
+ #psdPublicSafetyAlerts .psd-latest-alert,.early-warning-box .alert-card.alert-active{animation:none!important}
+}
+</style>
 
 </body></html>
