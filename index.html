@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="6.0.3">>
+<meta name="site-version" content="6.0.4">>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -4701,6 +4701,36 @@ footer{background:transparent!important;color:#b7cad7!important;border-color:rgb
 }
 @media(prefers-reduced-motion:reduce){
  #psdPublicSafetyAlerts .psd-latest-alert::after,.alert-card.alert-active::after{animation:none!important;opacity:1!important}
+}
+</style>
+
+
+<style id="petra-alert-white-bold-text-v4">
+/* High-contrast warning copy on red flashing cards */
+#psdPublicSafetyAlerts .psd-latest-alert,
+#psdPublicSafetyAlerts .psd-latest-alert *,
+#psdPublicSafetyAlerts .psd-latest-alert *::before,
+#psdPublicSafetyAlerts .psd-latest-alert *::after,
+.early-warning-box .alert-card.alert-active,
+.early-warning-box .alert-card.alert-active *,
+.early-warning-box .alert-card.alert-active *::before,
+.early-warning-box .alert-card.alert-active *::after{
+ color:#fff!important;
+ font-weight:800!important;
+ text-shadow:0 1px 2px rgba(45,0,0,.45)!important;
+}
+#psdPublicSafetyAlerts .psd-latest-alert h3,
+#psdPublicSafetyAlerts .psd-latest-alert p,
+#psdPublicSafetyAlerts .psd-latest-alert .psd-c-time,
+#psdPublicSafetyAlerts .psd-latest-alert .psd-c-source,
+.early-warning-box .alert-card.alert-active .title,
+.early-warning-box .alert-card.alert-active .status,
+.early-warning-box .alert-card.alert-active .distance,
+.early-warning-box .alert-card.alert-active .time{
+ color:#fff!important;font-weight:900!important;
+}
+#psdPublicSafetyAlerts .psd-latest-alert:before{
+ color:#991b1b!important;background:#fff!important;font-weight:950!important;
 }
 </style>
 
