@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="6.0.1">>
+<meta name="site-version" content="6.0.2">>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -4620,6 +4620,46 @@ footer{background:transparent!important;color:#b7cad7!important;border-color:rgb
 .early-warning-box .alert-card.alert-watch :is(.title,.status,.distance,.time,.hazard-source,.impact-time,b,strong,span){color:#fff!important}
 @media(prefers-reduced-motion:reduce){
  #psdPublicSafetyAlerts .psd-latest-alert,.early-warning-box .alert-card.alert-active{animation:none!important}
+}
+</style>
+
+
+<style id="petra-alert-solid-red-fill-v2">
+@keyframes petraSolidRedFlash{
+ 0%,100%{background:#b91c1c!important;box-shadow:0 0 12px rgba(255,0,0,.35),0 0 0 2px rgba(255,90,90,.45)}
+ 50%{background:#ef2929!important;box-shadow:0 0 28px rgba(255,0,0,.7),0 0 0 4px rgba(255,100,100,.7)}
+}
+/* Fill the entire latest Public Security alert card in red, not only its border. */
+#psdPublicSafetyAlerts .psd-alert-items .psd-latest-alert,
+#psdPublicSafetyAlerts .psd-alert-items .psd-latest-alert *{
+ color:#fff!important;
+}
+#psdPublicSafetyAlerts .psd-alert-items .psd-latest-alert{
+ background:#b91c1c!important;background-image:none!important;
+ border:2px solid #ff7777!important;border-right:6px solid #fff!important;
+ animation:petraSolidRedFlash 1.35s ease-in-out infinite!important;
+}
+#psdPublicSafetyAlerts .psd-alert-items .psd-latest-alert .psd-c-tags span,
+#psdPublicSafetyAlerts .psd-alert-items .psd-latest-alert .psd-c-more{
+ background:rgba(70,0,0,.35)!important;color:#fff!important;
+}
+/* Fill every active dangerous-weather indicator completely red. */
+.early-warning-box .alert-card.alert-active,
+.early-warning-box .alert-card.alert-active *{
+ color:#fff!important;
+}
+.early-warning-box .alert-card.alert-active{
+ background:#b91c1c!important;background-image:none!important;
+ border:2px solid #ff7777!important;border-right:6px solid #fff!important;
+ animation:petraSolidRedFlash 1.35s ease-in-out infinite!important;
+}
+.early-warning-box .alert-card.alert-active .status{
+ background:rgba(70,0,0,.42)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.65)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ #psdPublicSafetyAlerts .psd-alert-items .psd-latest-alert,
+ .early-warning-box .alert-card.alert-active{animation:none!important;background:#b91c1c!important}
 }
 </style>
 
