@@ -4799,4 +4799,38 @@ html body #psdPublicSafetyAlerts #psdAlertsItems article.psd-alert-item.psd-late
 }
 </style>
 
+
+<style id="petra-psd-panel-red-white-final">
+/* Official PSD panel: red only when the existing alert state is active. */
+html body #psdPublicSafetyAlerts.warning-state-red{
+ background:linear-gradient(145deg,#b5121b,#710d15)!important;
+ border:2px solid #ff6b75!important;
+ border-top:5px solid #fff!important;
+ color:#fff!important;
+ box-shadow:0 0 0 2px rgba(180,18,27,.3),0 10px 28px rgba(0,0,0,.35)!important;
+}
+html body #psdPublicSafetyAlerts.warning-state-red :is(h2,p,span,div,strong,b,small,a){
+ color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:800!important;
+}
+html body #psdPublicSafetyAlerts #psdAlertsItems article.psd-alert-item.psd-latest-alert{
+ background:#b5121b!important;background-image:none!important;
+ border:2px solid #ff9a9f!important;border-right:7px solid #fff!important;
+ color:#fff!important;animation:petraSolidRedFlash 1.5s ease-in-out infinite!important;
+}
+html body #psdPublicSafetyAlerts #psdAlertsItems article.psd-alert-item.psd-latest-alert *{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:850!important;
+ opacity:1!important;text-shadow:0 1px 2px rgba(45,0,0,.8)!important;
+}
+html body #psdPublicSafetyAlerts #psdAlertsItems article.psd-alert-item.psd-latest-alert :is(.psd-c-tags span,.psd-c-more){
+ background:#710b12!important;border:1px solid rgba(255,255,255,.75)!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #psdPublicSafetyAlerts.warning-state-red .psd-alert-status{
+ background:rgba(40,0,0,.38)!important;border:1px solid #ffffff88!important;color:#fff!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body #psdPublicSafetyAlerts #psdAlertsItems article.psd-alert-item.psd-latest-alert{animation:none!important;background:#b5121b!important}
+}
+</style>
+
 </body></html>
