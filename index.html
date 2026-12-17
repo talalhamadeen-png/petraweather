@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="6.0.4">>
+<meta name="site-version" content="6.0.5">>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -4731,6 +4731,32 @@ footer{background:transparent!important;color:#b7cad7!important;border-color:rgb
 }
 #psdPublicSafetyAlerts .psd-latest-alert:before{
  color:#991b1b!important;background:#fff!important;font-weight:950!important;
+}
+</style>
+
+
+<style id="petra-force-white-warning-copy-v5">
+/* Final high-specificity override for every warning text node */
+html body #psdPublicSafetyAlerts .psd-alert-items article.psd-latest-alert,
+html body #psdPublicSafetyAlerts .psd-alert-items article.psd-latest-alert *,
+html body #psdPublicSafetyAlerts .psd-alert-items article.psd-latest-alert *:not(svg):not(path),
+html body .early-warning-box .alerts-grid .alert-card.alert-active,
+html body .early-warning-box .alerts-grid .alert-card.alert-active *,
+html body .early-warning-box .alerts-grid .alert-card.alert-active *:not(svg):not(path){
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+ font-weight:900!important;
+ text-shadow:0 1px 2px rgba(35,0,0,.7)!important;
+ opacity:1!important;
+}
+html body #psdPublicSafetyAlerts .psd-alert-items article.psd-latest-alert::before{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ background:#8f1010!important;font-weight:950!important;
+}
+html body #psdPublicSafetyAlerts .psd-alert-items article.psd-latest-alert a,
+html body .early-warning-box .alerts-grid .alert-card.alert-active a{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-decoration:underline!important;font-weight:950!important;
 }
 </style>
 
