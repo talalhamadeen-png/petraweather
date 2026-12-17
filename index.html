@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="6.0.2">>
+<meta name="site-version" content="6.0.3">>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -4660,6 +4660,47 @@ footer{background:transparent!important;color:#b7cad7!important;border-color:rgb
 @media(prefers-reduced-motion:reduce){
  #psdPublicSafetyAlerts .psd-alert-items .psd-latest-alert,
  .early-warning-box .alert-card.alert-active{animation:none!important;background:#b91c1c!important}
+}
+</style>
+
+
+<style id="petra-alert-red-overlay-fix-v3">
+@keyframes petraRedOverlayFlash{
+ 0%,100%{opacity:.90}
+ 50%{opacity:1}
+}
+/* Red fill is a separate overlay, so it cannot be cancelled by background shorthand rules. */
+#psdPublicSafetyAlerts .psd-latest-alert,
+.alert-card.alert-active{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:#8f1010!important;
+ border:2px solid #ff7777!important;
+}
+#psdPublicSafetyAlerts .psd-latest-alert::after,
+.alert-card.alert-active::after{
+ content:""!important;position:absolute!important;inset:0!important;
+ display:block!important;z-index:0!important;pointer-events:none!important;
+ background:#e00000!important;opacity:.92!important;
+ animation:petraRedOverlayFlash .85s ease-in-out infinite!important;
+}
+#psdPublicSafetyAlerts .psd-latest-alert>*,
+.alert-card.alert-active>*{
+ position:relative!important;z-index:1!important;
+}
+#psdPublicSafetyAlerts .psd-latest-alert::before{
+ position:relative!important;z-index:2!important;
+}
+#psdPublicSafetyAlerts .psd-latest-alert :is(h3,p,span,small,a,div),
+.alert-card.alert-active :is(h3,p,span,small,a,div,strong,b){
+ color:#fff!important;
+}
+#psdPublicSafetyAlerts .psd-latest-alert .psd-c-more,
+.alert-card.alert-active .status{
+ background:rgba(55,0,0,.55)!important;
+ border-color:rgba(255,255,255,.65)!important;color:#fff!important;
+}
+@media(prefers-reduced-motion:reduce){
+ #psdPublicSafetyAlerts .psd-latest-alert::after,.alert-card.alert-active::after{animation:none!important;opacity:1!important}
 }
 </style>
 
