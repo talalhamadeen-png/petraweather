@@ -119,3 +119,25 @@
  #petraCurrentRainPanel .pcr-screen-cell{min-height:82px!important}
  #petraCurrentRainPanel .pcr-screen-label{font-size:.66rem!important}
 }
+
+/* True seven-segment numeric display */
+#petraCurrentRainPanel .pcr-rate strong,#petraCurrentRainPanel .pcr-last15 strong{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(2px,.6vw,6px)!important;
+ direction:ltr!important;font-family:Arial,sans-serif!important;line-height:1!important;
+}
+#petraCurrentRainPanel .pcr-digit{position:relative!important;display:inline-block!important;width:.62em!important;height:1.05em!important;flex:none!important}
+#petraCurrentRainPanel .pcr-digit .seg{position:absolute!important;display:block!important;background:rgba(255,148,31,.09)!important;border-radius:3px!important;opacity:.25!important;box-shadow:none!important}
+#petraCurrentRainPanel .pcr-digit .seg.on{background:#ff941f!important;opacity:1!important;box-shadow:0 0 4px #ff941f,0 0 12px #ff941f99!important}
+#petraCurrentRainPanel .pcr-digit .seg-a,#petraCurrentRainPanel .pcr-digit .seg-g,#petraCurrentRainPanel .pcr-digit .seg-d{left:17%!important;width:66%!important;height:8%!important;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)!important}
+#petraCurrentRainPanel .pcr-digit .seg-a{top:0!important}
+#petraCurrentRainPanel .pcr-digit .seg-g{top:46%!important}
+#petraCurrentRainPanel .pcr-digit .seg-d{bottom:0!important}
+#petraCurrentRainPanel .pcr-digit .seg-b,#petraCurrentRainPanel .pcr-digit .seg-c,#petraCurrentRainPanel .pcr-digit .seg-e,#petraCurrentRainPanel .pcr-digit .seg-f{width:10%!important;height:43%!important;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%)!important}
+#petraCurrentRainPanel .pcr-digit .seg-f{left:5%!important;top:5%!important}
+#petraCurrentRainPanel .pcr-digit .seg-b{right:5%!important;top:5%!important}
+#petraCurrentRainPanel .pcr-digit .seg-e{left:5%!important;bottom:5%!important}
+#petraCurrentRainPanel .pcr-digit .seg-c{right:5%!important;bottom:5%!important}
+#petraCurrentRainPanel .pcr-decimal{align-self:flex-end!important;width:.12em!important;height:.12em!important;margin:0 .04em .06em!important;border-radius:50%!important;background:#ff941f!important;box-shadow:0 0 8px #ff941f!important}
+#petraCurrentRainPanel .pcr-separator{font-size:.35em!important;align-self:center!important}
+#petraCurrentRainPanel .pcr-number-extra{font-size:.32em!important;align-self:center!important}
+#petraCurrentRainPanel .pcr-rate strong .pcr-digit{height:1.13em!important}
