@@ -4794,7 +4794,8 @@ html[data-theme="light"]:root body #currentWeatherSection .weather-grid .w-item:
 </style>
 <script>(function(){var s=document.createElement('script');s.src='petra-warnings.js?v='+Math.floor(Date.now()/300000);document.body.appendChild(s);})();</script>
 <script id="weathermaster-inspired-feed-order">
-(function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
+(function(){var main=document.querySelector('.container>main');if(!main)return;var anchor=main.querySelector('.bulletin-warning-grid');if(!anchor)return;var items=[document.querySelector('.location-toolbar'),document.getElementById('currentWeatherSection'),
+   document.getElementById('petraCurrentRainPanel'),document.getElementById('hourlyForecast')&&document.getElementById('hourlyForecast').closest('.panel'),document.getElementById('rainfallTotalsPanel'),document.getElementById('weatherNotificationPanel')];items.forEach(function(node,index){if(node&&main.contains(node)){if(index===2)node.classList.add('weather-hourly-panel');main.insertBefore(node,anchor);}});})();
 </script>
 <link rel="stylesheet" href="petra-app-shell.css?v=44">
 <script src="petra-rainfall.js?v=8" defer></script>
@@ -5773,6 +5774,7 @@ html body .alert-card .title,html body .alert-card .distance,html body .alert-ca
 @media(prefers-reduced-motion:reduce){html body #tenDayForecastPanel .petra-day-entry,html body #psdPublicSafetyAlerts .psd-new-alert{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="petra-app-shell.css?v=71" id="petra-unified-design-v7">
+<link rel="stylesheet" href="petra-current-rain-screen.css?v=1">
 <style id="petra-forecast-psd-repair-v71">
 /* Repair forecast cards: explicit grid sizing and readable content on every viewport. */
 #tenDayForecastPanel #dailyForecastBody.petra-days-list-v8{
