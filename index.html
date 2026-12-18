@@ -2288,6 +2288,107 @@ html body footer{background:transparent!important;color:#71808c!important;border
  #tenDayForecastPanel .petra-day-card:before,#tenDayForecastPanel .petra-day-card:after{animation:none!important}
 }
 </style>
+<style id="petra-white-3d-weather-cards-v4">
+/* White 3D forecast tiles with animated weather scenes and dark readable text */
+#tenDayForecastPanel .petra-day-card{
+ background:#fff!important;color:#101820!important;border:1px solid #e2e8ee!important;
+ border-radius:19px!important;box-shadow:0 7px 0 #dce3e9,0 12px 24px rgba(25,45,60,.13)!important;
+ transform-style:preserve-3d!important;perspective:900px!important;
+ transition:transform .25s ease,box-shadow .25s ease!important;
+}
+#tenDayForecastPanel .petra-day-card:before,
+#tenDayForecastPanel .petra-day-card:after{
+ content:""!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ z-index:0!important;pointer-events:none!important;border-radius:inherit!important;
+}
+#tenDayForecastPanel .petra-day-card:before{opacity:1!important;filter:none!important;animation:none!important}
+#tenDayForecastPanel .petra-day-card:after{opacity:1!important;filter:none!important;animation:none!important}
+#tenDayForecastPanel .petra-day-card>*{position:relative!important;z-index:2!important}
+#tenDayForecastPanel .petra-day-card.selected{
+ background:#fff!important;outline:3px solid #e9a23b!important;outline-offset:2px!important;
+ box-shadow:0 7px 0 #e6d4b7,0 14px 28px rgba(25,45,60,.18)!important;
+ transform:translateY(-3px)!important;
+}
+#tenDayForecastPanel .day-card-date,
+#tenDayForecastPanel .day-card-condition,
+#tenDayForecastPanel .day-card-temp,
+#tenDayForecastPanel .day-card-temp b,
+#tenDayForecastPanel .day-card-temp span{color:#111820!important;text-shadow:none!important}
+#tenDayForecastPanel .day-card-temp b{font-weight:950!important}
+#tenDayForecastPanel .day-card-temp i{color:#8b969f!important}
+#tenDayForecastPanel .day-card-rain{background:#eaf5fb!important;color:#153f55!important;border:1px solid #d7eaf3!important}
+#tenDayForecastPanel .day-card-icon{
+ font-size:clamp(2.35rem,4.5vw,3.35rem)!important;
+ filter:drop-shadow(0 5px 3px rgba(20,35,45,.24)) drop-shadow(0 1px 0 #fff)!important;
+ transform:translateZ(22px)!important;
+ animation:petra3DIconFloat 3.2s ease-in-out infinite!important;
+}
+/* All cards remain white; animated scene graphics sit softly behind the information */
+#tenDayForecastPanel .sky-clear:before{
+ background:
+ radial-gradient(circle at 78% 24%,#ffe58a 0 5%,#ffd45e 5.8% 8%,rgba(255,196,67,.22) 9% 16%,transparent 28%),
+ linear-gradient(115deg,transparent 15%,rgba(255,218,128,.28),transparent 75%)!important;
+ animation:petraWhiteSun 5s ease-in-out infinite alternate!important;
+}
+#tenDayForecastPanel .sky-clear:after{
+ background:linear-gradient(105deg,transparent 20%,rgba(255,223,145,.26) 48%,transparent 72%)!important;
+ transform:translateX(-110%)!important;animation:petraWhiteSunSweep 7s linear infinite!important;
+}
+#tenDayForecastPanel .sky-cloud:before{
+ background:
+ radial-gradient(ellipse at 18% 30%,rgba(183,198,207,.35) 0 10%,transparent 25%),
+ radial-gradient(ellipse at 52% 22%,rgba(164,183,195,.27) 0 14%,transparent 30%),
+ radial-gradient(ellipse at 83% 38%,rgba(192,205,213,.3) 0 12%,transparent 27%)!important;
+ background-size:150% 100%!important;animation:petraWhiteClouds 14s ease-in-out infinite alternate!important;
+}
+#tenDayForecastPanel .sky-fog:before{
+ background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(150,166,176,.18) 14px 22px,transparent 23px 38px)!important;
+ background-size:200% 100%!important;animation:petraWhiteFog 7s linear infinite!important;
+}
+#tenDayForecastPanel .sky-fog:after{
+ background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(180,194,202,.2),rgba(255,255,255,.05))!important;
+ animation:petraWhiteMist 6s ease-in-out infinite alternate!important;
+}
+#tenDayForecastPanel .sky-rain:before{
+ background:
+ repeating-linear-gradient(108deg,transparent 0 12px,rgba(42,139,184,.34) 13px 15px,transparent 16px 28px),
+ linear-gradient(180deg,rgba(209,235,247,.12),rgba(105,172,205,.13))!important;
+ background-size:39px 68px,100% 100%!important;animation:petraWhiteRain .78s linear infinite!important;
+}
+#tenDayForecastPanel .sky-snow:before{
+ background:
+ radial-gradient(circle,rgba(91,163,202,.75) 0 2px,transparent 2.8px),
+ radial-gradient(circle,rgba(160,207,229,.8) 0 3px,transparent 3.8px),
+ radial-gradient(circle,rgba(120,184,214,.65) 0 1.5px,transparent 2.4px)!important;
+ background-size:31px 39px,49px 57px,23px 31px!important;
+ background-position:0 0,15px 12px,7px 20px!important;
+ animation:petraWhiteSnow 4s linear infinite!important;
+}
+#tenDayForecastPanel .sky-storm:before{
+ background:
+ repeating-linear-gradient(108deg,transparent 0 14px,rgba(46,102,151,.35) 15px 17px,transparent 18px 30px),
+ radial-gradient(ellipse at 50% 20%,rgba(132,145,186,.25),transparent 55%)!important;
+ background-size:44px 78px,100% 100%!important;animation:petraWhiteStormRain .9s linear infinite!important;
+}
+#tenDayForecastPanel .sky-storm:after{
+ background:linear-gradient(115deg,transparent 40%,rgba(255,207,74,.8) 49%,transparent 56%)!important;
+ clip-path:polygon(64% 0,49% 42%,62% 42%,32% 100%,43% 53%,31% 53%);
+ opacity:0!important;animation:petraWhiteLightning 5.5s steps(1,end) infinite!important;
+}
+@keyframes petra3DIconFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes petraWhiteSun{from{filter:brightness(.98)}to{filter:brightness(1.08)}}
+@keyframes petraWhiteSunSweep{0%,20%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+@keyframes petraWhiteClouds{from{background-position:0 0}to{background-position:100% 10%}}
+@keyframes petraWhiteFog{from{background-position:0 0}to{background-position:200px 0}}
+@keyframes petraWhiteMist{from{transform:translateX(-12%);opacity:.3}to{transform:translateX(12%);opacity:.8}}
+@keyframes petraWhiteRain{from{background-position:0 -68px,0 0}to{background-position:0 0,0 0}}
+@keyframes petraWhiteSnow{from{background-position:0 -39px,15px -57px,7px -31px}to{background-position:0 0,15px 0,7px 0}}
+@keyframes petraWhiteStormRain{from{background-position:0 -78px,0 0}to{background-position:0 0,0 0}}
+@keyframes petraWhiteLightning{0%,89%,92%,100%{opacity:0}90%,91%{opacity:.8}}
+@media(prefers-reduced-motion:reduce){
+ #tenDayForecastPanel .petra-day-card:before,#tenDayForecastPanel .petra-day-card:after,#tenDayForecastPanel .day-card-icon{animation:none!important}
+}
+</style>
 </head>
 <body>
 <header id="mainHeader">
