@@ -1881,6 +1881,66 @@ html body #weatherNotificationPanel .notification-options label:has(input:checke
 </style>
 
 
+
+<style id="petra-prayer-board-reference-v1">
+/* Prayer timetable board inspired by the supplied reference image */
+html body #currentWeatherSection #prayerStrip.pr-strip{
+ display:block!important;width:100%!important;margin:14px 0 0!important;padding:18px!important;
+ direction:rtl!important;color:#182333!important;background:#f7f6f1!important;
+ border:1px solid #e7e4dc!important;border-radius:24px!important;backdrop-filter:none!important;
+ box-shadow:0 10px 28px rgba(18,35,51,.12)!important;overflow:hidden!important;
+}
+#prayerStrip .pr-board-head{
+ display:grid!important;grid-template-columns:1.1fr 1fr 1fr!important;gap:12px!important;
+ align-items:center!important;padding:0 0 15px!important;border-bottom:1px solid #e4e0d8!important;
+}
+#prayerStrip .pr-heading-main,#prayerStrip .pr-clock-wrap,#prayerStrip .pr-board-next{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;text-align:center!important;gap:3px!important;
+}
+#prayerStrip .pr-heading-main>strong{font-size:clamp(1.15rem,3vw,1.65rem)!important;font-weight:950!important;color:#8f1d2c!important}
+#prayerStrip .pr-board-location,#prayerStrip .pr-board-date{font-size:.78rem!important;color:#68717b!important;font-weight:800!important}
+#prayerStrip .pr-clock-label,#prayerStrip .pr-board-next>span{font-size:.76rem!important;color:#68717b!important;font-weight:800!important}
+#prayerStrip .pr-clock{font-size:clamp(2rem,7vw,3.3rem)!important;line-height:1.05!important;direction:ltr!important;color:#172333!important;font-weight:950!important;font-variant-numeric:tabular-nums!important}
+#prayerStrip .pr-current-label{font-size:.78rem!important;color:#59616c!important;font-weight:800!important}
+#prayerStrip .pr-current-label b{color:#922331!important;font-weight:950!important}
+#prayerStrip .pr-board-next{background:#8f1d2c!important;color:#fff!important;border-radius:15px!important;padding:11px 8px!important}
+#prayerStrip .pr-board-next>span{color:#ffe8e8!important}
+#prayerStrip .pr-board-next b{font-size:.95rem!important;color:#fff!important;font-weight:900!important}
+#prayerStrip .pr-board-next strong{font-size:1.2rem!important;color:#fff!important;font-weight:950!important;direction:ltr!important;font-variant-numeric:tabular-nums!important}
+#prayerStrip .pr-times-label{margin:15px 0 9px!important;color:#8f1d2c!important;font-size:.92rem!important;font-weight:950!important}
+#prayerStrip .pr-chips{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:0!important}
+#prayerStrip .pr-chip{
+ display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;grid-template-rows:1fr!important;
+ align-items:center!important;justify-items:stretch!important;gap:7px!important;min-width:0!important;
+ padding:12px 10px!important;border:1px solid #dedbd5!important;border-radius:15px!important;
+ background:#fff!important;color:#172333!important;box-shadow:0 3px 9px rgba(20,30,40,.05)!important;
+ font-size:.9rem!important;line-height:1.25!important;
+}
+#prayerStrip .pr-chip .pr-icon{grid-column:1;grid-row:1;font-size:1.45rem!important}
+#prayerStrip .pr-chip strong{grid-column:2;grid-row:1;font-size:.88rem!important;color:#263443!important;font-weight:950!important}
+#prayerStrip .pr-chip b{grid-column:3;grid-row:1;font-size:1rem!important;color:#172333!important;font-weight:950!important;direction:ltr!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+#prayerStrip .pr-chip.cur,#prayerStrip .pr-chip.nxt{
+ background:#fff!important;border:2px solid #d52b3b!important;box-shadow:0 0 0 2px rgba(213,43,59,.08)!important;
+}
+#prayerStrip .pr-chip.cur strong,#prayerStrip .pr-chip.cur b,
+#prayerStrip .pr-chip.nxt strong,#prayerStrip .pr-chip.nxt b{color:#c51f31!important}
+#prayerStrip .pr-board-note{margin:12px 0 0!important;text-align:center!important;color:#777e86!important;font-size:.72rem!important;font-weight:700!important}
+@media(max-width:560px){
+ html body #currentWeatherSection #prayerStrip.pr-strip{padding:13px!important;border-radius:19px!important}
+ #prayerStrip .pr-board-head{grid-template-columns:1fr 1fr!important;gap:9px!important}
+ #prayerStrip .pr-heading-main{grid-column:1/-1!important;padding-bottom:7px!important}
+ #prayerStrip .pr-clock{font-size:2.45rem!important}
+ #prayerStrip .pr-board-next{min-height:95px!important}
+ #prayerStrip .pr-chips{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ #prayerStrip .pr-chip{grid-template-columns:27px minmax(0,1fr) auto!important;padding:11px 7px!important;gap:5px!important}
+ #prayerStrip .pr-chip .pr-icon{font-size:1.2rem!important}
+ #prayerStrip .pr-chip strong{font-size:.8rem!important}
+ #prayerStrip .pr-chip b{font-size:.88rem!important}
+}
+@media(prefers-reduced-motion:reduce){#prayerStrip *{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 <header id="mainHeader">
@@ -3641,7 +3701,7 @@ body{margin:0!important;overflow-x:hidden!important;}
  function f12(ms){var p=ammanParts(ms),h=p.hour,m=p.minute,s=h>=12?'م':'ص';h=h%12||12;return h+':'+(m<10?'0':'')+m+' '+s}
  function cd(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
  var strip=document.createElement('div');strip.className='pr-strip';strip.id='prayerStrip';
- strip.innerHTML='<div class="pr-board-head"><strong>🕌 مواقيت الصلاة – وادي موسى</strong><span class="pr-board-next">الصلاة القادمة: <b id="prNext">—</b> · <span id="prCd">--:--:--</span></span><span class="pr-current-label">الصلاة الحالية: <b id="prCur">—</b></span></div><div class="pr-chips" id="prChips" aria-label="مواقيت الصلوات اليومية"></div>';
+ strip.innerHTML='<div class="pr-board-head"><div class="pr-heading-main"><strong>🕌 مواقيت الصلاة</strong><span class="pr-board-location">وادي موسى – لواء البترا</span><span class="pr-board-date" id="prDate">—</span></div><div class="pr-clock-wrap"><span class="pr-clock-label">الوقت الآن</span><strong class="pr-clock" id="prClock">--:--</strong><span class="pr-current-label">الصلاة الحالية: <b id="prCur">—</b></span></div><div class="pr-board-next"><span>الصلاة القادمة</span><b id="prNext">—</b><strong id="prCd">--:--:--</strong></div></div><div class="pr-times-label">مواعيد الأذان لهذا اليوم</div><div class="pr-chips" id="prChips" aria-label="مواقيت الصلوات اليومية"></div><p class="pr-board-note">مواقيت الأذان محسوبة لوادي موسى. تختلف أوقات الإقامة بحسب المسجد.</p>';
  sec.appendChild(strip);
  var cache={key:'',t:null};
  function tick(){
@@ -3657,6 +3717,8 @@ body{margin:0!important;overflow-x:hidden!important;}
    var curTxt=cur?(cur[0]==='sunrise'?'بعد الشروق (وقت الضحى)':NAMES[cur[0]]):'—';
    var set=function(id,t){var e=$(id);if(e&&e.textContent!==t)e.textContent=t};
    set('prCur',curTxt);
+   set('prClock',new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(now)));
+   set('prDate',new Intl.DateTimeFormat('ar-JO',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(now)));
    if(next){set('prNext',NAMES[next[0]]+' · '+f12(next[1]));set('prCd',cd(next[1]-now))}
    var chips=$('prChips');
    if(chips){
