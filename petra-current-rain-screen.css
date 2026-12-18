@@ -50,3 +50,72 @@
  #petraCurrentRainPanel .pcr-footer{font-size:.65rem!important}
 }
 @media(prefers-reduced-motion:reduce){#petraCurrentRainPanel .pcr-live i{animation:none!important}}
+
+
+/* v2: amber seven-segment station display, translucent black glass and live weather atmosphere */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&display=swap');
+#petraCurrentRainPanel.pcr-panel{
+ --pcr-amber:#ff941f;--pcr-amber-soft:#ffc078;--pcr-amber-glow:#ff941f88;
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:linear-gradient(135deg,rgba(5,7,10,.91),rgba(12,13,15,.78) 55%,rgba(5,8,12,.91))!important;
+ border:1px solid rgba(255,148,31,.52)!important;border-radius:20px!important;
+ box-shadow:0 16px 36px #0008,inset 0 1px 0 #ffffff20,inset 0 0 34px #0008!important;
+ backdrop-filter:blur(18px) saturate(135%)!important;-webkit-backdrop-filter:blur(18px) saturate(135%)!important;
+ color:var(--pcr-amber)!important;
+}
+#petraCurrentRainPanel.pcr-panel:before{
+ content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.48;
+ background:radial-gradient(ellipse at 50% 0%,#f6a33b2b,transparent 62%),linear-gradient(180deg,#111a22aa,#030609dd);
+ transition:background .5s ease;
+}
+#petraCurrentRainPanel.pcr-panel:after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.13;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff12 4px,transparent 5px);
+}
+#petraCurrentRainPanel[data-state="rain"]:before{background:linear-gradient(145deg,#062a43bb,#07111ddd 60%,#123b55bb),repeating-linear-gradient(115deg,transparent 0 24px,#62bce91a 25px 27px)}
+#petraCurrentRainPanel[data-state="storm"]:before{background:radial-gradient(ellipse at 75% 12%,#f6b33155,transparent 28%),linear-gradient(145deg,#20212aaa,#080b13ee 58%,#34200fbb)}
+#petraCurrentRainPanel[data-state="snow"]:before{background:radial-gradient(ellipse at 55% 0%,#d8e9f033,transparent 55%),linear-gradient(145deg,#17232cdd,#080c12ee)}
+#petraCurrentRainPanel[data-state="cloudy"]:before{background:radial-gradient(ellipse at 20% 5%,#9aa7b52e,transparent 48%),linear-gradient(145deg,#242a31bb,#080b10ee)}
+#petraCurrentRainPanel[data-state="fog"]:before{background:linear-gradient(145deg,#9ba5aa35,#10171ddd 60%,#606d762b)}
+#petraCurrentRainPanel[data-state="clear"]:before{background:radial-gradient(ellipse at 80% 0%,#ffb13c30,transparent 44%),linear-gradient(145deg,#19150fbb,#080a0eee 65%)}
+#petraCurrentRainPanel[data-state="offline"]:before{background:linear-gradient(145deg,#252525cc,#090909ee)}
+#petraCurrentRainPanel .pcr-head{border-bottom:1px solid #ff941f55!important}
+#petraCurrentRainPanel .pcr-icon{background:rgba(255,148,31,.10)!important;border:1px solid #ff941f66!important;color:var(--pcr-amber)!important}
+#petraCurrentRainPanel .pcr-kicker,#petraCurrentRainPanel h2,#petraCurrentRainPanel .pcr-place,
+#petraCurrentRainPanel .pcr-live,#petraCurrentRainPanel .pcr-screen-label,
+#petraCurrentRainPanel .pcr-unit,#petraCurrentRainPanel .pcr-rate small,
+#petraCurrentRainPanel .pcr-status small,#petraCurrentRainPanel .pcr-status strong,
+#petraCurrentRainPanel .pcr-screen-cell strong,#petraCurrentRainPanel .pcr-footer,
+#petraCurrentRainPanel .pcr-footer b,#petraCurrentRainPanel .pcr-footer a,
+#petraCurrentRainPanel .pcr-note,#petraCurrentRainPanel .pcr-refresh{color:var(--pcr-amber)!important}
+#petraCurrentRainPanel .pcr-live{background:#ff941f12!important;border-color:#ff941f88!important}
+#petraCurrentRainPanel .pcr-live i{background:var(--pcr-amber)!important;box-shadow:0 0 0 4px #ff941f24,0 0 12px #ff941fbb!important}
+#petraCurrentRainPanel .pcr-screen{background:rgba(0,0,0,.66)!important;border:1px solid #ff941f77!important;box-shadow:inset 0 0 28px #000c!important}
+#petraCurrentRainPanel .pcr-screen-cell{background:rgba(4,5,6,.48)!important;border:1px solid #ff941f55!important;box-shadow:inset 0 0 16px #0008!important}
+#petraCurrentRainPanel .pcr-screen-label{font-size:.76rem!important;font-weight:900!important;text-shadow:0 0 8px #ff941f44!important}
+#petraCurrentRainPanel .pcr-rate strong,#petraCurrentRainPanel .pcr-last15 strong{
+ font-family:'DSEG7 Classic','Digital-7','Orbitron',monospace!important;
+ font-variant-numeric:tabular-nums!important;font-weight:900!important;letter-spacing:.045em!important;
+ color:#ff9c2f!important;text-shadow:0 0 3px #ff941f,0 0 12px #ff941f99,0 0 24px #ff941f55!important;
+ line-height:1.08!important;direction:ltr!important;
+}
+#petraCurrentRainPanel .pcr-rate strong{font-size:clamp(3.8rem,13vw,6.4rem)!important}
+#petraCurrentRainPanel .pcr-last15 strong{font-size:clamp(2.2rem,8vw,3.6rem)!important}
+#petraCurrentRainPanel .pcr-screen-cell:not(.pcr-rate):not(.pcr-status) strong{
+ font-family:'DSEG7 Classic','Digital-7','Orbitron',monospace!important;
+ font-size:clamp(1.15rem,3.8vw,1.8rem)!important;letter-spacing:.025em!important;
+ color:#ff9c2f!important;text-shadow:0 0 9px #ff941f77!important;
+}
+#petraCurrentRainPanel .pcr-status .pcr-drop{filter:drop-shadow(0 0 9px #ff941f88)!important}
+#petraCurrentRainPanel .pcr-note{background:rgba(0,0,0,.43)!important;border-color:#ff941f44!important}
+#petraCurrentRainPanel .pcr-refresh{background:linear-gradient(145deg,#ffb04d,#ff941f)!important;color:#160d02!important;border-color:#ffc078!important;box-shadow:0 4px 15px #ff941f33!important}
+#petraCurrentRainPanel .pcr-footer a{text-decoration-color:#ff941f!important}
+@media(max-width:560px){
+ #petraCurrentRainPanel.pcr-panel{padding:10px!important}
+ #petraCurrentRainPanel .pcr-screen{grid-template-columns:1fr 1fr!important;grid-template-areas:"rate status" "rate last15" "kind period" "updated updated"!important;gap:6px!important;padding:6px!important}
+ #petraCurrentRainPanel .pcr-rate{min-height:190px!important}
+ #petraCurrentRainPanel .pcr-rate strong{font-size:clamp(3.15rem,14vw,4.6rem)!important}
+ #petraCurrentRainPanel .pcr-last15 strong{font-size:clamp(1.9rem,8vw,2.6rem)!important}
+ #petraCurrentRainPanel .pcr-screen-cell{min-height:82px!important}
+ #petraCurrentRainPanel .pcr-screen-label{font-size:.66rem!important}
+}
