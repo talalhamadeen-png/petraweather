@@ -33,7 +33,7 @@
   }
   return out;
  }
- function set(id,v){var e=$(id);if(!e)return;if(id==='pcrRate'||id==='pcr15'){e.innerHTML=digitalMarkup(v);e.setAttribute('aria-label',String(v));}else e.textContent=v;}
+ function set(id,v){var e=$(id);if(e)e.textContent=v;}
  function fmt(v){return Number.isFinite(v)?v.toLocaleString('ar-JO',{minimumFractionDigits:1,maximumFractionDigits:2}):'--'}
  function classify(r,code){if(Number(code)>=95)return 'عواصف رعدية';if(Number(code)>=71&&Number(code)<=86)return 'أجواء ثلجية';if(Number(code)>=51&&Number(code)<=67||Number(code)>=80&&Number(code)<=82)return r<2.5?'هطول مطري خفيف':r<10?'هطول مطري متوسط':'هطول مطري غزير';if(r>=.1)return r<2.5?'هطول خفيف':'هطول متوسط إلى غزير';if(Number(code)===0)return 'سماء صافية';if(Number(code)<=3)return 'غائم جزئياً إلى كلياً';if(Number(code)===45||Number(code)===48)return 'ضباب أو شبورة';return 'لا يوجد هطول حالياً'}
  function weatherState(code,rate,snow){if(Number(code)>=95)return 'storm';if(snow||Number(code)>=71&&Number(code)<=86)return 'snow';if(rate>=.1||Number(code)>=51&&Number(code)<=67||Number(code)>=80&&Number(code)<=82)return 'rain';if(Number(code)===45||Number(code)===48)return 'fog';if(Number(code)>=1&&Number(code)<=3)return 'cloudy';return 'clear'}
