@@ -2760,10 +2760,13 @@ document.addEventListener('DOMContentLoaded', function(){
   const hourly=$('hourlyForecast'); if(hourly){let html='';const now=new Date(c.time).getTime();let count=0;for(let i=0;i<h.time.length&&count<10;i++){if(new Date(h.time[i]).getTime()<now-30*60*1000)continue;const hourDate=new Date(h.time[i]);const hourNum=Number((h.time[i].split('T')[1]||'12:00').slice(0,2));const isDay=hourNum>=6&&hourNum<18;const dayIcon=isDay?(h.weather_code[i]===0?'☀️':icon(h.weather_code[i])):(h.weather_code[i]===0?'🌙':([1,2].includes(h.weather_code[i])?'🌙☁️':([45,48].includes(h.weather_code[i])?'🌫️':([95,96,99].includes(h.weather_code[i])?'⛈️':([71,73,75,77,85,86].includes(h.weather_code[i])?'🌨️':'🌧️')))));html+='<div class="hourly-item '+(isDay?'daytime':'nighttime')+'" data-mm="'+((h.precipitation&&h.precipitation[i])||0)+'"><div class="hourly-time">'+timeLabel(h.time[i])+'</div><div class="hourly-icon">'+dayIcon+'</div><div class="hourly-period">'+(isDay?'نهار':'ليل')+'</div><div class="hourly-temp">'+Math.round(h.temperature_2m[i])+'°</div><div class="hourly-rain">💧 '+Math.round(h.precipitation_probability[i]||0)+'%</div></div>';count++;}hourly.innerHTML=html||'<div class="hourly-item">لا تتوفر بيانات ساعية حالياً.</div>';}
   const tbody=$('dailyForecastBody');if(tbody){
    function skyClass(code){if([95,96,99].includes(code))return 'storm';if([71,73,75,77,85,86].includes(code))return 'snow';if([65,67,80,81,82,61,63,51,53,55,56,57,66].includes(code))return 'rain';if([45,48].includes(code))return 'fog';if([2,3].includes(code))return 'cloud';return 'clear';}
-   tbody.innerHTML=d.time.map((day,i)=>'<button type="button" class="petra-day-card sky-'+skyClass(d.weather_code[i])+(i===0?' selected':'')+'" data-index="'+i+'" data-date="'+day+'" data-condition="'+weatherName(d.weather_code[i])+'" data-icon="'+icon(d.weather_code[i])+'" data-max="'+Math.round(d.temperature_2m_max[i])+'" data-min="'+Math.round(d.temperature_2m_min[i])+'" data-rain="'+Math.round(d.precipitation_probability_max[i]||0)+'" data-wind="'+Math.round(d.wind_speed_10m_max[i])+'" data-direction="'+windDir(d.wind_direction_10m_dominant[i])+'"><span class="day-card-date">'+dayName(day)+' · '+dateNum(day)+'</span><span class="day-card-icon" aria-hidden="true">'+icon(d.weather_code[i])+'</span><strong class="day-card-condition">'+weatherName(d.weather_code[i])+'</strong><span class="day-card-temp"><b>'+Math.round(d.temperature_2m_max[i])+'°</b><i>/</i><span>'+Math.round(d.temperature_2m_min[i])+'°</span></span><span class="day-card-rain">💧 '+Math.round(d.precipitation_probability_max[i]||0)+'%</span></button>').join('');
-   function showDay(card){if(!card)return;tbody.querySelectorAll('.petra-day-card').forEach(function(x){x.classList.toggle('selected',x===card)});var detail=$('petraSelectedDayDetails');if(detail)detail.innerHTML='<div class="petra-detail-head"><span class="petra-detail-icon">'+card.dataset.icon+'</span><div><strong>'+card.dataset.condition+'</strong><span>'+dayName(card.dataset.date)+' · '+dateNum(card.dataset.date)+'</span></div></div><div class="petra-detail-metrics"><div><span>العظمى</span><b class="hot">'+card.dataset.max+'°</b></div><div><span>الصغرى</span><b class="cold">'+card.dataset.min+'°</b></div><div><span>احتمال الهطول</span><b>💧 '+card.dataset.rain+'%</b></div><div><span>سرعة الرياح</span><b>'+card.dataset.wind+' كم/س</b></div><div class="petra-detail-wide"><span>اتجاه الرياح</span><b>'+card.dataset.direction+'</b></div></div><p class="petra-detail-note">التفاصيل مبنية على بيانات التوقعات اليومية المتاحة لهذا اليوم.</p>';}
-   if(!tbody.dataset.bound){tbody.addEventListener('click',function(e){var card=e.target.closest('.petra-day-card');if(card)showDay(card)});tbody.dataset.bound='1';}
-   showDay(tbody.querySelector('.petra-day-card'));
+   var lows=d.temperature_2m_min.map(Number),highs=d.temperature_2m_max.map(Number),minAll=Math.min.apply(null,lows),maxAll=Math.max.apply(null,highs),span=Math.max(1,maxAll-minAll);
+   tbody.innerHTML=d.time.map(function(day,i){
+    var lo=Math.round(lows[i]),hi=Math.round(highs[i]),left=((lo-minAll)/span)*100,width=Math.max(8,((hi-lo)/span)*100);
+    return '<button type="button" class="petra-day-row sky-'+skyClass(d.weather_code[i])+(i===0?' selected':'')+'" data-index="'+i+'" data-date="'+day+'" data-condition="'+weatherName(d.weather_code[i])+'" data-icon="'+icon(d.weather_code[i])+'" data-max="'+hi+'" data-min="'+lo+'" data-rain="'+Math.round(d.precipitation_probability_max[i]||0)+'" data-wind="'+Math.round(d.wind_speed_10m_max[i]||0)+'" data-direction="'+windDir(d.wind_direction_10m_dominant[i])+'"><span class="day-row-min">'+lo+'°</span><span class="day-row-range"><i style="--range-left:'+left+'%;--range-width:'+width+'%"></i></span><span class="day-row-max">'+hi+'°</span><span class="day-row-icon">'+icon(d.weather_code[i])+'</span><span class="day-row-name">'+(i===0?'اليوم':dayName(day))+'</span></button><div class="petra-inline-day-details" data-detail-index="'+i+'" '+(i===0?'':'hidden')+'><div class="inline-detail-title"><span>'+icon(d.weather_code[i])+'</span><div><b>'+weatherName(d.weather_code[i])+'</b><small>'+dayName(day)+' · '+dateNum(day)+'</small></div></div><div class="inline-detail-grid"><div><small>العظمى</small><b>'+hi+'°</b></div><div><small>الصغرى</small><b>'+lo+'°</b></div><div><small>احتمال الهطول</small><b>💧 '+Math.round(d.precipitation_probability_max[i]||0)+'%</b></div><div><small>سرعة الرياح</small><b>'+Math.round(d.wind_speed_10m_max[i]||0)+' كم/س</b></div><div class="inline-detail-wide"><small>اتجاه الرياح</small><b>'+windDir(d.wind_direction_10m_dominant[i])+'</b></div></div></div>';
+   }).join('');
+   var oldDetail=$('petraSelectedDayDetails');if(oldDetail)oldDetail.remove();
+   if(!tbody.dataset.bound){tbody.addEventListener('click',function(e){var row=e.target.closest('.petra-day-row');if(!row)return;var idx=row.dataset.index;tbody.querySelectorAll('.petra-day-row').forEach(function(x){x.classList.toggle('selected',x===row)});tbody.querySelectorAll('.petra-inline-day-details').forEach(function(x){x.hidden=x.dataset.detailIndex!==idx;});});tbody.dataset.bound='1';}
   }
   setText('dataUpdatedAt',new Date().toLocaleString('ar-JO',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}));
   const meta=document.querySelector('.live-data-meta');if(meta){meta.classList.remove('offline');meta.setAttribute('title','تم جلب البيانات بنجاح من Open-Meteo');}try{window.dispatchEvent(new CustomEvent('petraWeatherData',{detail:data}));}catch(e){}
@@ -5438,5 +5441,56 @@ html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card:after{bor
  html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card{min-height:148px!important;padding:9px 6px!important}
  html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card .day-card-icon{font-size:1.8rem!important}
 }
+</style>
+<style id="petra-ios-weather-list-design-v7">
+#tenDayForecastPanel{background:linear-gradient(180deg,#d8edf8 0%,#e8f1e8 48%,#f4e5c7 100%)!important;color:#14283a!important;border:1px solid #cbdce1!important;border-radius:20px!important;padding:14px!important}
+#tenDayForecastPanel h2{color:#17364a!important;border-color:rgba(32,68,88,.2)!important}
+#tenDayForecastPanel .ten-day-hint{color:#405b6d!important}
+#tenDayForecastPanel #dailyForecastBody{display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;overflow:visible!important}
+#tenDayForecastPanel .petra-day-row{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:100%!important;min-height:66px!important;display:grid!important;
+ grid-template-columns:42px minmax(55px,1fr) 42px 42px minmax(68px,auto)!important;
+ align-items:center!important;gap:8px!important;padding:10px 7px!important;
+ border:0!important;border-bottom:1px solid rgba(38,75,94,.18)!important;border-radius:0!important;
+ background:transparent!important;color:#172b3b!important;box-shadow:none!important;
+ text-align:center!important;cursor:pointer!important;font-family:inherit!important;
+}
+#tenDayForecastPanel .petra-day-row:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+ opacity:0!important;transition:opacity .25s!important;pointer-events:none!important;
+}
+#tenDayForecastPanel .petra-day-row.selected:before{opacity:1!important}
+#tenDayForecastPanel .petra-day-row.sky-clear:before{background:linear-gradient(105deg,rgba(255,214,111,.35),rgba(255,255,255,.08),rgba(93,174,220,.2))!important;animation:petraListSun 7s ease-in-out infinite alternate!important}
+#tenDayForecastPanel .petra-day-row.sky-cloud:before{background:linear-gradient(110deg,rgba(190,209,220,.55),rgba(255,255,255,.08),rgba(129,157,176,.35))!important;animation:petraListCloud 12s ease-in-out infinite alternate!important}
+#tenDayForecastPanel .petra-day-row.sky-fog:before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.28) 0 7px,rgba(170,190,200,.3) 8px 15px,transparent 16px 25px)!important;animation:petraListFog 6s linear infinite!important}
+#tenDayForecastPanel .petra-day-row.sky-rain:before{background:repeating-linear-gradient(110deg,transparent 0 12px,rgba(45,131,181,.32) 13px 15px,transparent 16px 27px),linear-gradient(100deg,rgba(85,154,190,.24),rgba(255,255,255,.12))!important;animation:petraListRain .8s linear infinite!important}
+#tenDayForecastPanel .petra-day-row.sky-snow:before{background:radial-gradient(circle,rgba(255,255,255,.95) 0 2px,transparent 3px),radial-gradient(circle,rgba(125,180,210,.5) 0 2px,transparent 3px)!important;background-size:26px 31px,39px 43px!important;animation:petraListSnow 4s linear infinite!important}
+#tenDayForecastPanel .petra-day-row.sky-storm:before{background:repeating-linear-gradient(110deg,transparent 0 13px,rgba(55,110,160,.3) 14px 16px,transparent 17px 29px),linear-gradient(100deg,rgba(70,80,130,.28),rgba(255,255,255,.06))!important;animation:petraListRain .7s linear infinite!important}
+#tenDayForecastPanel .petra-day-row .day-row-min,#tenDayForecastPanel .petra-day-row .day-row-max{font-size:1.05rem!important;font-weight:850!important;color:#263b4b!important;direction:ltr!important}
+#tenDayForecastPanel .day-row-range{height:8px!important;position:relative!important;border-radius:10px!important;background:rgba(86,112,128,.28)!important;overflow:hidden!important}
+#tenDayForecastPanel .day-row-range i{position:absolute!important;left:var(--range-left)!important;width:var(--range-width)!important;top:0!important;bottom:0!important;border-radius:10px!important;background:linear-gradient(90deg,#8aa3ad,#536d7a)!important}
+#tenDayForecastPanel .petra-day-row.selected .day-row-range i{background:linear-gradient(90deg,#e5b34e,#b97920)!important}
+#tenDayForecastPanel .day-row-icon{font-size:1.55rem!important;filter:drop-shadow(0 2px 2px rgba(25,50,65,.18))!important}
+#tenDayForecastPanel .day-row-name{font-size:1rem!important;font-weight:850!important;color:#172b3b!important;text-align:right!important;white-space:nowrap!important}
+#tenDayForecastPanel .petra-inline-day-details{position:relative!important;overflow:hidden!important;padding:13px!important;margin:0!important;border-bottom:1px solid rgba(38,75,94,.18)!important;background:linear-gradient(135deg,rgba(222,241,250,.9),rgba(245,237,216,.9))!important;color:#172b3b!important;animation:petraDetailReveal .28s ease-out both!important}
+#tenDayForecastPanel .petra-inline-day-details[hidden]{display:none!important}
+#tenDayForecastPanel .inline-detail-title{display:flex!important;align-items:center!important;gap:10px!important;padding-bottom:10px!important}
+#tenDayForecastPanel .inline-detail-title>span{font-size:2rem!important}
+#tenDayForecastPanel .inline-detail-title div{display:flex!important;flex-direction:column!important;gap:2px!important}
+#tenDayForecastPanel .inline-detail-title b{font-size:1rem!important;color:#18394d!important}
+#tenDayForecastPanel .inline-detail-title small,#tenDayForecastPanel .inline-detail-grid small{font-size:.75rem!important;color:#526b7c!important}
+#tenDayForecastPanel .inline-detail-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+#tenDayForecastPanel .inline-detail-grid>div{display:flex!important;flex-direction:column!important;gap:3px!important;padding:9px!important;border:1px solid rgba(70,105,125,.15)!important;border-radius:10px!important;background:rgba(255,255,255,.55)!important}
+#tenDayForecastPanel .inline-detail-grid b{font-size:.92rem!important;color:#18394d!important}
+#tenDayForecastPanel .inline-detail-grid .inline-detail-wide{grid-column:1/-1!important;flex-direction:row!important;justify-content:space-between!important}
+@keyframes petraListSun{from{background-position:0 0;filter:brightness(.98)}to{background-position:80px 0;filter:brightness(1.08)}}
+@keyframes petraListCloud{from{background-position:0 0}to{background-position:100px 0}}
+@keyframes petraListFog{from{background-position:0 0}to{background-position:0 70px}}
+@keyframes petraListRain{from{background-position:0 -45px,0 0}to{background-position:0 45px,0 0}}
+@keyframes petraListSnow{from{background-position:0 -31px,15px -43px}to{background-position:0 0,15px 0}}
+@keyframes petraDetailReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){#tenDayForecastPanel .petra-day-row{grid-template-columns:36px minmax(38px,1fr) 36px 35px minmax(62px,auto)!important;gap:5px!important;padding:9px 3px!important}#tenDayForecastPanel .day-row-name{font-size:.9rem!important}#tenDayForecastPanel .petra-day-row .day-row-min,#tenDayForecastPanel .petra-day-row .day-row-max{font-size:.95rem!important}}
+@media(prefers-reduced-motion:reduce){#tenDayForecastPanel .petra-day-row:before,#tenDayForecastPanel .petra-inline-day-details{animation:none!important}}
 </style>
 </body></html>
