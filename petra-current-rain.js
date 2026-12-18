@@ -48,7 +48,7 @@
    var snow=Number(c.snowfall)>0,type=snow?'ثلوج':Number(c.showers)>0?'زخات مطر':Number(c.rain)>0?'مطر':'لا يوجد نوع هطول نشط';
    var code=Number(c.weather_code)||0,state=weatherState(code,rate,snow);set('pcrRate',fmt(rate));set('pcr15',fmt(amount));set('pcrType',type);set('pcrCondition',classify(rate,code));set('pcrDetail',rate>=.1?'النموذج يشير إلى هطول في الفترة المرجعية':'لا يشير النموذج إلى هطول خلال الفترة المرجعية');set('pcrInterval',Math.round(interval/60)+' دقيقة');set('pcrUpdated',updated);set('pcrPlace',name);set('pcrStation',name);
    set('pcrNote','تقدير نموذجي من Open-Meteo للفترة السابقة ('+Math.round(interval/60)+' دقيقة)، وليس قياساً أرضياً مباشراً. في الأردن قد تكون بيانات 15 دقيقة مستوفاة من بيانات النموذج الساعية. لا تُدمج مع السجل اليدوي أو آخر 24 ساعة أو المجموع الموسمي.');
-   var p=$('petraCurrentRainPanel');if(p){p.dataset.state=state;var icon=p.querySelector('.pcr-drop');if(icon)icon.textContent=state==='storm'?'⛈️':state==='snow'?'❄️':state==='rain'?'🌧️':state==='fog'?'🌫️':state==='cloudy'?'☁️':'☀️';}
+   var p=$('petraCurrentRainPanel');if(p){p.dataset.state=state;p.dataset.intensity=rate<0.1?'none':rate<2.5?'light':rate<10?'moderate':'heavy';var icon=p.querySelector('.pcr-drop');if(icon)icon.textContent=state==='storm'?'⛈️':state==='snow'?'❄️':state==='rain'?'🌧️':state==='fog'?'🌫️':state==='cloudy'?'☁️':'☀️';}
   }catch(e){var panel=$('petraCurrentRainPanel');if(panel)panel.dataset.state='offline';set('pcrCondition','البيانات غير متاحة حالياً');set('pcrDetail','تعذّر الاتصال بمصدر البيانات');set('pcrNote','تعذّر تحديث بيانات الهطول اللحظية؛ ستُعاد المحاولة تلقائياً. لم تُضف أي قيمة إلى سجلات الأمطار.')}
   finally{busy=false;if(b)b.disabled=false}
  }
