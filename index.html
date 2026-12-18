@@ -2389,6 +2389,70 @@ html body footer{background:transparent!important;color:#71808c!important;border
  #tenDayForecastPanel .petra-day-card:before,#tenDayForecastPanel .petra-day-card:after,#tenDayForecastPanel .day-card-icon{animation:none!important}
 }
 </style>
+<style id="petra-ten-day-match-hourly-style-v5">
+/* Match the 10-day cards to the hourly forecast card language */
+#tenDayForecastPanel .petra-days-grid{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ gap:8px!important;overflow:visible!important;
+}
+#tenDayForecastPanel .petra-day-card{
+ min-width:0!important;min-height:154px!important;aspect-ratio:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;
+ gap:6px!important;padding:9px 6px!important;border-radius:14px!important;
+ border:1px solid rgba(197,224,239,.2)!important;
+ background:linear-gradient(180deg,#0f1f3d,#0a1630)!important;
+ color:#f4f8fb!important;box-shadow:0 4px 12px rgba(7,24,42,.14)!important;
+ text-align:center!important;transition:transform .2s,border-color .2s,box-shadow .2s!important;
+}
+#tenDayForecastPanel .petra-day-card.sky-clear{background:linear-gradient(180deg,#1d5fae,#123a72)!important}
+#tenDayForecastPanel .petra-day-card.sky-cloud{background:linear-gradient(180deg,#425d73,#1b344d)!important}
+#tenDayForecastPanel .petra-day-card.sky-fog{background:linear-gradient(180deg,#647b8a,#344958)!important}
+#tenDayForecastPanel .petra-day-card.sky-rain{background:linear-gradient(180deg,#315e7a,#122e49)!important}
+#tenDayForecastPanel .petra-day-card.sky-snow{background:linear-gradient(180deg,#557f99,#203e59)!important}
+#tenDayForecastPanel .petra-day-card.sky-storm{background:linear-gradient(180deg,#454d78,#171d3b)!important}
+#tenDayForecastPanel .petra-day-card.selected{
+ outline:2px solid #f2a43a!important;outline-offset:1px!important;
+ border-color:#f2a43a!important;transform:translateY(-2px)!important;
+ box-shadow:0 0 0 3px rgba(242,164,58,.15),0 7px 16px rgba(7,24,42,.2)!important;
+}
+#tenDayForecastPanel .day-card-date{
+ color:#fff!important;font-size:.72rem!important;font-weight:800!important;line-height:1.3!important;
+}
+#tenDayForecastPanel .day-card-icon{
+ font-size:1.65rem!important;line-height:1.35!important;
+ filter:drop-shadow(0 3px 5px rgba(0,0,0,.24))!important;
+ transform:none!important;animation:petraDayIconFloat 3.2s ease-in-out infinite!important;
+}
+#tenDayForecastPanel .day-card-condition{
+ color:#edf5fa!important;font-size:.76rem!important;font-weight:850!important;line-height:1.3!important;
+}
+#tenDayForecastPanel .day-card-temp{display:flex!important;align-items:baseline!important;gap:5px!important;direction:ltr!important}
+#tenDayForecastPanel .day-card-temp b{font-size:1rem!important;color:#fff!important;font-weight:950!important}
+#tenDayForecastPanel .day-card-temp i{color:#9fb6c5!important;font-style:normal!important}
+#tenDayForecastPanel .day-card-temp span{font-size:.88rem!important;color:#d5e5ef!important;font-weight:850!important}
+#tenDayForecastPanel .day-card-rain{
+ font-size:.66rem!important;font-weight:800!important;color:#bdeaff!important;
+ background:rgba(92,186,226,.18)!important;border:0!important;padding:3px 7px!important;border-radius:7px!important;
+}
+#tenDayForecastPanel .petra-day-card:before,#tenDayForecastPanel .petra-day-card:after{
+ border-radius:inherit!important;z-index:0!important;opacity:.65!important;
+}
+#tenDayForecastPanel .petra-day-card>*{z-index:2!important}
+#tenDayForecastPanel .petra-day-details{
+ border-radius:15px!important;background:linear-gradient(145deg,#f4f8fb,#eaf1f5)!important;
+ border:1px solid #dce6ec!important;color:#183447!important;
+}
+@media(max-width:900px){
+ #tenDayForecastPanel .petra-days-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
+ #tenDayForecastPanel .petra-day-card{min-height:142px!important;padding:8px 4px!important}
+}
+@media(max-width:560px){
+ #tenDayForecastPanel .petra-days-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #tenDayForecastPanel .petra-day-card{min-height:148px!important;padding:9px 6px!important}
+ #tenDayForecastPanel .day-card-date{font-size:.72rem!important}
+ #tenDayForecastPanel .day-card-icon{font-size:1.8rem!important}
+}
+</style>
 </head>
 <body>
 <header id="mainHeader">
