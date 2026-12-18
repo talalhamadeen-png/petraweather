@@ -21,7 +21,8 @@
  }
  function set(id,v){var e=$(id);if(e)e.textContent=v}
  function fmt(v){return Number.isFinite(v)?v.toLocaleString('ar-JO',{minimumFractionDigits:1,maximumFractionDigits:2}):'--'}
- function classify(r){return r<0.1?'لا يوجد هطول في آخر فترة نموذجية':r<2.5?'هطول خفيف':r<10?'هطول متوسط':r<50?'هطول غزير':'هطول غزير جداً'}
+ function classify(r,code){if(Number(code)>=95)return 'عواصف رعدية';if(Number(code)>=71&&Number(code)<=86)return 'أجواء ثلجية';if(Number(code)>=51&&Number(code)<=67||Number(code)>=80&&Number(code)<=82)return r<2.5?'هطول مطري خفيف':r<10?'هطول مطري متوسط':'هطول مطري غزير';if(r>=.1)return r<2.5?'هطول خفيف':'هطول متوسط إلى غزير';if(Number(code)===0)return 'سماء صافية';if(Number(code)<=3)return 'غائم جزئياً إلى كلياً';if(Number(code)===45||Number(code)===48)return 'ضباب أو شبورة';return 'لا يوجد هطول حالياً'}
+ function weatherState(code,rate,snow){if(Number(code)>=95)return 'storm';if(snow||Number(code)>=71&&Number(code)<=86)return 'snow';if(rate>=.1||Number(code)>=51&&Number(code)<=67||Number(code)>=80&&Number(code)<=82)return 'rain';if(Number(code)===45||Number(code)===48)return 'fog';if(Number(code)>=1&&Number(code)<=3)return 'cloudy';return 'clear'}
  async function load(){
   if(busy)return;busy=true;var b=$('pcrRefresh');if(b)b.disabled=true;
   try{
@@ -31,10 +32,10 @@
    if(!Number.isFinite(amount)){var a=(d.minutely_15&&d.minutely_15.precipitation)||[];amount=a.length?Number(a[a.length-1]):0}
    amount=Math.max(0,amount);var rate=amount*3600/interval,t=Date.parse(c.time||''),updated=Number.isFinite(t)?new Date(t).toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit'}):'غير محدد';
    var snow=Number(c.snowfall)>0,type=snow?'ثلوج':Number(c.showers)>0?'زخات مطر':Number(c.rain)>0?'مطر':'لا يوجد نوع هطول نشط';
-   set('pcrRate',fmt(rate));set('pcr15',fmt(amount)+' ملم');set('pcrType',type);set('pcrCondition',classify(rate));set('pcrDetail',rate>=.1?'النموذج يشير إلى هطول في الفترة المرجعية':'لا يشير النموذج إلى هطول خلال الفترة المرجعية');set('pcrInterval',Math.round(interval/60)+' دقيقة');set('pcrUpdated',updated);set('pcrPlace',name);set('pcrStation',name);
+   var code=Number(c.weather_code)||0,state=weatherState(code,rate,snow);set('pcrRate',fmt(rate));set('pcr15',fmt(amount));set('pcrType',type);set('pcrCondition',classify(rate,code));set('pcrDetail',rate>=.1?'النموذج يشير إلى هطول في الفترة المرجعية':'لا يشير النموذج إلى هطول خلال الفترة المرجعية');set('pcrInterval',Math.round(interval/60)+' دقيقة');set('pcrUpdated',updated);set('pcrPlace',name);set('pcrStation',name);
    set('pcrNote','تقدير نموذجي من Open-Meteo للفترة السابقة ('+Math.round(interval/60)+' دقيقة)، وليس قياساً أرضياً مباشراً. في الأردن قد تكون بيانات 15 دقيقة مستوفاة من بيانات النموذج الساعية. لا تُدمج مع السجل اليدوي أو آخر 24 ساعة أو المجموع الموسمي.');
-   var p=$('petraCurrentRainPanel');if(p)p.dataset.state=rate>=.1?'rain':'dry';
-  }catch(e){set('pcrCondition','البيانات غير متاحة حالياً');set('pcrDetail','تعذّر الاتصال بمصدر البيانات');set('pcrNote','تعذّر تحديث بيانات الهطول اللحظية؛ ستُعاد المحاولة تلقائياً. لم تُضف أي قيمة إلى سجلات الأمطار.')}
+   var p=$('petraCurrentRainPanel');if(p){p.dataset.state=state;var icon=p.querySelector('.pcr-drop');if(icon)icon.textContent=state==='storm'?'⛈️':state==='snow'?'❄️':state==='rain'?'🌧️':state==='fog'?'🌫️':state==='cloudy'?'☁️':'☀️';}
+  }catch(e){var panel=$('petraCurrentRainPanel');if(panel)panel.dataset.state='offline';set('pcrCondition','البيانات غير متاحة حالياً');set('pcrDetail','تعذّر الاتصال بمصدر البيانات');set('pcrNote','تعذّر تحديث بيانات الهطول اللحظية؛ ستُعاد المحاولة تلقائياً. لم تُضف أي قيمة إلى سجلات الأمطار.')}
   finally{busy=false;if(b)b.disabled=false}
  }
  function changed(e){var x=e&&e.detail;if(x&&Number.isFinite(Number(x.lat))&&Number.isFinite(Number(x.lon))){lat=Number(x.lat);lon=Number(x.lon);name=x.name||'الموقع المختار';load()}}
