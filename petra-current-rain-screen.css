@@ -195,3 +195,47 @@
 #petraCurrentRainPanel .pcr-note{background:rgba(255,255,255,.48)!important;border-color:rgba(0,0,0,.14)!important}
 #petraCurrentRainPanel .pcr-refresh{background:rgba(255,255,255,.78)!important;color:#111!important;border:1px solid rgba(0,0,0,.28)!important;box-shadow:0 3px 12px rgba(0,0,0,.08)!important}
 #petraCurrentRainPanel .pcr-footer a{text-decoration-color:#111!important}
+
+
+/* Current rainfall panel — visual match to the seasonal rainfall dashboard */
+html:root body #petraCurrentRainPanel.pcr-panel{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ padding:clamp(14px,3vw,26px)!important;box-sizing:border-box!important;
+ border:1px solid #c8dce7!important;border-top:5px solid #0e7490!important;border-radius:26px!important;
+ background:linear-gradient(145deg,#f9fdff 0%,#edf6fb 48%,#e5f1f7 100%)!important;
+ box-shadow:0 18px 48px rgba(16,55,80,.13),inset 0 1px 0 #fff!important;color:#102f43!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html:root body #petraCurrentRainPanel:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:url("logo-petra-weather.png");background-repeat:no-repeat;background-position:center 57%;background-size:min(68%,390px) auto;opacity:.055;filter:grayscale(1);mix-blend-mode:multiply}
+html:root body #petraCurrentRainPanel:after{content:"PETRA WEATHER TEAM";position:absolute;z-index:-1;right:18px;bottom:10px;color:rgba(13,77,105,.10);font-size:clamp(1.15rem,4vw,2rem);font-weight:900;letter-spacing:2px;pointer-events:none}
+html:root body #petraCurrentRainPanel>*{position:relative;z-index:1;min-width:0}
+html:root body #petraCurrentRainPanel .pcr-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;margin:0 0 18px!important;padding:0 0 16px!important;border-bottom:1px solid #cbdde7!important}
+html:root body #petraCurrentRainPanel .pcr-title-wrap{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+html:root body #petraCurrentRainPanel .pcr-icon{display:grid!important;place-items:center!important;flex:0 0 54px!important;width:54px!important;height:54px!important;border-radius:17px!important;background:linear-gradient(145deg,#0e7490,#164e63)!important;color:#fff!important;font-size:1.8rem!important;box-shadow:0 8px 18px rgba(14,116,144,.22)!important}
+html:root body #petraCurrentRainPanel .pcr-kicker{margin:0 0 4px!important;color:#0e7490!important;font-size:.68rem!important;font-weight:900!important;letter-spacing:1.3px!important;line-height:1.5!important}
+html:root body #petraCurrentRainPanel h2{margin:0!important;padding:0!important;border:0!important;color:#102f43!important;font-size:clamp(1.35rem,4.6vw,2rem)!important;font-weight:900!important;line-height:1.4!important}
+html:root body #petraCurrentRainPanel .pcr-place{margin:4px 0 0!important;color:#567184!important;font-size:.9rem!important;font-weight:700!important}
+html:root body #petraCurrentRainPanel .pcr-live{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:8px 12px!important;border-radius:999px!important;color:#12664d!important;background:#e7f7ef!important;border:1px solid #a8dfc4!important;font-size:.8rem!important;font-weight:900!important;white-space:nowrap!important}
+html:root body #petraCurrentRainPanel .pcr-live i{width:9px!important;height:9px!important;border-radius:50%!important;background:#19a66a!important;box-shadow:0 0 0 4px rgba(25,166,106,.13)!important}
+html:root body #petraCurrentRainPanel .pcr-screen{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(130px,.7fr)!important;grid-template-areas:"rate status" "last15 kind" "period updated"!important;gap:10px!important;margin:0 0 15px!important;padding:clamp(16px,3.5vw,24px)!important;border-radius:23px!important;color:#fff!important;background:radial-gradient(circle at 8% 10%,rgba(76,201,240,.22),transparent 38%),linear-gradient(125deg,#0a334b 0%,#0d526a 54%,#137b91 100%)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 14px 30px rgba(10,64,88,.2),inset 0 1px 0 rgba(255,255,255,.16)!important}
+html:root body #petraCurrentRainPanel .pcr-screen-cell{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;min-width:0!important;min-height:92px!important;padding:14px!important;border:1px solid rgba(255,255,255,.23)!important;border-radius:17px!important;background:rgba(255,255,255,.10)!important;box-shadow:none!important;text-align:right!important}
+html:root body #petraCurrentRainPanel .pcr-rate{grid-area:rate!important;min-height:190px!important;border-radius:19px!important;background:rgba(255,255,255,.13)!important}
+html:root body #petraCurrentRainPanel .pcr-status{grid-area:status!important;align-items:center!important;text-align:center!important}
+html:root body #petraCurrentRainPanel .pcr-last15{grid-area:last15!important}
+html:root body #petraCurrentRainPanel .pcr-kind{grid-area:kind!important}
+html:root body #petraCurrentRainPanel .pcr-period{grid-area:period!important}
+html:root body #petraCurrentRainPanel .pcr-updated{grid-area:updated!important}
+html:root body #petraCurrentRainPanel .pcr-screen-label{color:#c5f2ff!important;font-size:.85rem!important;font-weight:800!important}
+html:root body #petraCurrentRainPanel .pcr-rate strong{color:#fff!important;font-family:inherit!important;font-size:clamp(3.2rem,10vw,5.2rem)!important;font-weight:950!important;line-height:1.08!important;letter-spacing:-1.5px!important;font-variant-numeric:tabular-nums!important;text-shadow:none!important}
+html:root body #petraCurrentRainPanel .pcr-last15 strong{color:#fff!important;font-family:inherit!important;font-size:clamp(1.8rem,5vw,2.5rem)!important;font-weight:950!important;line-height:1.1!important;font-variant-numeric:tabular-nums!important;text-shadow:none!important}
+html:root body #petraCurrentRainPanel .pcr-unit{color:#ffcf8b!important;font-size:1rem!important;font-weight:900!important}
+html:root body #petraCurrentRainPanel .pcr-rate small,html:root body #petraCurrentRainPanel .pcr-status small{color:#d9f3fa!important;font-size:.75rem!important;font-weight:700!important;line-height:1.6!important}
+html:root body #petraCurrentRainPanel .pcr-status .pcr-drop{font-size:2.7rem!important;filter:none!important}
+html:root body #petraCurrentRainPanel .pcr-status strong{color:#fff!important;font-size:1rem!important;font-weight:950!important}
+html:root body #petraCurrentRainPanel .pcr-screen-cell:not(.pcr-rate):not(.pcr-status) strong{color:#fff!important;font-family:inherit!important;font-size:clamp(1.1rem,3vw,1.5rem)!important;font-weight:950!important;font-variant-numeric:tabular-nums!important;text-shadow:none!important}
+html:root body #petraCurrentRainPanel .pcr-footer{display:flex!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px!important;margin-top:12px!important;color:#567184!important;font-size:.76rem!important;font-weight:700!important}
+html:root body #petraCurrentRainPanel .pcr-footer b{color:#102f43!important}
+html:root body #petraCurrentRainPanel .pcr-footer a{color:#0e7490!important;font-weight:900!important}
+html:root body #petraCurrentRainPanel .pcr-note{margin:10px 0 0!important;padding:10px 12px!important;border:1px solid #cbdde7!important;border-radius:13px!important;background:rgba(255,255,255,.75)!important;color:#567184!important;font-size:.74rem!important;line-height:1.7!important}
+html:root body #petraCurrentRainPanel .pcr-refresh{display:block!important;margin:12px auto 0!important;padding:10px 18px!important;border:1px solid #0e7490!important;border-radius:12px!important;background:linear-gradient(145deg,#0e7490,#164e63)!important;color:#fff!important;font:inherit!important;font-size:.82rem!important;font-weight:900!important;cursor:pointer!important;box-shadow:0 6px 16px rgba(14,116,144,.18)!important}
+@media(max-width:600px){html:root body #petraCurrentRainPanel.pcr-panel{padding:14px!important;border-radius:22px!important}html:root body #petraCurrentRainPanel .pcr-screen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"rate status" "last15 kind" "period updated"!important;gap:7px!important;padding:11px!important}html:root body #petraCurrentRainPanel .pcr-rate{min-height:160px!important}html:root body #petraCurrentRainPanel .pcr-screen-cell{min-height:86px!important;padding:10px!important}html:root body #petraCurrentRainPanel .pcr-rate strong{font-size:clamp(2.5rem,11vw,3.8rem)!important}html:root body #petraCurrentRainPanel .pcr-status .pcr-drop{font-size:2rem!important}html:root body #petraCurrentRainPanel .pcr-screen-label{font-size:.72rem!important}}
