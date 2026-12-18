@@ -3657,12 +3657,12 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
    const stale=now-upd>90*60*1000;
    const sourceLimited=Array.isArray(data.debug?.errors)&&data.debug.errors.length>0&&!(Array.isArray(data.debug?.pages)&&data.debug.pages.some(x=>x.bytes>0));
    const items=(Array.isArray(data.items)?data.items:[]).map(item=>({...item,_time:parseTime(item)}))
-    .filter(item=>Number.isFinite(item._time)&&item._time<=now+5*60*1000&&now-item._time<8*60*60*1000)
+    .filter(item=>Number.isFinite(item._time)&&item._time<=now+5*60*1000&&now-item._time<72*60*60*1000)
     .sort((a,b)=>b._time-a._time);
    if(!items.length){
-    itemsEl.innerHTML='<p class="psd-alert-item">'+(sourceLimited?'تعذّر الوصول المباشر إلى موقع الأمن العام في آخر محاولة، ولم تصل نتائج موثوقة كافية من القنوات البديلة. لا يمكن اعتبار ذلك تأكيداً بأن جميع الطرق سالكة أو خالية من الإغلاقات. تحقق من تطبيق أمن 911 أو اتصل بالطوارئ 911 عند الحاجة.':'لم تُرصد إعلانات رسمية مرتبطة بالطقس أو حالة الطرق خلال آخر 8 ساعات. تحقق من المصدر الرسمي قبل السفر.')+'</p>';
+    itemsEl.innerHTML='<p class="psd-alert-item">'+(sourceLimited?'تعذّر الوصول المباشر إلى موقع الأمن العام في آخر محاولة، ولم تصل نتائج موثوقة كافية من القنوات البديلة. لا يمكن اعتبار ذلك تأكيداً بأن جميع الطرق سالكة أو خالية من الإغلاقات. تحقق من تطبيق أمن 911 أو اتصل بالطوارئ 911 عند الحاجة.':'لم تُرصد إعلانات رسمية مرتبطة بالطقس أو حالة الطرق خلال آخر 72 ساعة. هذا لا يُعد تأكيداً بأن الطرق سالكة؛ تحقق من المصدر الرسمي قبل السفر.')+'</p>';
     statusEl.classList.toggle('offline',stale||sourceLimited);
-    statusEl.textContent=sourceLimited?'تغطية محدودة: تعذّر الاتصال المباشر بالمصدر الرسمي.':'تم فحص البيانات · لا توجد تنبيهات منشورة خلال آخر 8 ساعات.';
+    statusEl.textContent=sourceLimited?'تغطية محدودة: تعذّر الاتصال المباشر بالمصدر الرسمي.':'تم فحص البيانات · لا توجد إعلانات رسمية خلال آخر 72 ساعة.';
     if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':'clear');
     return;
    }
@@ -3674,8 +3674,8 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
    }).join('');
    const stamp=new Date(upd).toLocaleString('ar-JO',{timeZone:'Asia/Amman'});
    statusEl.classList.toggle('offline',stale||sourceLimited);
-   statusEl.textContent=(sourceLimited?'تغطية جزئية: تعذّر الوصول المباشر إلى موقع الأمن العام · ':stale?'تنبيه: التحديث الآلي متأخر · ':'بيانات محدثة · ')+'آخر تحديث آلي: '+stamp+' · عرض آخر 8 ساعات';
-   if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':'active');
+   statusEl.textContent=(sourceLimited?'تغطية جزئية: تعذّر الوصول المباشر إلى موقع الأمن العام · ':stale?'تنبيه: التحديث الآلي متأخر · ':'بيانات محدثة · ')+'آخر تحديث آلي: '+stamp+' · عرض آخر 72 ساعة';
+   if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':(items.some(x=>now-x._time<=8*60*60*1000)?'active':'clear'));
   }catch(e){
    statusEl.classList.add('offline');
    statusEl.textContent='تعذّر جلب آخر بيانات الأمن العام تلقائياً. آخر الأخبار المعروضة قد لا تكون مكتملة؛ تحقق من المصدر الرسمي.';
@@ -5773,4 +5773,30 @@ html body .alert-card .title,html body .alert-card .distance,html body .alert-ca
 @media(prefers-reduced-motion:reduce){html body #tenDayForecastPanel .petra-day-entry,html body #psdPublicSafetyAlerts .psd-new-alert{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="petra-app-shell.css?v=70" id="petra-unified-design-v7">
+<style id="petra-forecast-psd-repair-v71">
+/* Repair forecast cards: explicit grid sizing and readable content on every viewport. */
+#tenDayForecastPanel #dailyForecastBody.petra-days-list-v8{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ align-items:start!important;gap:10px!important;width:100%!important;min-width:0!important;
+ overflow:visible!important;
+}
+#tenDayForecastPanel .petra-day-entry{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;overflow:hidden!important}
+#tenDayForecastPanel .petra-day-row{
+ display:grid!important;grid-template-columns:minmax(28px,.7fr) minmax(22px,1fr) minmax(28px,.7fr) 32px minmax(54px,1.2fr)!important;
+ align-items:center!important;gap:5px!important;width:100%!important;min-width:0!important;
+ border:0!important;background:transparent!important;color:#fff!important;cursor:pointer!important;
+}
+#tenDayForecastPanel .petra-day-expanded{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#tenDayForecastPanel .petra-day-expanded[hidden]{display:none!important}
+#tenDayForecastPanel .petra-day-expanded .inline-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#tenDayForecastPanel .petra-day-expanded .inline-detail-grid>div{min-width:0!important;overflow-wrap:anywhere!important}
+#tenDayForecastPanel .petra-day-row :is(span,b,strong){min-width:0!important;overflow-wrap:anywhere!important}
+#tenDayForecastPanel .day-row-range{position:relative!important;min-width:12px!important;overflow:hidden!important}
+#tenDayForecastPanel .day-row-range i{display:block!important;width:var(--range-width,50%)!important;margin-inline-start:var(--range-left,0%)!important}
+#tenDayForecastPanel .petra-forecast-error{grid-column:1/-1!important;padding:14px!important;border:1px solid #f59e0b!important;border-radius:12px!important;background:#fff7ed!important;color:#7c2d12!important;font-weight:800!important}
+#psdPublicSafetyAlerts .psd-alert-window-note{display:block!important;margin-top:8px!important;font-size:.75rem!important;opacity:.9!important}
+@media(max-width:760px){#tenDayForecastPanel #dailyForecastBody.petra-days-list-v8{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}}
+@media(min-width:761px) and (max-width:1099px){#tenDayForecastPanel #dailyForecastBody.petra-days-list-v8{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+</style>
+
 </body></html>
