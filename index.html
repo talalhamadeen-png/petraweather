@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="6.1.0">
+<meta name="site-version" content="6.2.0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -3657,10 +3657,10 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
    const stale=now-upd>90*60*1000;
    const sourceLimited=Array.isArray(data.debug?.errors)&&data.debug.errors.length>0&&!(Array.isArray(data.debug?.pages)&&data.debug.pages.some(x=>x.bytes>0));
    const items=(Array.isArray(data.items)?data.items:[]).map(item=>({...item,_time:parseTime(item)}))
-    .filter(item=>Number.isFinite(item._time)&&item._time<=now+5*60*1000&&now-item._time<=72*60*60*1000)
+    .filter(item=>Number.isFinite(item._time)&&item._time<=now+5*60*1000&&now-item._time<8*60*60*1000)
     .sort((a,b)=>b._time-a._time);
    if(!items.length){
-    itemsEl.innerHTML='<p class="psd-alert-item">'+(sourceLimited?'تعذّر الوصول المباشر إلى موقع الأمن العام في آخر محاولة، ولم تصل نتائج موثوقة كافية من القنوات البديلة. لا يمكن اعتبار ذلك تأكيداً بأن جميع الطرق سالكة أو خالية من الإغلاقات. تحقق من تطبيق أمن 911 أو اتصل بالطوارئ 911 عند الحاجة.':'لم تُرصد إعلانات رسمية حديثة مرتبطة بالطقس أو حالة الطرق خلال آخر 72 ساعة. تحقق من المصدر الرسمي قبل السفر.')+'</p>';
+    itemsEl.innerHTML='<p class="psd-alert-item">'+(sourceLimited?'تعذّر الوصول المباشر إلى موقع الأمن العام في آخر محاولة، ولم تصل نتائج موثوقة كافية من القنوات البديلة. لا يمكن اعتبار ذلك تأكيداً بأن جميع الطرق سالكة أو خالية من الإغلاقات. تحقق من تطبيق أمن 911 أو اتصل بالطوارئ 911 عند الحاجة.':'لم تُرصد إعلانات رسمية مرتبطة بالطقس أو حالة الطرق خلال آخر 8 ساعات. تحقق من المصدر الرسمي قبل السفر.')+'</p>';
     statusEl.classList.toggle('offline',stale||sourceLimited);
     statusEl.textContent=sourceLimited?'تغطية محدودة: تعذّر الاتصال المباشر بالمصدر الرسمي.':'تم فحص البيانات · لا توجد تنبيهات منشورة خلال آخر 72 ساعة.';
     if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':'clear');
@@ -3670,11 +3670,11 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
     const txt=(item.title||'')+' '+(item.summary||''),tags=[];
     TAGS.forEach(x=>{if(txt.includes(x[0])&&!tags.includes(x[1]))tags.push(x[1])});
     const url=/^https:\/\//i.test(item.url||'')?item.url:'https://www.psd.gov.jo/ar-jo/';
-    return '<article class="psd-alert-item psd-c'+(index===0?' psd-latest-alert':'')+'"><div class="psd-c-top"><span class="psd-c-time">'+timeLabel(item._time)+'</span><a class="psd-c-more" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">المصدر والتفاصيل ↗</a></div><h3>'+esc(item.title)+'</h3>'+(item.summary?'<p>'+esc(item.summary)+'</p>':'')+(tags.length?'<div class="psd-c-tags">'+tags.slice(0,5).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+'<div class="psd-c-source">المصدر: '+esc(item.source||'مديرية الأمن العام / وكالة الأنباء الأردنية')+'</div></article>';
+    const isNew=now-item._time<=60*60*1000;return '<article class="psd-alert-item psd-c'+(index===0?' psd-latest-alert':'')+(isNew?' psd-new-alert':'')+'"><div class="psd-c-top">'+(isNew?'<span class="psd-new-badge">تنبيه جديد</span>':'')+'<span class="psd-c-time">'+timeLabel(item._time)+'</span><a class="psd-c-more" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">المصدر والتفاصيل ↗</a></div><h3>'+esc(item.title)+'</h3>'+(item.summary?'<p>'+esc(item.summary)+'</p>':'')+(tags.length?'<div class="psd-c-tags">'+tags.slice(0,5).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+'<div class="psd-c-source">المصدر: '+esc(item.source||'مديرية الأمن العام / وكالة الأنباء الأردنية')+'</div></article>';
    }).join('');
    const stamp=new Date(upd).toLocaleString('ar-JO',{timeZone:'Asia/Amman'});
    statusEl.classList.toggle('offline',stale||sourceLimited);
-   statusEl.textContent=(sourceLimited?'تغطية جزئية: تعذّر الوصول المباشر إلى موقع الأمن العام · ':stale?'تنبيه: التحديث الآلي متأخر · ':'بيانات محدثة · ')+'آخر تحديث آلي: '+stamp+' · عرض آخر 72 ساعة';
+   statusEl.textContent=(sourceLimited?'تغطية جزئية: تعذّر الوصول المباشر إلى موقع الأمن العام · ':stale?'تنبيه: التحديث الآلي متأخر · ':'بيانات محدثة · ')+'آخر تحديث آلي: '+stamp+' · عرض آخر 8 ساعات';
    if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':'active');
   }catch(e){
    statusEl.classList.add('offline');
@@ -5659,5 +5659,38 @@ html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card:after{bor
 @media(prefers-reduced-motion:reduce){
  #tenDayForecastPanel .petra-day-expanded:before,#tenDayForecastPanel .petra-day-expanded:after,#tenDayForecastPanel .petra-day-expanded .inline-detail-title>span{animation:none!important}
 }
+</style>
+<style id="petra-unified-design-system-v10">
+:root{--petra-orange:#FF941F;--petra-ink:#101820;--petra-sky:#38BDF8;--petra-glass:rgba(238,245,250,.10);--petra-silver:rgba(220,230,238,.22);--petra-white:#fff;--petra-radius:18px;--petra-shadow:0 10px 28px rgba(2,12,22,.18),inset 0 1px 0 rgba(255,255,255,.16)}
+html,body{font-family:'Tajawal',sans-serif!important}
+body{padding:8px!important;line-height:1.58!important}
+.container{gap:12px!important;padding:12px!important}
+.panel,.weather-now-box,.early-warning-box,.social-footer-box{border-radius:var(--petra-radius)!important;padding:13px!important;margin-bottom:10px!important;box-shadow:var(--petra-shadow)!important;border:1px solid var(--petra-silver)!important}
+.panel h2,.early-warning-box h2{color:var(--petra-orange)!important;font-weight:900!important;padding-bottom:7px!important;margin-bottom:10px!important;border-bottom:1px solid rgba(255,148,31,.38)!important}
+button,.btn,.direct-link-btn{font-family:'Tajawal',sans-serif!important;font-weight:800!important}
+.weather-now-box{border-right:4px solid var(--petra-sky)!important}
+.w-item,.hourly-item,.alert-card,.psd-alert-item,.cap-warning-item{border-radius:14px!important;box-shadow:0 7px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.psd-alert-panel,#officialCapWarning{position:relative!important;overflow:hidden!important;border-radius:20px!important;padding:14px!important;box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18)!important}
+.psd-alert-panel:after,#officialCapWarning:after{content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 38%,rgba(255,255,255,.04))!important}
+.psd-alert-panel>* ,#officialCapWarning>*{position:relative!important;z-index:1!important}
+#psdPublicSafetyAlerts.warning-state-red,#officialCapWarning.warning-state-red{background:linear-gradient(145deg,#e33442 0%,#a70e25 54%,#650c1c 100%)!important;border:2px solid #ff6675!important;border-top:5px solid #ffb5bd!important;box-shadow:0 0 0 1px rgba(255,60,80,.3),0 12px 32px rgba(185,20,45,.3),inset 0 1px 0 #ffffff55!important}
+#psdPublicSafetyAlerts.warning-state-green,#officialCapWarning.warning-state-green{background:linear-gradient(145deg,#168653,#075b42)!important;border:2px solid #56d69a!important;box-shadow:0 10px 26px rgba(10,130,80,.18),inset 0 1px 0 #ffffff44!important}
+#psdPublicSafetyAlerts.warning-state-unknown,#officialCapWarning.warning-state-unknown{background:linear-gradient(145deg,#f6a13a,#bd650e)!important;border:2px solid #ffd08a!important;box-shadow:0 10px 26px rgba(210,120,20,.2),inset 0 1px 0 #ffffff55!important}
+#psdPublicSafetyAlerts.warning-state-red h2,#psdPublicSafetyAlerts.warning-state-red p,#psdPublicSafetyAlerts.warning-state-red span,#psdPublicSafetyAlerts.warning-state-red div,#psdPublicSafetyAlerts.warning-state-red h3,#officialCapWarning.warning-state-red h2,#officialCapWarning.warning-state-red p,#officialCapWarning.warning-state-red span,#officialCapWarning.warning-state-red div,#officialCapWarning.warning-state-red strong,#psdPublicSafetyAlerts.warning-state-green h2,#psdPublicSafetyAlerts.warning-state-green p,#psdPublicSafetyAlerts.warning-state-green span,#psdPublicSafetyAlerts.warning-state-green div,#officialCapWarning.warning-state-green h2,#officialCapWarning.warning-state-green p,#officialCapWarning.warning-state-green span,#officialCapWarning.warning-state-green div,#psdPublicSafetyAlerts.warning-state-unknown h2,#psdPublicSafetyAlerts.warning-state-unknown p,#psdPublicSafetyAlerts.warning-state-unknown span,#psdPublicSafetyAlerts.warning-state-unknown div,#officialCapWarning.warning-state-unknown h2,#officialCapWarning.warning-state-unknown p,#officialCapWarning.warning-state-unknown span,#officialCapWarning.warning-state-unknown div{color:#fff!important}
+.psd-alert-item{position:relative!important;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(10,24,40,.28))!important;border:1px solid rgba(255,255,255,.3)!important;border-right:5px solid var(--petra-orange)!important;padding:13px!important;backdrop-filter:blur(12px)!important}
+.psd-alert-item h3{font-size:.98rem!important;font-weight:900!important;line-height:1.65!important;color:#fff!important}
+.psd-alert-item p,.psd-alert-meta,.psd-c-source{color:#f2f6fa!important}
+.psd-alert-item.psd-latest-alert{border-right-color:#ffbd55!important;box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.14)!important}
+.psd-alert-item.psd-new-alert{border:2px solid #ff5367!important;border-right:6px solid #ff253f!important;animation:petraNewAlertPulse 1.5s ease-in-out infinite!important}
+.psd-new-badge{display:inline-flex!important;align-items:center!important;background:#fff!important;color:#b5122b!important;border:1px solid #ffb4bd!important;border-radius:999px!important;padding:4px 9px!important;font-size:.7rem!important;font-weight:950!important;box-shadow:0 0 14px #ff667766!important}
+.psd-alert-status{border-radius:12px!important;padding:10px 12px!important;background:rgba(255,255,255,.13)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important}
+.psd-alert-status.offline{background:rgba(40,12,20,.32)!important;color:#fff!important}
+.psd-alert-links a{border-radius:11px!important;background:rgba(8,25,42,.35)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important}
+.alert-card.alert-active{animation:petraNewAlertPulse 1.5s ease-in-out infinite!important;border:2px solid #ff5267!important}
+.alert-card.alert-expected{background:linear-gradient(145deg,#ffb34d,#d87512)!important;color:#101820!important;border:1px solid #ffd08a!important}
+.alert-card.alert-clear{background:linear-gradient(145deg,#168653,#075b42)!important;color:#fff!important;border:1px solid #56d69a!important}
+@keyframes petraNewAlertPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,35,63,0),0 8px 20px rgba(100,0,15,.18)}50%{box-shadow:0 0 0 5px rgba(255,35,63,.2),0 0 24px rgba(255,35,63,.34)}}
+@media(max-width:700px){body{padding:4px!important}.container{padding:8px!important;gap:9px!important}.panel,.weather-now-box,.early-warning-box,.social-footer-box{padding:10px!important;margin-bottom:8px!important}.panel h2,.early-warning-box h2{font-size:1rem!important;margin-bottom:8px!important}.bulletin-warning-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}.alerts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){.psd-alert-item.psd-new-alert,.alert-card.alert-active{animation:none!important}}
 </style>
 </body></html>
