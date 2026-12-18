@@ -3674,7 +3674,7 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
    }).join('');
    const stamp=new Date(upd).toLocaleString('ar-JO',{timeZone:'Asia/Amman'});
    statusEl.classList.toggle('offline',stale||sourceLimited);
-   statusEl.textContent=(sourceLimited?'تغطية جزئية: تعذّر الوصول المباشر إلى موقع الأمن العام · ':stale?'تنبيه: التحديث الآلي متأخر · ':'بيانات محدثة · ')+'آخر تحديث آلي: '+stamp+' · عرض آخر 72 ساعة';
+   statusEl.textContent=(sourceLimited?'تعذّر الوصول إلى المصادر الرسمية والبديلة · ':stale?'تنبيه: التحديث الآلي متأخر · ':(data.debug?.pages||[]).some(x=>x.fetched===true&&Number(x.items)>0)?'تم جلب الأخبار من خدمة الفهرسة الإخبارية للمصادر الرسمية · ':'بيانات محدثة · ')+'آخر تحديث آلي: '+stamp+' · عرض آخر 72 ساعة';
    if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':(items.some(x=>now-x._time<=8*60*60*1000)?'active':'clear'));
   }catch(e){
    statusEl.classList.add('offline');
