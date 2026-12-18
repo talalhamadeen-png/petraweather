@@ -2329,10 +2329,8 @@ html body footer{background:transparent!important;color:#71808c!important;border
 </p>
 </section>
 <section class="panel" id="petraRainRadarPanel" aria-labelledby="petraRainRadarTitle">
-<div class="rain-radar-head"><div><h2 id="petraRainRadarTitle">🌧️ رادار الأمطار</h2><p class="rain-radar-sub">خريطة رادار الأمطار المباشرة من Vexil Medical</p></div><span class="rain-radar-tag">رادار مباشر</span></div>
-<div class="rain-radar-controls" role="group" aria-label="التحكم برادار الأمطار"><button type="button" id="petraRainRadarReload">↻ إعادة تحميل</button><button type="button" id="petraRainRadarExpand" aria-expanded="false">⛶ تكبير الخريطة</button><a href="https://weather.vexilmedical.com/radar" target="_blank" rel="noopener noreferrer">فتح الرادار في نافذة جديدة ↗</a></div>
-<div class="rain-radar-frame-wrap" id="petraRainRadarFrameWrap"><iframe id="petraRainRadarFrame" src="https://weather.vexilmedical.com/radar" title="رادار الأمطار المباشر" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<p class="rain-radar-note" role="status">يعرض الرادار من الموقع الخارجي. إذا لم يظهر داخل الإطار بسبب قيود الموقع المستضيف، استخدم زر فتح الرادار.</p>
+<div class="rain-radar-head"><div><h2 id="petraRainRadarTitle">🌧️ رادار الأمطار</h2></div><span class="rain-radar-tag">مباشر</span></div>
+<div class="rain-radar-frame-wrap" id="petraRainRadarFrameWrap"><iframe id="petraRainRadarFrame" src="https://weather.vexilmedical.com/radar" title="رادار الأمطار – لواء البترا" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 </section>
 <script src="open-rain-forecast.js?v=1" defer></script>
 </main>
@@ -2354,16 +2352,7 @@ html body footer{background:transparent!important;color:#71808c!important;border
 @media(max-width:600px){#petraRainRadarPanel .rain-radar-controls{display:grid;grid-template-columns:1fr 1fr}#petraRainRadarPanel .rain-radar-controls a{grid-column:1/-1}#petraRainRadarPanel .rain-radar-frame-wrap{height:65vh;min-height:360px}}
 html[data-theme=dark] #petraRainRadarPanel .rain-radar-tag{background:#164e63;color:#cffafe}
 </style>
-<script id="petra-rain-radar-panel-controller">
-(function(){
- var panel=document.getElementById('petraRainRadarPanel');if(!panel||panel.dataset.ready==='1')return;panel.dataset.ready='1';
- var frame=document.getElementById('petraRainRadarFrame'),reload=document.getElementById('petraRainRadarReload'),expand=document.getElementById('petraRainRadarExpand');
- if(reload)reload.addEventListener('click',function(){frame.src='about:blank';setTimeout(function(){frame.src='https://weather.vexilmedical.com/radar'},80);});
- function setExpanded(on){panel.classList.toggle('is-expanded',on);expand.setAttribute('aria-expanded',String(on));expand.textContent=on?'✕ إغلاق التكبير':'⛶ تكبير الخريطة';document.body.style.overflow=on?'hidden':'';}
- if(expand)expand.addEventListener('click',function(){setExpanded(!panel.classList.contains('is-expanded'));});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('is-expanded'))setExpanded(false);});
-})();
-</script>
+
 <section class="panel gfs-live-panel" id="gfsLivePanel">
 <div class="gfs-live-card gfs-dashboard">
   <div class="gfs-dashboard-head">
