@@ -2,7 +2,7 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta name="site-version" content="7.0.0">
+<meta name="site-version" content="7.1.0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f28c28">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -3655,7 +3655,7 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
    const data=await response.json(),now=Date.now(),upd=data.updatedAt?Date.parse(data.updatedAt):NaN;
    if(data.ok===false||!Number.isFinite(upd))throw new Error('بيانات المصدر غير صالحة');
    const stale=now-upd>90*60*1000;
-   const sourceLimited=Array.isArray(data.debug?.errors)&&data.debug.errors.length>0&&!(Array.isArray(data.debug?.pages)&&data.debug.pages.some(x=>x.bytes>0));
+   const sourceLimited=Array.isArray(data.debug?.errors)&&data.debug.errors.length>0&&!(Array.isArray(data.debug?.pages)&&data.debug.pages.some(x=>x.bytes>0||(x.fetched===true&&Number(x.items)>0)));
    const items=(Array.isArray(data.items)?data.items:[]).map(item=>({...item,_time:parseTime(item)}))
     .filter(item=>Number.isFinite(item._time)&&item._time<=now+5*60*1000&&now-item._time<72*60*60*1000)
     .sort((a,b)=>b._time-a._time);
@@ -5772,7 +5772,7 @@ html body .alert-card .title,html body .alert-card .distance,html body .alert-ca
 }
 @media(prefers-reduced-motion:reduce){html body #tenDayForecastPanel .petra-day-entry,html body #psdPublicSafetyAlerts .psd-new-alert{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="petra-app-shell.css?v=70" id="petra-unified-design-v7">
+<link rel="stylesheet" href="petra-app-shell.css?v=71" id="petra-unified-design-v7">
 <style id="petra-forecast-psd-repair-v71">
 /* Repair forecast cards: explicit grid sizing and readable content on every viewport. */
 #tenDayForecastPanel #dailyForecastBody.petra-days-list-v8{
