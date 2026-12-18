@@ -27,7 +27,7 @@ function parseDate(txt){
  else{m=t.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:[ T,]+(\d{1,2}):(\d{2}))?/);if(!m)return null;d=+m[1];mo=+m[2];y=+m[3];if(m[4]){h=+m[4];mi=+m[5];hasTime=true}}
  if(mo<1||mo>12||d<1||d>31||y<2020)return null;
  const iso=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')+'T'+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':00+03:00';
- if(hasTime){const period=t.match(/(?:\\s|^)(م|ص|PM|AM)\\s*$/i);if(period){const pm=/^(م|PM)$/i.test(period[1]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0;}}
+ if(hasTime){const period=t.match(/(?:\s|^)(م|ص|PM|AM)\s*$/i);if(period){const pm=/^(م|PM)$/i.test(period[1]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0;}}
  const finalIso=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')+'T'+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':00+03:00';
  const ms=Date.parse(finalIso);
  return Number.isFinite(ms)?{ms,hasTime,label:new Date(ms).toLocaleString('ar-JO',{timeZone:'Asia/Amman',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}:null;
