@@ -5395,4 +5395,48 @@ html body #psdPublicSafetyAlerts.warning-state-red .psd-alert-status{
 }
 </style>
 
+<style id="petra-ten-day-hourly-final-override-v6">
+/* Final override placed after all site styles so it wins over older themes */
+html:root body #tenDayForecastPanel #dailyForecastBody.petra-days-grid{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;
+ width:100%!important;overflow:visible!important;
+}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:space-between!important;gap:6px!important;
+ min-width:0!important;min-height:150px!important;aspect-ratio:auto!important;
+ padding:9px 6px!important;border-radius:14px!important;
+ background:linear-gradient(180deg,#0f1f3d,#0a1630)!important;
+ border:1px solid rgba(197,224,239,.2)!important;color:#f4f8fb!important;
+ box-shadow:0 4px 12px rgba(7,24,42,.14)!important;text-align:center!important;
+}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card.sky-clear{background:linear-gradient(180deg,#1d5fae,#123a72)!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card.sky-cloud{background:linear-gradient(180deg,#425d73,#1b344d)!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card.sky-fog{background:linear-gradient(180deg,#647b8a,#344958)!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card.sky-rain{background:linear-gradient(180deg,#315e7a,#122e49)!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card.sky-snow{background:linear-gradient(180deg,#557f99,#203e59)!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card.sky-storm{background:linear-gradient(180deg,#454d78,#171d3b)!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card .day-card-date,
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card .day-card-condition{color:#fff!important;font-weight:850!important;text-shadow:none!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card .day-card-icon{font-size:1.65rem!important;line-height:1.35!important;filter:drop-shadow(0 3px 5px rgba(0,0,0,.24))!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card .day-card-temp{display:flex!important;align-items:baseline!important;gap:5px!important;direction:ltr!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card .day-card-temp b{font-size:1rem!important;color:#fff!important;font-weight:950!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card .day-card-temp i{color:#9fb6c5!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card .day-card-temp span{font-size:.88rem!important;color:#d5e5ef!important;font-weight:850!important}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card .day-card-rain{
+ font-size:.66rem!important;font-weight:800!important;color:#bdeaff!important;
+ background:rgba(92,186,226,.18)!important;border:0!important;padding:3px 7px!important;border-radius:7px!important;
+}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card.selected{
+ outline:2px solid #f2a43a!important;outline-offset:1px!important;transform:translateY(-2px)!important;
+ box-shadow:0 0 0 3px rgba(242,164,58,.15),0 7px 16px rgba(7,24,42,.2)!important;
+}
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card:before,
+html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card:after{border-radius:inherit!important}
+@media(max-width:560px){
+ html:root body #tenDayForecastPanel #dailyForecastBody.petra-days-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card{min-height:148px!important;padding:9px 6px!important}
+ html:root body #tenDayForecastPanel #dailyForecastBody .petra-day-card .day-card-icon{font-size:1.8rem!important}
+}
+</style>
 </body></html>
