@@ -8,9 +8,10 @@ const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const outPath=path.join(root,'data','psd-alerts.json');
 const statePath=path.join(root,'data','psd-state.json');
 const PAGES=(process.env.PSD_URLS||[
- 'https://www.psd.gov.jo/ar-jo/المحتوى/أرشيف-الأخبار/',
+ 'https://psd.gov.jo/ar-jo/',
  'https://www.psd.gov.jo/ar-jo/',
- 'https://org.petra.gov.jo/Include/ListNews.jsp?lang=ar&name=local_news'
+ 'https://org.petra.gov.jo/Include/ListNews.jsp?lang=ar&name=local_news',
+ 'https://petra.gov.jo/ar/news/'
 ].join('|')).split('|');
 
 const KEYWORDS=/(الطقس|حالة جوية|أحوال جوية|الأحوال الجوية|منخفض جوي|كتلة هوائية|ثلوج|ثلج|صقيع|أمطار|مطر|سيول|سيل|ضباب|غبار|أتربة|رياح|عاصفة|رعدية|انزلاق|تحذير|تحذيرات|الحيطة والحذر|الطرق|الطريق|طريق|إغلاق|اغلاق|فتح الطريق|حركة السير|الحركة المرورية|تحويلات|الدوريات الخارجية|إدارة السير|الصحراوي|المتجمد|انعدام الرؤية|تدني الرؤية)/i;
@@ -26,7 +27,9 @@ function parseDate(txt){
  else{m=t.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:[ T,]+(\d{1,2}):(\d{2}))?/);if(!m)return null;d=+m[1];mo=+m[2];y=+m[3];if(m[4]){h=+m[4];mi=+m[5];hasTime=true}}
  if(mo<1||mo>12||d<1||d>31||y<2020)return null;
  const iso=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')+'T'+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':00+03:00';
- const ms=Date.parse(iso);
+ if(hasTime){const period=t.match(/(?:\\s|^)(م|ص|PM|AM)\\s*$/i);if(period){const pm=/^(م|PM)$/i.test(period[1]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0;}}
+ const finalIso=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')+'T'+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':00+03:00';
+ const ms=Date.parse(finalIso);
  return Number.isFinite(ms)?{ms,hasTime,label:new Date(ms).toLocaleString('ar-JO',{timeZone:'Asia/Amman',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}:null;
 }
 async function get(url){
@@ -57,7 +60,9 @@ const GN_QUERIES=[
  '"مديرية الأمن العام" (أمطار OR سيول OR ثلوج OR ضباب OR الطرق)',
  'site:petra.gov.jo "الأمن العام" (الطقس OR الطرق OR سيول)',
  'site:psd.gov.jo/ar-jo "الأمن العام" (طقس OR أمطار OR سيول OR ثلوج OR ضباب OR صقيع)',
- '"مديرية الأمن العام" الأردن (حالة الطرق OR إغلاقات الطرق OR تحويلات مرورية)'
+ '"مديرية الأمن العام" الأردن (حالة الطرق OR إغلاقات الطرق OR تحويلات مرورية)',
+ 'site:psd.gov.jo "الأمن العام" (أمطار OR سيول OR ضباب OR ثلوج OR الطرق)',
+ 'site:org.petra.gov.jo/Include/InnerPage.jsp "مديرية الأمن العام" (الأحوال الجوية OR أمطار OR سيول OR الطرق)'
 ];
 const GN_DOMAINS=['psd.gov.jo','petra.gov.jo','org.petra.gov.jo','pt1.petra.gov.jo'];
 const tagx=(x,n)=>{const m=x.match(new RegExp('<'+n+'\\b[^>]*>([\\s\\S]*?)</'+n+'>','i'));return m?decode(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')):''};
