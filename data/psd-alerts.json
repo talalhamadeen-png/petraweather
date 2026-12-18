@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T13:37:54.875Z",
+ "updatedAt": "2026-12-18T13:40:10.276Z",
  "ok": true,
  "source": "مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية",
  "windowHours": 72,
@@ -11,14 +11,6 @@
    "source": "وكالة الانباء الاردنية",
    "date": "١٨‏/١٢‏/٢٠٢٦، ٠٦:٣٩",
    "publishedAt": "2026-12-18T03:39:17.000Z"
-  },
-  {
-   "title": "مديرية الأمن العام تدعو إلى أخذ الحيطة والحذر خلال الأحوال الجوية",
-   "url": "https://news.google.com/rss/articles/CBMioARBVV95cUxQQjFFOUdWUVQxbUY1RC1LajAtSnRsTW1zYXZMUjJNSlJ2bTQyWEdPUVRDLW5aTEhKVkZndHR1TmpSaEd0LUQwUldGbkM5WjFiRmhzeU1sS3lia29PMDFtcVp2eC1MajN3OVdJUk1SRTZUQ3hhM1p5WkFBVlhkX2NBNzhoNl9RVlBLVy1RWXVILWlZampUeFl2cjdZN3RIekZzblFkOEhRT1M0cDdqc1FUOUxXSDBfQThOOUFSUUFGU0p5ZnBIU0ljcjJ0VEV3dXFHQXNkWFZOZ0lFa1UzTnFEeS1GcklpRHNqZXptUEdHaVhfQklNWDkxR2dnSmFUNXE0QkFVdklEZW9XRzdTV2VVUGtIS1ZnajZ3ZDZkRS12UUFfSWh2TFkxVFpZTmRnWnJTLUUwbi1Sc1pMMW1xc1hGOUJMWHJ4dE5EcUgtb1plaUJEZjJoSjA2ckJ4TXcta1hTY3lranZTbDNIdlpZUmVxMzVIZGp4YXNxaGhJVEQwM00tbHpnWGZnOWVEd3l4VlRmazNfNG9qYWxaamlBU2dGSFc2M2VmZ3ZmS2ppQ3d0UWVUSk5fcHpjRVBCcmN0ekRPQ0Y1RHpHeHl1RlVQdlN2UkxqSHdGZGtnVzU0QzBIYk5PUkN2WnlBbXVNR3dYS1VDUlYtSVlsOEw0a0tuU0JxaEhwR2xmS3lJbXFKX00zUElMdk1JdnJYU1BMXzJhQnJH?oc=5",
-   "summary": "",
-   "source": "وكالة الانباء الاردنية",
-   "date": "١٨‏/١٢‏/٢٠٢٦، ٠٣:٥٧",
-   "publishedAt": "2026-12-18T00:57:52.000Z"
   },
   {
    "title": "مديرية الأمن العام تحذّر من المنخفض الجوي وتشكل الضباب وتدعو إلى الالتزام بالإرشادات الوقائية",
@@ -60,7 +52,7 @@
    {
     "url": "Google News RSS: site:psd.gov.jo/ar-jo \"الأمن العام\" (طقس OR أمطار OR سيول OR ثلوج OR ضباب OR صقيع)",
     "fetched": true,
-    "items": 18
+    "items": 17
    },
    {
     "url": "Google News RSS: \"مديرية الأمن العام\" الأردن (حالة الطرق OR إغلاقات الطرق OR تحويلات مرورية)",
@@ -68,8 +60,8 @@
     "items": 0
    }
   ],
-  "anchors": 43,
-  "matched": 31,
+  "anchors": 42,
+  "matched": 30,
   "errors": [
    "fetch failed",
    "fetch failed",
