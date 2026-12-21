@@ -29,7 +29,7 @@ async function send(item){
     contents:{en:body,ar:body},
     url:/^https:\/\//i.test(item.url||'')?item.url:SITE,
     web_push_topic:'psd-'+key.slice(0,32),
-    ttl:6*60*60,
+    ttl:4*60*60,
     data:{type:'official-psd-alert',item_key:key,source:item.source||'Public Security Directorate'}
   };
   const response=await fetch('https://api.onesignal.com/notifications',{
@@ -58,7 +58,7 @@ async function main(){
     console.log('Initialized PSD push state without sending historical PSD alerts:',items.length);
   }else{
     const seen=new Set(Array.isArray(state.seen)?state.seen:[]);
-    const fresh=items.filter(x=>!seen.has(keyOf(x))&&Date.now()-Date.parse(x.publishedAt)<=7*86400000);
+    const fresh=items.filter(x=>!seen.has(keyOf(x))&&Date.now()-Date.parse(x.publishedAt)<=4*60*60*1000);
     if(fresh.length&&(!APP_ID||!API_KEY))throw new Error('Missing ONESIGNAL_APP_ID or ONESIGNAL_REST_API_KEY repository secrets.');
     for(const item of fresh){
       const key=keyOf(item);
