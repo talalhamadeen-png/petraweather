@@ -110,7 +110,7 @@ async function main(){
   debug.matched++;
   const old=state.seen[it.url];
   const published=it.date?.ms||old||0;
-  if(!published||published>now+5*60e3||now-published>72*36e5)continue;
+  if(!published||published>now+5*60e3||now-published>4*36e5)continue;
   state.seen[it.url]=published;
   const summary='';
   items.push({title,url:it.url,summary,source:it.source||'مديرية الأمن العام',date:it.date?.label||new Date(published).toLocaleString('ar-JO',{timeZone:'Asia/Amman'}),publishedAt:new Date(published).toISOString()});
@@ -121,9 +121,9 @@ async function main(){
  let previous=null;
  try{previous=JSON.parse(fs.readFileSync(outPath,'utf8'))}catch{}
  const previousFresh=Array.isArray(previous?.items)&&previous.items.length>0&&
-   previous.items.some(x=>Number.isFinite(Date.parse(x.publishedAt))&&now-Date.parse(x.publishedAt)<=72*36e5);
+   previous.items.some(x=>Number.isFinite(Date.parse(x.publishedAt))&&now-Date.parse(x.publishedAt)<=4*36e5);
  if(items.length===0&&previousFresh){
-   const retained=previous.items.filter(x=>Number.isFinite(Date.parse(x.publishedAt))&&now-Date.parse(x.publishedAt)<=72*36e5);
+   const retained=previous.items.filter(x=>Number.isFinite(Date.parse(x.publishedAt))&&now-Date.parse(x.publishedAt)<=4*36e5);
    if(retained.length){
      console.warn('Empty refresh result; preserving last known-good PSD alerts.');
      items.push(...retained);
@@ -132,7 +132,7 @@ async function main(){
  }
  const successfulSources=debug.pages.filter(p=>p.bytes||p.fetched===true).length;
  if(!successfulSources){console.error('All official/news sources failed; preserving last good JSON.');process.exit(1)}
- const out={updatedAt:new Date().toISOString(),ok:true,source:'مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية',windowHours:72,items:items.slice(0,20),debug};
+ const out={updatedAt:new Date().toISOString(),ok:true,source:'مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية',windowHours:4,items:items.slice(0,20),debug};
  fs.mkdirSync(path.dirname(outPath),{recursive:true});
  fs.writeFileSync(outPath,JSON.stringify(out,null,1));
  fs.writeFileSync(statePath,JSON.stringify(state));
