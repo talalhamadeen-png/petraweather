@@ -3663,7 +3663,7 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
    if(!items.length){
     itemsEl.innerHTML='<p class="psd-alert-item">'+(sourceLimited?'تعذّر الوصول المباشر إلى موقع الأمن العام في آخر محاولة، ولم تصل نتائج موثوقة كافية من القنوات البديلة. لا يمكن اعتبار ذلك تأكيداً بأن جميع الطرق سالكة أو خالية من الإغلاقات. تحقق من تطبيق أمن 911 أو اتصل بالطوارئ 911 عند الحاجة.':'لم تُرصد إعلانات رسمية مرتبطة بالطقس أو حالة الطرق خلال آخر 4 ساعات. هذا لا يُعد تأكيداً بأن الطرق سالكة؛ تحقق من المصدر الرسمي قبل السفر.')+'</p>';
     statusEl.classList.toggle('offline',stale||sourceLimited);
-    statusEl.textContent=sourceLimited?'تغطية محدودة: تعذّر الاتصال المباشر بالمصدر الرسمي.':'تم فحص البيانات · لا توجد إعلانات رسمية خلال آخر 72 ساعة.';
+    statusEl.textContent=sourceLimited?'تغطية محدودة: تعذّر الاتصال المباشر بالمصدر الرسمي.':'تم فحص البيانات · لا توجد إعلانات رسمية خلال آخر 4 ساعات.';
     if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':'clear');
     return;
    }
