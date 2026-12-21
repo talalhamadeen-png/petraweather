@@ -3658,10 +3658,10 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
    const stale=now-upd>90*60*1000;
    const sourceLimited=Array.isArray(data.debug?.errors)&&data.debug.errors.length>0&&!(Array.isArray(data.debug?.pages)&&data.debug.pages.some(x=>x.bytes>0||(x.fetched===true&&Number(x.items)>0)));
    const items=(Array.isArray(data.items)?data.items:[]).map(item=>({...item,_time:parseTime(item)}))
-    .filter(item=>Number.isFinite(item._time)&&item._time<=now+5*60*1000&&now-item._time<72*60*60*1000)
+    .filter(item=>Number.isFinite(item._time)&&item._time<=now+5*60*1000&&now-item._time<4*60*60*1000)
     .sort((a,b)=>b._time-a._time);
    if(!items.length){
-    itemsEl.innerHTML='<p class="psd-alert-item">'+(sourceLimited?'تعذّر الوصول المباشر إلى موقع الأمن العام في آخر محاولة، ولم تصل نتائج موثوقة كافية من القنوات البديلة. لا يمكن اعتبار ذلك تأكيداً بأن جميع الطرق سالكة أو خالية من الإغلاقات. تحقق من تطبيق أمن 911 أو اتصل بالطوارئ 911 عند الحاجة.':'لم تُرصد إعلانات رسمية مرتبطة بالطقس أو حالة الطرق خلال آخر 72 ساعة. هذا لا يُعد تأكيداً بأن الطرق سالكة؛ تحقق من المصدر الرسمي قبل السفر.')+'</p>';
+    itemsEl.innerHTML='<p class="psd-alert-item">'+(sourceLimited?'تعذّر الوصول المباشر إلى موقع الأمن العام في آخر محاولة، ولم تصل نتائج موثوقة كافية من القنوات البديلة. لا يمكن اعتبار ذلك تأكيداً بأن جميع الطرق سالكة أو خالية من الإغلاقات. تحقق من تطبيق أمن 911 أو اتصل بالطوارئ 911 عند الحاجة.':'لم تُرصد إعلانات رسمية مرتبطة بالطقس أو حالة الطرق خلال آخر 4 ساعات. هذا لا يُعد تأكيداً بأن الطرق سالكة؛ تحقق من المصدر الرسمي قبل السفر.')+'</p>';
     statusEl.classList.toggle('offline',stale||sourceLimited);
     statusEl.textContent=sourceLimited?'تغطية محدودة: تعذّر الاتصال المباشر بالمصدر الرسمي.':'تم فحص البيانات · لا توجد إعلانات رسمية خلال آخر 72 ساعة.';
     if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':'clear');
@@ -3675,8 +3675,8 @@ html body #psdPublicSafetyAlerts .psd-alert-links a{padding:4px 8px!important;fo
    }).join('');
    const stamp=new Date(upd).toLocaleString('ar-JO',{timeZone:'Asia/Amman'});
    statusEl.classList.toggle('offline',stale||sourceLimited);
-   statusEl.textContent=(sourceLimited?'تعذّر الوصول إلى المصادر الرسمية والبديلة · ':stale?'تنبيه: التحديث الآلي متأخر · ':(data.debug?.pages||[]).some(x=>x.fetched===true&&Number(x.items)>0)?'تم جلب الأخبار من خدمة الفهرسة الإخبارية للمصادر الرسمية · ':'بيانات محدثة · ')+'آخر تحديث آلي: '+stamp+' · عرض آخر 72 ساعة';
-   if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':(items.some(x=>now-x._time<=8*60*60*1000)?'active':'clear'));
+   statusEl.textContent=(sourceLimited?'تعذّر الوصول إلى المصادر الرسمية والبديلة · ':stale?'تنبيه: التحديث الآلي متأخر · ':(data.debug?.pages||[]).some(x=>x.fetched===true&&Number(x.items)>0)?'تم جلب الأخبار من خدمة الفهرسة الإخبارية للمصادر الرسمية · ':'بيانات محدثة · ')+'آخر تحديث آلي: '+stamp+' · عرض آخر 4 ساعات';
+   if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('psd',(stale||sourceLimited)?'error':(items.some(x=>now-x._time<4*60*60*1000)?'active':'clear'));
   }catch(e){
    statusEl.classList.add('offline');
    statusEl.textContent='تعذّر جلب آخر بيانات الأمن العام تلقائياً. آخر الأخبار المعروضة قد لا تكون مكتملة؛ تحقق من المصدر الرسمي.';
@@ -5828,3 +5828,12 @@ html body .alert-card .title,html body .alert-card .distance,html body .alert-ca
 
 <script src="ten-day-forecast.js?v=1.0.0"></script>
 </body></html>
+
+<style id="petra-psd-alert-lifecycle-v1">
+/* Only fresh official items (filtered to four hours by the loader) may receive latest-alert emphasis. */
+#psdPublicSafetyAlerts .psd-alert-item.psd-latest-alert{animation:none!important;background:linear-gradient(145deg,#7f1d1d,#991b1b)!important;border:1px solid #ef4444!important;border-right:5px solid #b91c1c!important;color:#fff!important}
+#psdPublicSafetyAlerts .psd-alert-item.psd-latest-alert::after{display:none!important;content:none!important}
+#psdPublicSafetyAlerts .psd-alert-item.psd-latest-alert *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#psdPublicSafetyAlerts.warning-state-green .psd-alert-status{background:rgba(22,101,52,.14)!important;color:inherit!important}
+@media(prefers-reduced-motion:reduce){#psdPublicSafetyAlerts .psd-alert-item.psd-latest-alert{animation:none!important}}
+</style>
