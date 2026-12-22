@@ -66,6 +66,21 @@
    var kind=weatherKind(code),mm=Number(d.precipitation_sum[i])||0,rainLevel=mm>=4?'heavy':mm>=1?'mod':'light';
    return '<button type="button" class="petra-10day-card'+(i===selected?' is-selected':'')+'" data-kind="'+kind+'"'+(kind==='rain'?' data-rain="'+rainLevel+'"':'')+' data-day="'+i+'" aria-pressed="'+(i===selected?'true':'false')+'"><span class="p10-date">'+(i===0?'اليوم':i===1?'غداً':day(t))+'</span><span class="p10-day-date">'+date(t)+'</span><span class="p10-icon">'+icon(code)+'</span><span class="p10-condition">'+(names[code]||'متغير')+'</span><span class="p10-temps"><b class="p10-high">'+hi+'°</b><b class="p10-low">'+lo+'°</b></span><span class="p10-rain">💧 '+rain+'%</span></button>';
   }).join('');
+  /* Force a three-column grid directly on the live renderer to defeat stale/competing CSS. */
+  list.style.setProperty('display','grid','important');
+  list.style.setProperty('grid-template-columns','repeat(3,minmax(0,1fr))','important');
+  list.style.setProperty('grid-auto-flow','row','important');
+  list.style.setProperty('gap','12px','important');
+  list.style.setProperty('width','100%','important');
+  list.style.setProperty('overflow','visible','important');
+  list.style.setProperty('min-width','0','important');
+  list.querySelectorAll('.petra-10day-card').forEach(function(card){
+   card.style.setProperty('width','100%','important');
+   card.style.setProperty('min-width','0','important');
+   card.style.setProperty('max-width','none','important');
+   card.style.setProperty('min-height','190px','important');
+   card.style.setProperty('flex','initial','important');
+  });
   showDetails();
   if(hint)hint.textContent='توقعات محدثة لعشرة أيام متتالية · اختر يوماً لعرض تفاصيله.';
  }
