@@ -2454,6 +2454,46 @@ html body footer{background:transparent!important;color:#71808c!important;border
 }
 </style>
 <link rel="stylesheet" href="petra-app-shell.css?v=73" id="petra-unified-design">
+
+<style id="petra-force-ten-day-three-columns-final">
+/* FINAL layout override: ten-day cards must be a 3-column grid on every viewport */
+html body #tenDayForecastPanel #dailyForecastBody,
+html body #tenDayForecastPanel #dailyForecastBody.petra-days-grid,
+html body #tenDayForecastPanel #dailyForecastBody.petra-days-grid-repaired{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ gap:12px!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ overflow:visible!important;
+ padding:6px 2px 12px!important;
+}
+html body #tenDayForecastPanel #dailyForecastBody>.petra-10day-card{
+ display:flex!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ min-height:175px!important;
+ flex:none!important;
+ margin:0!important;
+}
+@media(max-width:600px){
+ html body #tenDayForecastPanel #dailyForecastBody,
+ html body #tenDayForecastPanel #dailyForecastBody.petra-days-grid,
+ html body #tenDayForecastPanel #dailyForecastBody.petra-days-grid-repaired{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;
+ }
+ html body #tenDayForecastPanel #dailyForecastBody>.petra-10day-card{
+  min-height:160px!important;
+  padding:9px 4px!important;
+ }
+}
+</style>
+
 </head>
 <body>
 <header id="mainHeader">
