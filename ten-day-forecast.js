@@ -5,6 +5,25 @@
  'use strict';
  if(window.__petraTenDayRepairLoaded)return;
  window.__petraTenDayRepairLoaded=true;
+
+ /* Runtime-enforced horizontal forecast strip: injected after the real renderer starts. */
+ var stripStyle=document.createElement('style');
+ stripStyle.id='petra-ten-day-runtime-strip-v7';
+ stripStyle.textContent=`
+ #tenDayForecastPanel #dailyForecastBody.petra-days-grid-repaired{display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 2px 11px!important;scroll-snap-type:x mandatory!important;overscroll-behavior-inline:contain!important}
+ #tenDayForecastPanel #dailyForecastBody.petra-days-grid-repaired>.petra-10day-card{box-sizing:border-box!important;display:flex!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;min-height:158px!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;padding:9px 6px!important;margin:0!important;border:1px solid rgba(180,215,237,.35)!important;border-radius:14px!important;background:linear-gradient(180deg,#17406f,#0e2a52)!important;color:#f4f8fb!important;box-shadow:0 4px 12px rgba(7,24,42,.18)!important;text-align:center!important;scroll-snap-align:start!important;font-family:inherit!important}
+ #tenDayForecastPanel #dailyForecastBody.petra-days-grid-repaired>.petra-10day-card.is-selected{border:2px solid #ff941f!important;background:linear-gradient(180deg,#263f59,#102943)!important;box-shadow:0 0 0 2px rgba(255,148,31,.15),0 5px 14px rgba(0,0,0,.2)!important}
+ #tenDayForecastPanel .petra-10day-card .p10-date{color:#fff!important;font-size:.84rem!important;font-weight:900!important}
+ #tenDayForecastPanel .petra-10day-card .p10-day-date{color:#c8d8e8!important;font-size:.68rem!important;font-weight:700!important}
+ #tenDayForecastPanel .petra-10day-card .p10-icon{font-size:1.9rem!important;line-height:1.35!important}
+ #tenDayForecastPanel .petra-10day-card .p10-condition{color:#e5eef8!important;font-size:.72rem!important;font-weight:800!important}
+ #tenDayForecastPanel .petra-10day-card .p10-temps{display:flex!important;justify-content:center!important;gap:9px!important;width:100%!important;font-size:1rem!important;font-weight:900!important}
+ #tenDayForecastPanel .petra-10day-card .p10-high{color:#fff!important;font-weight:900!important}
+ #tenDayForecastPanel .petra-10day-card .p10-low{color:#bfe5ff!important;font-weight:900!important}
+ #tenDayForecastPanel .petra-10day-card .p10-rain{display:block!important;width:100%!important;padding:3px 4px!important;border:1px solid rgba(173,216,230,.28)!important;border-radius:8px!important;background:rgba(3,20,39,.35)!important;color:#d8f1ff!important;font-size:.67rem!important;font-weight:800!important}
+ @media(max-width:600px){#tenDayForecastPanel #dailyForecastBody.petra-days-grid-repaired>.petra-10day-card{flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;min-height:150px!important}}
+ `;
+ document.head.appendChild(stripStyle);
  var panel=document.getElementById('tenDayForecastPanel');
  var list=document.getElementById('dailyForecastBody');
  var details=document.getElementById('petraSelectedDayDetails');
