@@ -2657,24 +2657,7 @@ html body .early-warning-box .alert-card.alert-active .status{
 <div class="psd-alert-links"><a href="https://www.psd.gov.jo/ar-jo/المحتوى/أرشيف-الأخبار/" target="_blank" rel="noopener noreferrer">الموقع الرسمي للأمن العام ↗</a><a href="https://whatsapp.com/channel/0029VaCge8l2kNFwug3GxW2M" target="_blank" rel="noopener noreferrer">قناة الأمن العام على واتساب ↗</a><a href="https://www.psd.gov.jo/ar-jo/%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89/%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D8%A7%D9%84%D8%B9%D8%A7%D9%85/%D8%AD%D9%85%D9%84-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-911/" target="_blank" rel="noopener noreferrer">تطبيق أمن 911 لحالة الطقس والطرق ↗</a></div>
 <div class="psd-alert-footer">المصدر: مديرية الأمن العام الأردنية. تُعرض الأخبار المرتبطة بالطقس والطرق فقط، وقد يتأخر تحديثها بحسب إتاحة الموقع الرسمي.</div>
 </section><section class="panel" id="weatherNewsPanel" aria-live="polite" aria-labelledby="wnTitle"><h2 id="wnTitle">📰 أخبار الطقس <span class="wn-live">مباشر</span></h2><div id="wnStatus" class="wn-status" role="status">جارٍ تحميل الأخبار…</div><div id="wnItems" class="wn-items"></div></section>
-<section class="panel" id="jmdCapWarningPanel" aria-labelledby="jmdCapWarningTitle">
-  <div class="jmd-cap-toolbar">
-    <h2 id="jmdCapWarningTitle">🗺️ تحذيرات الخريطة – الأرصاد الجوية الأردنية</h2>
-    <button id="jmdCapWarningRefresh" type="button">↻ تحديث التحذيرات</button>
-  </div>
-  <p id="jmdCapWarningStatus" class="cap-warning-status" role="status" aria-live="polite">جارٍ الاتصال بالقناة الرسمية للأرصاد الجوية الأردنية…</p>
-  <div class="jmd-cap-legend" aria-label="مفتاح ألوان مستويات الخطورة">
-    <span><i class="jmd-cap-swatch" style="background:#991b1b"></i> شديد للغاية</span>
-    <span><i class="jmd-cap-swatch" style="background:#ea580c"></i> شديد</span>
-    <span><i class="jmd-cap-swatch" style="background:#eab308"></i> متوسط</span>
-    <span><i class="jmd-cap-swatch" style="background:#16a34a"></i> منخفض</span>
-    <span><i class="jmd-cap-swatch" style="background:#64748b"></i> غير محدد</span>
-  </div>
-  <div id="jmdCapWarningMap" role="application" aria-label="خريطة التحذيرات الجوية الرسمية للأردن"></div>
-  <div id="jmdCapWarningItems" aria-live="polite"><div class="jmd-cap-empty">بانتظار تحميل التحذيرات الرسمية.</div></div>
-  <p class="jmd-cap-source">المصدر: دائرة الأرصاد الجوية الأردنية، عبر قناة CAP/RSS العربية المسجلة لدى المنظمة العالمية للأرصاد الجوية. تُرسم المناطق وفق الحدود الجغرافية الواردة في الرسالة؛ وإذا نصت الرسالة صراحةً على أن التحذير عام للأردن، يُظلل نطاق المملكة. إذا لم تتضمن الرسالة نطاقاً جغرافياً واضحاً، يُعرض التحذير دون اختلاق منطقة على الخريطة. <a href="https://cap-sources.s3.amazonaws.com/jo-meteo-ar/rss.xml" target="_blank" rel="noopener noreferrer">فتح قناة التحذيرات الرسمية ↗</a> · <a href="https://alertingauthority.wmo.int/authorities.php?recId=78" target="_blank" rel="noopener noreferrer">سجل الجهة لدى WMO ↗</a></p>
-  <p class="live-data-meta">آخر فحص للقناة: <strong id="jmdCapWarningUpdated">بانتظار الاتصال</strong> · تحديث تلقائي كل 5 دقائق.</p>
-</section></div>
+</div>
 <section aria-labelledby="weatherNotificationTitle" class="panel notification-subscribe-panel" id="weatherNotificationPanel">
 <div class="notification-panel-head">
 <div><p class="notification-eyebrow">WEATHER ALERTS</p><h2 id="weatherNotificationTitle">🔔 الاشتراك بتنبيهات الطقس</h2>
@@ -2800,8 +2783,26 @@ html body .early-warning-box .alert-card.alert-active .status{
 </p>
 </section>
 <section class="panel" id="petraRainRadarPanel" aria-labelledby="petraRainRadarTitle">
-<div class="rain-radar-head"><div><h2 id="petraRainRadarTitle">🌧️ رادار الأمطار</h2></div><span class="rain-radar-tag">مباشر</span></div>
+<div class="rain-radar-head"><div><h2 id="petraRainRadarTitle">🌧️ الرادار والتحذيرات الجوية</h2></div><span class="rain-radar-tag">مباشر</span></div>
+<div class="petra-radar-tabs" role="tablist" aria-label="التنقل بين الرادار والتحذيرات">
+<button type="button" class="petra-radar-tab active" id="petraRainTab" role="tab" aria-selected="true" aria-controls="petraRadarRainPane" data-pane="petraRadarRainPane">🌧️ رادار المطر</button>
+<button type="button" class="petra-radar-tab" id="petraWarningsTab" role="tab" aria-selected="false" aria-controls="petraRadarWarningsPane" data-pane="petraRadarWarningsPane">⚠️ تحذيرات الخريطة</button>
+</div>
+<div id="petraRadarRainPane" class="petra-radar-pane active" role="tabpanel" aria-labelledby="petraRainTab">
 <div class="rain-radar-frame-wrap" id="petraRainRadarFrameWrap"><iframe id="petraRainRadarFrame" src="https://weather.vexilmedical.com/radar" title="رادار الأمطار – لواء البترا" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</div>
+<div id="petraRadarWarningsPane" class="petra-radar-pane" role="tabpanel" aria-labelledby="petraWarningsTab" hidden>
+<div id="jmdCapWarningPanel" aria-labelledby="jmdCapWarningTitle">
+<div class="jmd-cap-toolbar"><h2 id="jmdCapWarningTitle">⚠️ تحذيرات الخريطة</h2><button id="jmdCapWarningRefresh" type="button">↻ تحديث</button></div>
+<p id="jmdCapWarningStatus" class="cap-warning-status" role="status" aria-live="polite">جارٍ تحميل التحذيرات…</p>
+<div class="jmd-cap-legend" aria-label="مفتاح ألوان مستويات الخطورة">
+<span><i class="jmd-cap-swatch" style="background:#991b1b"></i> شديد للغاية</span><span><i class="jmd-cap-swatch" style="background:#ea580c"></i> شديد</span><span><i class="jmd-cap-swatch" style="background:#eab308"></i> متوسط</span><span><i class="jmd-cap-swatch" style="background:#16a34a"></i> منخفض</span><span><i class="jmd-cap-swatch" style="background:#64748b"></i> غير محدد</span>
+</div>
+<div id="jmdCapWarningMap" role="application" aria-label="خريطة مناطق الخطر"></div>
+<div id="jmdCapWarningItems" aria-live="polite"><div class="jmd-cap-empty">بانتظار تحميل التحذيرات.</div></div>
+<p class="live-data-meta">آخر تحديث: <strong id="jmdCapWarningUpdated">بانتظار التحميل</strong> · تحديث تلقائي كل 5 دقائق.</p>
+</div>
+</div>
 </section>
 <script src="open-rain-forecast.js?v=1" defer></script>
 </main>
@@ -6026,7 +6027,21 @@ html body .alert-card .title,html body .alert-card .distance,html body .alert-ca
 
 <script src="ten-day-forecast.js?v=1.1.0"></script>
 <script src="jmd-cap-warning-map.js?v=1.0.1" defer></script>
-</body></html>
+<style id="petra-radar-warning-tabs-v1">
+#petraRainRadarPanel .petra-radar-tabs{display:flex;gap:8px;margin:0 0 12px;padding:5px;border-radius:13px;background:rgba(100,116,139,.13)}
+#petraRainRadarPanel .petra-radar-tab{flex:1;min-height:44px;border:1px solid rgba(100,116,139,.22);border-radius:10px;padding:9px 12px;background:transparent;color:inherit;font:inherit;font-weight:900;cursor:pointer}
+#petraRainRadarPanel .petra-radar-tab.active{background:linear-gradient(135deg,#123b66,#168aad);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(18,59,102,.22)}
+#petraRainRadarPanel .petra-radar-pane{display:none;min-width:0}
+#petraRainRadarPanel .petra-radar-pane.active{display:block}
+#petraRadarWarningsPane #jmdCapWarningPanel{padding:0;border:0;background:transparent;box-shadow:none}
+#petraRadarWarningsPane #jmdCapWarningMap{height:clamp(310px,55vw,540px);min-height:290px}
+#petraRadarWarningsPane .jmd-cap-source,#petraRadarWarningsPane .jmd-cap-item a{display:none!important}
+@media(max-width:600px){#petraRainRadarPanel .petra-radar-tabs{gap:6px}#petraRainRadarPanel .petra-radar-tab{font-size:.8rem;padding:8px 5px;min-height:42px}#petraRadarWarningsPane #jmdCapWarningMap{height:340px;min-height:300px}}
+html[data-theme=dark] #petraRainRadarPanel .petra-radar-tabs{background:rgba(148,163,184,.12)}
+</style>
+<script id="petra-radar-warning-tabs-script">
+(function(){const tabs=document.querySelectorAll('#petraRainRadarPanel .petra-radar-tab');tabs.forEach(function(tab){tab.addEventListener('click',function(){tabs.forEach(function(t){const on=t===tab;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});document.querySelectorAll('#petraRainRadarPanel .petra-radar-pane').forEach(function(p){const on=p.id===tab.dataset.pane;p.classList.toggle('active',on);p.hidden=!on;});if(tab.dataset.pane==='petraRadarWarningsPane')setTimeout(function(){if(window.PetraJmdCapMapResize)window.PetraJmdCapMapResize();},180);});});})();
+</script></body></html>
 
 <style id="petra-psd-alert-lifecycle-v1">
 /* Only fresh official items (filtered to four hours by the loader) may receive latest-alert emphasis. */
