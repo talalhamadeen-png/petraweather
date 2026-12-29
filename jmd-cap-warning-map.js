@@ -54,12 +54,27 @@
     document.head.appendChild(s);
   }
   function loadLeaflet(done){
-    if(!document.querySelector('link[href*="leaflet.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);}
+    if(!document.querySelector('link[href*="leaflet.css"]')){
+      var l=document.createElement('link');l.rel='stylesheet';
+      l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);
+    }
     if(window.L){done();return;}
-    var old=document.querySelector('script[src*="leaflet.js"]');
-    if(old){old.addEventListener('load',done,{once:true});old.addEventListener('error',function(){statusEl.textContent='تعذر تحميل مكتبة الخريطة.';},{once:true});return;}
-    var sc=document.createElement('script');sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';sc.onload=done;
-    sc.onerror=function(){statusEl.textContent='تعذر تحميل مكتبة الخريطة. حاول تحديث الصفحة.';};document.head.appendChild(sc);
+    /* The radar widget on this page may already be loading Leaflet.
+       Poll for the global instead of attaching a load listener too late. */
+    var existing=document.querySelector('script[src*="leaflet.js"]');
+    if(!existing){
+      var sc=document.createElement('script');
+      sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      sc.async=true;document.head.appendChild(sc);
+    }
+    var attempts=0,wait=setInterval(function(){
+      attempts++;
+      if(window.L){clearInterval(wait);done();return;}
+      if(attempts>=150){
+        clearInterval(wait);
+        statusEl.textContent='تعذر تحميل مكتبة الخريطة. تحقق من اتصال الإنترنت أو أعد تحميل الصفحة.';
+      }
+    },100);
   }
   function initMap(){
     if(map||!window.L)return;
