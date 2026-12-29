@@ -78,7 +78,7 @@
   }
   function initMap(){
     if(map||!window.L)return;
-    map=L.map(mapEl,{scrollWheelZoom:false}).setView([31.25,36.3],7);
+    map=L.map(mapEl,{scrollWheelZoom:false}).setView([31.25,36.3],7);window.PetraJmdCapMapResize=function(){if(map){map.invalidateSize(true);}};
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© OpenStreetMap'}).addTo(map);
     layerGroup=L.layerGroup().addTo(map);
     L.polygon(JORDAN,{color:'#64748b',weight:2,fillColor:'#94a3b8',fillOpacity:.04,dashArray:'5 5'}).bindTooltip('حدود الأردن التقريبية').addTo(layerGroup);
@@ -172,7 +172,7 @@
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function popup(a){
     var c=level(a);
-    return '<div dir="rtl" style="min-width:190px;font-family:Tajawal,Arial;line-height:1.7;color:#172b3a"><b style="color:'+c.color+'">'+esc(a.headline)+'</b><br><b>الخطورة:</b> '+esc(c.label)+'<br><b>النطاق:</b> '+esc(areaLabel(a))+'<br><b>الجهة:</b> دائرة الأرصاد الجوية الأردنية</div>';
+    return '<div dir="rtl" style="min-width:190px;font-family:Tajawal,Arial;line-height:1.7;color:#172b3a"><b style="color:'+c.color+'">'+esc(a.headline)+'</b><br><b>الخطورة:</b> '+esc(c.label)+'<br><b>النطاق:</b> '+esc(areaLabel(a))+'</div>';
   }
   function draw(alerts){
     if(!map||!layerGroup)return;
@@ -198,7 +198,7 @@
       [ 'مستوى الخطورة: '+c.label, 'النطاق: '+areaLabel(a) ].forEach(function(t){var x=document.createElement('span');x.textContent=t;meta.appendChild(x);});
       var dt=parseDate(a.effective)||parseDate(a.sent);if(dt){var d=document.createElement('span');d.textContent='الإصدار: '+new Date(dt).toLocaleString('ar-JO',{timeZone:'Asia/Amman'});meta.appendChild(d);}
       var ex=parseDate(a.expires);if(ex){var x=document.createElement('span');x.textContent='الانتهاء: '+new Date(ex).toLocaleString('ar-JO',{timeZone:'Asia/Amman'});meta.appendChild(x);}
-      if(a.link&&/^https:\/\//i.test(a.link)){var l=document.createElement('a');l.href=a.link;l.target='_blank';l.rel='noopener noreferrer';l.textContent='الرسالة الأصلية';meta.appendChild(l);}
+      
       card.appendChild(meta);listEl.appendChild(card);
     });
   }
@@ -207,13 +207,13 @@
     try{
       var alerts=await fetchFeed();render(alerts);draw(alerts);
       var unknownArea=alerts.some(function(a){return !a.polygons.length&&!a.circles.length&&!a.explicitJordan;});
-      statusEl.textContent=alerts.length?'التحذيرات السارية: '+alerts.length+(unknownArea?' — يوجد تحذير لم يرد نطاقه الجغرافي بدقة.':''):'لا توجد تحذيرات جوية سارية بحسب آخر قراءة للقناة الرسمية.';
+      statusEl.textContent=alerts.length?'التحذيرات السارية: '+alerts.length+(unknownArea?' — يوجد تحذير لم يرد نطاقه الجغرافي بدقة.':''):'لا توجد تحذيرات جوية سارية حالياً.';
       updatedEl.textContent=new Date().toLocaleString('ar-JO',{timeZone:'Asia/Amman'});
       if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('jmd',alerts.length?'active':'clear');
       if(window.PetraWeatherNotifications)alerts.forEach(function(a){window.PetraWeatherNotifications.officialAlert(a.headline,a.description||a.event);});
     }catch(e){
       console.error('[JMD CAP warnings]',e);
-      statusEl.textContent='تعذر جلب القناة الرسمية الآن. ستتم إعادة المحاولة تلقائياً؛ تحقق من رابط المصدر أدناه.';
+      statusEl.textContent='تعذر تحميل التحذيرات حالياً. ستتم إعادة المحاولة تلقائياً.';
       if(window.PetraWarningBoxes)window.PetraWarningBoxes.report('jmd','unknown');
     }finally{refreshBtn.disabled=false;}
   }
