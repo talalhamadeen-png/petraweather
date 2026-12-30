@@ -6041,7 +6041,9 @@ html[data-theme=dark] #petraRainRadarPanel .petra-radar-tabs{background:rgba(148
 </style>
 <script id="petra-radar-warning-tabs-script">
 (function(){const tabs=document.querySelectorAll('#petraRainRadarPanel .petra-radar-tab');tabs.forEach(function(tab){tab.addEventListener('click',function(){tabs.forEach(function(t){const on=t===tab;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});document.querySelectorAll('#petraRainRadarPanel .petra-radar-pane').forEach(function(p){const on=p.id===tab.dataset.pane;p.classList.toggle('active',on);p.hidden=!on;});if(tab.dataset.pane==='petraRadarWarningsPane')setTimeout(function(){if(window.PetraJmdCapMapResize)window.PetraJmdCapMapResize();},180);});});})();
-</script></body></html>
+</script><script src="petra-alerts-core.js"></script>
+<script src="petra-weatherfeed.js?v=1.0.0" defer></script>
+</body></html>
 
 <style id="petra-psd-alert-lifecycle-v1">
 /* Only fresh official items (filtered to four hours by the loader) may receive latest-alert emphasis. */
