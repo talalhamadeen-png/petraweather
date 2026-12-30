@@ -55,9 +55,9 @@
   var events=(result.events||[]).slice().sort(function(a,b){return (a.start||0)-(b.start||0)});
   var active=events.filter(function(e){return e.level==='active'}).length;
   summary.textContent=events.length?(active?'توجد '+active+' حالة جوية مؤثرة حالياً':'توجد '+events.length+' مؤشرات جوية متوقعة خلال الساعات القادمة')+' · '+place:'لا تظهر حالياً مؤشرات تستدعي إصدار تنبيه جوي وفق حدود النظام المعتمدة · '+place;
-  var colors={active:'#dc2626',watch:'#d97706'};
+  var colors={active:'#dc2626',watch:'#dc2626'};
   events.forEach(function(ev){
-   var item=node('article','pwf-item'+(ev.level==='active'?' pwf-active':''));item.style.setProperty('--pwf-color',colors[ev.level]||'#168aad');
+   var item=node('article','pwf-item pwf-active');item.style.setProperty('--pwf-color',colors[ev.level]||'#168aad');
    var top=node('div','pwf-item-top');top.appendChild(node('div','pwf-item-title',ev.title||'تطور جوي'));
    top.appendChild(node('span','pwf-state',ev.level==='active'?'مؤثر الآن':'متوقع'));item.appendChild(top);
    item.appendChild(node('div','pwf-detail',ev.detail||'توجد إشارة جوية في التوقعات.'));
