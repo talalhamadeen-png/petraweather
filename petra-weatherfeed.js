@@ -18,6 +18,9 @@
   '#petraWeatherFeed .pwf-summary{padding:11px 13px;border-radius:12px;background:rgba(22,138,173,.09);border:1px solid rgba(22,138,173,.2);font-weight:850;line-height:1.7;margin-bottom:11px}'+
   '#petraWeatherFeed .pwf-list{display:grid;gap:9px}'+
   '#petraWeatherFeed .pwf-item{padding:12px 13px;border:1px solid var(--border,rgba(148,163,184,.3));border-right:5px solid var(--pwf-color,#168aad);border-radius:13px;background:rgba(148,163,184,.055)}'+
+  '#petraWeatherFeed .pwf-item.pwf-active{border:2px solid #dc2626;border-right:6px solid #dc2626;animation:pwfRedPulse 1.15s ease-in-out infinite}'+
+  '@keyframes pwfRedPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.08);background:rgba(220,38,38,.045)}50%{box-shadow:0 0 0 5px rgba(220,38,38,.19);background:rgba(220,38,38,.13)}}'+
+  '@media(prefers-reduced-motion:reduce){#petraWeatherFeed .pwf-item.pwf-active{animation:none!important;border-color:#dc2626!important;background:rgba(220,38,38,.12)!important}}'+
   '#petraWeatherFeed .pwf-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}'+
   '#petraWeatherFeed .pwf-item-title{font-weight:900;font-size:.96rem}'+
   '#petraWeatherFeed .pwf-state{font-size:.72rem;font-weight:900;padding:3px 9px;border-radius:20px;background:var(--pwf-color);color:#fff}'+
@@ -40,8 +43,7 @@
   var body=node('div','pwf-body');body.appendChild(node('div','pwf-summary','جارٍ تحليل أحدث بيانات الطقس…')).id='pwfSummary';body.appendChild(node('div','pwf-list','')).id='pwfList';p.appendChild(body);
   p.appendChild(node('div','pwf-foot','آخر تحديث: <span id="pwfUpdated">بانتظار البيانات</span>')); 
   var foot=p.querySelector('.pwf-foot');foot.textContent='آخر تحديث: ';foot.appendChild(node('span','','بانتظار البيانات')).id='pwfUpdated';
-  foot.appendChild(document.createTextNode(' · المصدر: '));var a=node('a','','Open-Meteo');a.href='https://open-meteo.com/';a.target='_blank';a.rel='noopener noreferrer';foot.appendChild(a);
-  foot.appendChild(document.createTextNode('، وبيانات جودة الهواء CAMS عند توفرها. هذه توقعات نموذجية وليست رصداً رادارياً مباشراً أو تحذيراً رسمياً.'));
+  foot.appendChild(document.createTextNode(' · هذه توقعات نموذجية وليست رصداً رادارياً مباشراً أو تحذيراً رسمياً.'));
   var anchor=$('currentWeatherSection')||$('petraCurrentRainPanel')||$('rainfallTotalsPanel');
   if(anchor&&anchor.parentNode)anchor.insertAdjacentElement('afterend',p);
   else{var main=document.querySelector('.container>main');if(main)main.insertBefore(p,main.firstChild);else document.body.appendChild(p)}
@@ -55,7 +57,7 @@
   summary.textContent=events.length?(active?'توجد '+active+' حالة جوية مؤثرة حالياً':'توجد '+events.length+' مؤشرات جوية متوقعة خلال الساعات القادمة')+' · '+place:'لا تظهر حالياً مؤشرات تستدعي إصدار تنبيه جوي وفق حدود النظام المعتمدة · '+place;
   var colors={active:'#dc2626',watch:'#d97706'};
   events.forEach(function(ev){
-   var item=node('article','pwf-item');item.style.setProperty('--pwf-color',colors[ev.level]||'#168aad');
+   var item=node('article','pwf-item'+(ev.level==='active'?' pwf-active':''));item.style.setProperty('--pwf-color',colors[ev.level]||'#168aad');
    var top=node('div','pwf-item-top');top.appendChild(node('div','pwf-item-title',ev.title||'تطور جوي'));
    top.appendChild(node('span','pwf-state',ev.level==='active'?'مؤثر الآن':'متوقع'));item.appendChild(top);
    item.appendChild(node('div','pwf-detail',ev.detail||'توجد إشارة جوية في التوقعات.'));
