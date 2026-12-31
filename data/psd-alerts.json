@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T06:00:21.308Z",
+ "updatedAt": "2026-12-31T14:20:36.304Z",
  "ok": true,
  "source": "مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية",
  "windowHours": 4,
@@ -9,12 +9,12 @@
    {
     "url": "Google News RSS: \"مديرية الأمن العام\" (أمطار OR سيول OR ثلوج OR ضباب OR الطرق)",
     "fetched": true,
-    "items": 0
+    "items": 9
    },
    {
     "url": "Google News RSS: site:petra.gov.jo \"الأمن العام\" (الطقس OR الطرق OR سيول)",
     "fetched": true,
-    "items": 0
+    "items": 20
    },
    {
     "url": "Google News RSS: site:psd.gov.jo/ar-jo \"الأمن العام\" (طقس OR أمطار OR سيول OR ثلوج OR ضباب OR صقيع)",
@@ -29,7 +29,7 @@
    {
     "url": "Google News RSS: site:psd.gov.jo \"الأمن العام\" (أمطار OR سيول OR ضباب OR ثلوج OR الطرق)",
     "fetched": true,
-    "items": 32
+    "items": 33
    },
    {
     "url": "Google News RSS: site:org.petra.gov.jo/Include/InnerPage.jsp \"مديرية الأمن العام\" (الأحوال الجوية OR أمطار OR سيول OR الطرق)",
@@ -37,8 +37,8 @@
     "items": 0
    }
   ],
-  "anchors": 60,
-  "matched": 37,
+  "anchors": 90,
+  "matched": 54,
   "errors": [
    "fetch failed",
    "fetch failed",
