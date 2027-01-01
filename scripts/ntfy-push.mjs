@@ -1,4 +1,4 @@
-// Petra Weather ntfy integration. Uses the existing PetraAlertsCore rules and Open-Meteo inputs.
+// Petra Weather OneSignal push integration. Uses the existing PetraAlertsCore rules and Open-Meteo inputs.
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -6,12 +6,11 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
-const TOPIC=process.env.NTFY_TOPIC||'petra-weather-alerts-2027';
 const SITE=process.env.SITE_URL||'https://talalhamadeen-png.github.io/petraweather/';
 const event=process.env.GITHUB_EVENT_NAME||'';
 const before=process.env.BEFORE_SHA||'';
 const current=process.env.CURRENT_SHA||'';
-const statePath=path.join(root,'data','ntfy-state.json');
+const statePath=path.join(root,'data','ntfy-state.json'); // preserve existing cooldown history
 const state={weather:{},...readJson(statePath,{})};
 const require=createRequire(import.meta.url);
 globalThis.self=globalThis;
@@ -25,20 +24,12 @@ function previous(pathname){
   catch{return {}}
 }
 async function notify(title,body,priority=3,tags='partly_sunny'){
-  const url='https://ntfy.sh/'+encodeURIComponent(TOPIC);
-  const r=await fetch(url,{method:'POST',headers:{
-    'Title':'Petra Weather Alert','Priority':String(priority),'Tags':tags,'Click':SITE,
-    'Content-Type':'text/plain; charset=utf-8'
-  },body:String(body).slice(0,3500)});
-  const txt=await r.text();
-  if(!r.ok)throw new Error('ntfy HTTP '+r.status+': '+txt.slice(0,300));
-  console.log('ntfy delivered:',title,txt.slice(0,120));
   await sendOneSignal(title,body);
 }
 async function sendOneSignal(title,body){
   const appId=process.env.ONESIGNAL_APP_ID;
   const apiKey=process.env.ONESIGNAL_REST_API_KEY;
-  if(!appId||!apiKey){console.log('OneSignal skipped: add ONESIGNAL_REST_API_KEY in GitHub Actions secrets.');return;}
+  if(!appId||!apiKey)throw new Error('OneSignal credentials are missing. Configure ONESIGNAL_APP_ID and ONESIGNAL_REST_API_KEY.');
   const r=await fetch('https://api.onesignal.com/notifications',{method:'POST',headers:{
     'Authorization':'Key '+apiKey,'Content-Type':'application/json'
   },body:JSON.stringify({
@@ -48,9 +39,11 @@ async function sendOneSignal(title,body){
     contents:{ar:String(body).slice(0,3500),en:String(body).slice(0,3500)},
     url:SITE
   })});
-  const data=await r.text();
-  if(!r.ok)throw new Error('OneSignal HTTP '+r.status+': '+data.slice(0,500));
-  console.log('OneSignal accepted:',data.slice(0,300));
+  const raw=await r.text();
+  let data;try{data=JSON.parse(raw)}catch{data={raw}};
+  if(!r.ok)throw new Error('OneSignal HTTP '+r.status+': '+raw.slice(0,500));
+  if(data.errors)throw new Error('OneSignal rejected notification: '+JSON.stringify(data.errors));
+  console.log('OneSignal notification accepted:',JSON.stringify({id:data.id,recipients:data.recipients,errors:data.errors||null}));
 }
 function isFuture(until){return !until||Date.parse(until)>Date.now()}
 async function adminChanges(){
@@ -115,13 +108,13 @@ async function forecastChecks(){
 }
 async function main(){
   if(process.env.SEND_TEST==='true'||(event==='push'&&!state.testSentAt)){
-    await notify('اختبار ntfy – فريق طقس البترا','نجح الربط بين GitHub وموقع طقس البترا وتطبيق ntfy على هاتفك. 🌧️',4,'white_check_mark');
+    await notify('اختبار إشعارات طقس البترا','نجح الربط بين GitHub وموقع طقس البترا وتطبيق ntfy على هاتفك. 🌧️',4,'white_check_mark');
     state.testSentAt=Date.now();
   }
   if(event==='push')await adminChanges();
   if(event==='schedule')await forecastChecks();
   fs.mkdirSync(path.dirname(statePath),{recursive:true});
   fs.writeFileSync(statePath,JSON.stringify(state,null,2)+'\n');
-  console.log('ntfy job completed.');
+  console.log('OneSignal weather push job completed.');
 }
 main().catch(e=>{console.error(e);process.exit(1)});
