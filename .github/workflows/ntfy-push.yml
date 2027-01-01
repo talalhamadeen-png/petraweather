@@ -11,6 +11,7 @@ on:
       - 'rainfall.json'
       - 'scripts/ntfy-push.mjs'
       - '.github/workflows/ntfy-push.yml'
+      - 'data/ntfy-setup-trigger.json'
   workflow_dispatch:
     inputs:
       send_test:
