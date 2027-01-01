@@ -9,6 +9,8 @@ on:
     paths:
       - 'warnings.json'
       - 'rainfall.json'
+      - 'scripts/ntfy-push.mjs'
+      - '.github/workflows/ntfy-push.yml'
   workflow_dispatch:
     inputs:
       send_test:
