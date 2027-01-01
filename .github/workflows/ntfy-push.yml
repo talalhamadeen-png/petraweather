@@ -47,6 +47,8 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           CURRENT_SHA: ${{ github.sha }}
           SEND_TEST: ${{ inputs.send_test }}
+          ONESIGNAL_APP_ID: 71a715ef-7ea4-4a48-9a46-f31b1ed09b98
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
         run: node scripts/ntfy-push.mjs
       - name: Save notification cooldown state
         if: always()
