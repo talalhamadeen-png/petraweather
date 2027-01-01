@@ -3373,7 +3373,18 @@ document.addEventListener('DOMContentLoaded', function(){
    await OS.User.addTags(tags);
   }catch(e){console.warn('push tag sync failed',e)}
  }
- window.addEventListener('petraPushReady',function(){syncPush()});
+ window.addEventListener('petraPushReady',async function(){
+  var OS=window.PetraOneSignal;
+  try{
+   if(settings.enabled && 'Notification' in window && Notification.permission==='granted' && OS){
+    await OS.User.PushSubscription.optIn();
+    await syncPush();
+    var sub=OS.User.PushSubscription;
+    if(sub && sub.optedIn && sub.id) status('تم ربط هذا الجهاز بإشعارات OneSignal بنجاح ✓');
+    else status('تم تهيئة OneSignal؛ أكمل تفعيل الاشتراك من زر تفعيل الإشعارات الفورية.');
+   }else{ await syncPush(); }
+  }catch(e){console.warn('OneSignal opt-in on ready failed',e);status('تعذّر ربط OneSignal تلقائياً. اضغط تفعيل الإشعارات الفورية مرة أخرى.');}
+});
  function enabledNow(){return settings.enabled&&('Notification' in window)&&Notification.permission==='granted'}
 
  /* ---------- service worker (needed for notifications on Android Chrome) ---------- */
