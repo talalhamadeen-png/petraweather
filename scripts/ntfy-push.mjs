@@ -33,6 +33,24 @@ async function notify(title,body,priority=3,tags='partly_sunny'){
   const txt=await r.text();
   if(!r.ok)throw new Error('ntfy HTTP '+r.status+': '+txt.slice(0,300));
   console.log('ntfy delivered:',title,txt.slice(0,120));
+  await sendOneSignal(title,body);
+}
+async function sendOneSignal(title,body){
+  const appId=process.env.ONESIGNAL_APP_ID;
+  const apiKey=process.env.ONESIGNAL_REST_API_KEY;
+  if(!appId||!apiKey){console.log('OneSignal skipped: add ONESIGNAL_REST_API_KEY in GitHub Actions secrets.');return;}
+  const r=await fetch('https://api.onesignal.com/notifications',{method:'POST',headers:{
+    'Authorization':'Key '+apiKey,'Content-Type':'application/json'
+  },body:JSON.stringify({
+    app_id:appId,
+    included_segments:['Subscribed Users'],
+    headings:{ar:title,en:'Petra Weather Alert'},
+    contents:{ar:String(body).slice(0,3500),en:String(body).slice(0,3500)},
+    url:SITE
+  })});
+  const data=await r.text();
+  if(!r.ok)throw new Error('OneSignal HTTP '+r.status+': '+data.slice(0,500));
+  console.log('OneSignal accepted:',data.slice(0,300));
 }
 function isFuture(until){return !until||Date.parse(until)>Date.now()}
 async function adminChanges(){
