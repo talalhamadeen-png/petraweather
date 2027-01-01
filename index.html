@@ -3504,9 +3504,26 @@ document.addEventListener('DOMContentLoaded', function(){
    if(p!=='granted'){status(p==='denied'?'تم رفض الإشعارات. فعّلها من إعدادات المتصفح للموقع ثم أعد المحاولة.':'لم يتم منح إذن الإشعارات.');return}
    settings.enabled=true;save();updateUI();
    await ensureSW();
-   if(window.PetraOneSignal){try{await window.PetraOneSignal.User.PushSubscription.optIn();await syncPush()}catch(e){}}
-   await show('✅ تم تفعيل تنبيهات طقس البترا','سيتم تنبيهك لموقعك: '+loc.name+' بحسب الأنواع التي اخترتها.','subscribed');
-   status('تم التفعيل لموقعك: '+loc.name+'. جارٍ فحص الأحوال الآن…');
+   var os=window.PetraOneSignal;
+   if(os){
+    try{
+     await os.User.PushSubscription.optIn();
+     var sub=os.User.PushSubscription,tries=0;
+     while(sub&&!sub.id&&tries<10){await new Promise(function(r){setTimeout(r,1000)});tries++;sub=os.User.PushSubscription}
+     if(sub&&sub.id&&sub.optedIn){
+      await syncPush();
+      status('تم اشتراك جهازك في الإشعارات الفورية عبر OneSignal بنجاح ✓');
+     }else{
+      status('إشعارات المتصفح المحلية تعمل، لكن اشتراك OneSignal لم يكتمل. تحقق من إذن الإشعارات في Chrome ثم أعد المحاولة.');
+     }
+    }catch(pushError){
+     console.warn('OneSignal subscription failed',pushError);
+     status('تم تفعيل إشعار الجهاز، لكن تعذّر تسجيله في خدمة الإشعارات الفورية. تحقق من إذن Chrome ثم أعد المحاولة.');
+    }
+   }else{
+    status('تم تفعيل إشعار الجهاز المحلي. خدمة الإشعارات الفورية لم تكتمل تهيئتها؛ أعد تحميل الصفحة ثم حاول مجدداً.');
+   }
+   await show('✅ تجربة تنبيهات طقس البترا','هذا اختبار محلي على جهازك: '+loc.name,'subscribed');
    await refresh(true); updateUI();
   }catch(e){console.error(e);status('تعذّر تفعيل الإشعارات. تأكد من فتح الموقع عبر HTTPS ثم أعد المحاولة.')}
  }
