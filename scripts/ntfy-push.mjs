@@ -27,7 +27,7 @@ function previous(pathname){
 async function notify(title,body,priority=3,tags='partly_sunny'){
   const url='https://ntfy.sh/'+encodeURIComponent(TOPIC);
   const r=await fetch(url,{method:'POST',headers:{
-    'Title':title,'Priority':String(priority),'Tags':tags,'Click':SITE,
+    'Title':'Petra Weather Alert','Priority':String(priority),'Tags':tags,'Click':SITE,
     'Content-Type':'text/plain; charset=utf-8'
   },body:String(body).slice(0,3500)});
   const txt=await r.text();
