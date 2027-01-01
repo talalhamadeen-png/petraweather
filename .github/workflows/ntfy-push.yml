@@ -1,0 +1,54 @@
+name: Petra Weather ntfy Notifications
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'warnings.json'
+      - 'rainfall.json'
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: 'Send a test notification to the subscribed ntfy topic'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: petra-weather-ntfy
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Send ntfy notifications
+        env:
+          NTFY_TOPIC: petra-weather-alerts-2027
+          SITE_URL: https://talalhamadeen-png.github.io/petraweather/
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+          SEND_TEST: ${{ inputs.send_test }}
+        run: node scripts/ntfy-push.mjs
+      - name: Save notification cooldown state
+        if: always()
+        run: |
+          git config user.name "petra-weather-bot"
+          git config user.email "petra-weather-bot@users.noreply.github.com"
+          git add data/ntfy-state.json
+          git diff --cached --quiet || (git commit -m "update ntfy notification state [skip ci]" && git pull --rebase -q && git push)
