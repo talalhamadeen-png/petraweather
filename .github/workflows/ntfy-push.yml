@@ -1,4 +1,4 @@
-name: Petra Weather ntfy Notifications
+name: Petra Weather OneSignal Push Notifications
 
 on:
   schedule:
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       send_test:
-        description: 'Send a test notification to the subscribed ntfy topic'
+        description: 'Send a test push notification to subscribed OneSignal devices'
         required: false
         type: boolean
         default: true
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: petra-weather-ntfy
+  group: petra-weather-onesignal
   cancel-in-progress: false
 
 jobs:
@@ -39,9 +39,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Send ntfy notifications
+      - name: Send OneSignal weather push notifications
         env:
-          NTFY_TOPIC: petra-weather-alerts-2027
           SITE_URL: https://talalhamadeen-png.github.io/petraweather/
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}
