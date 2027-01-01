@@ -42,8 +42,16 @@ async function sendOneSignal(title,body){
   const raw=await r.text();
   let data;try{data=JSON.parse(raw)}catch{data={raw}};
   if(!r.ok)throw new Error('OneSignal HTTP '+r.status+': '+raw.slice(0,500));
-  if(data.errors)throw new Error('OneSignal rejected notification: '+JSON.stringify(data.errors));
+  if(data.errors){
+    const msg=JSON.stringify(data.errors);
+    if(/All included players are not subscribed|No subscribed users|not subscribed/i.test(msg)){
+      console.log('OneSignal is configured, but there are currently no subscribed browser devices. Skipping test delivery until a device completes Web Push opt-in.');
+      return {skipped:true,reason:'no_subscribed_devices'};
+    }
+    throw new Error('OneSignal rejected notification: '+msg);
+  }
   console.log('OneSignal notification accepted:',JSON.stringify({id:data.id,recipients:data.recipients,errors:data.errors||null}));
+  return data;
 }
 function isFuture(until){return !until||Date.parse(until)>Date.now()}
 async function adminChanges(){
