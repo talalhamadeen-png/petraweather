@@ -96,8 +96,9 @@ async function forecastChecks(){
   }
 }
 async function main(){
-  if(process.env.SEND_TEST==='true'){
+  if(process.env.SEND_TEST==='true'||(event==='push'&&!state.testSentAt)){
     await notify('اختبار ntfy – فريق طقس البترا','نجح الربط بين GitHub وموقع طقس البترا وتطبيق ntfy على هاتفك. 🌧️',4,'white_check_mark');
+    state.testSentAt=Date.now();
   }
   if(event==='push')await adminChanges();
   if(event==='schedule')await forecastChecks();
