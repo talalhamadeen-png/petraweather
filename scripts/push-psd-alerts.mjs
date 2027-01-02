@@ -95,6 +95,7 @@ async function main(){
     return Number.isFinite(at)&&at<=Date.now()+5*60e3&&Date.now()-at<=48*3600e3&&until>=Date.now();
   });
   for(const item of active){
+    if(item.testOnly===true){console.log('Test-only warning handled by Petra Weather Push workflow; skipping duplicate PSD workflow send.');continue;}
     const key=createHash('sha256').update([item.at,item.text,item.url||''].join('|')).digest('hex');
     if(adminSeen.has(key))continue;
     if(!APP_ID||!API_KEY)throw new Error('Missing ONESIGNAL_APP_ID or ONESIGNAL_REST_API_KEY repository secrets.');
