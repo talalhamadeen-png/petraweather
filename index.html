@@ -3511,35 +3511,41 @@ document.addEventListener('DOMContentLoaded', function(){
   if(enabledNow())status('التنبيهات مفعّلة لموقعك: '+loc.name+'. سوف تصلك إشعارات للحالات التي تم اختيارها عبر المتصفح.');
  }
  async function enable(){
-  if(!('Notification' in window)){status('هذا المتصفح لا يدعم إشعارات الويب. جرّب Chrome أو Edge أو Firefox.');return}
-  if(!window.isSecureContext&&location.protocol!=='file:'){status('يلزم فتح الموقع عبر HTTPS لتفعيل الإشعارات.');return}
+  if(!('Notification' in window)){status('هذا المتصفح لا يدعم إشعارات الويب الفورية. افتح الموقع في Chrome أو Firefox خارج المتصفح الداخلي للتطبيقات.');return}
+  if(!window.isSecureContext){status('يلزم فتح الموقع عبر HTTPS لتفعيل الإشعارات.');return}
   try{
-   var p=await Notification.requestPermission();
-   if(p!=='granted'){status(p==='denied'?'تم رفض الإشعارات. فعّلها من إعدادات المتصفح للموقع ثم أعد المحاولة.':'لم يتم منح إذن الإشعارات.');return}
    settings.enabled=true;save();updateUI();
-   await ensureSW();
    var os=window.PetraOneSignal;
-   if(os){
-    try{
-     await os.User.PushSubscription.optIn();
-     var sub=os.User.PushSubscription,tries=0;
-     while(sub&&!sub.id&&tries<10){await new Promise(function(r){setTimeout(r,1000)});tries++;sub=os.User.PushSubscription}
-     if(sub&&sub.id&&sub.optedIn){
-      await syncPush();
-      status('تم اشتراك جهازك في الإشعارات الفورية عبر OneSignal بنجاح ✓');
-     }else{
-      status('إشعارات المتصفح المحلية تعمل، لكن اشتراك OneSignal لم يكتمل. تحقق من إذن الإشعارات في Chrome ثم أعد المحاولة.');
-     }
-    }catch(pushError){
-     console.warn('OneSignal subscription failed',pushError);
-     status('تم تفعيل إشعار الجهاز، لكن تعذّر تسجيله في خدمة الإشعارات الفورية. تحقق من إذن Chrome ثم أعد المحاولة.');
-    }
-   }else{
-    status('تم تفعيل إشعار الجهاز المحلي. خدمة الإشعارات الفورية لم تكتمل تهيئتها؛ أعد تحميل الصفحة ثم حاول مجدداً.');
+   if(!os){
+    status('جاري تهيئة خدمة OneSignal…');
+    for(var wait=0;wait<20&&!window.PetraOneSignal;wait++)await new Promise(function(r){setTimeout(r,500)});
+    os=window.PetraOneSignal;
    }
+   if(!os){status('تعذّر تحميل OneSignal. افتح الموقع مباشرة في Chrome ثم أعد المحاولة؛ إذن المتصفح وحده لا يكفي.');return}
+   var permission=await os.Notifications.requestPermission();
+   if(!permission||Notification.permission!=='granted'){
+    status('لم يمنح المتصفح إذن الإشعارات. اسمح بالإشعارات للموقع من إعدادات Chrome ثم أعد المحاولة.');return
+   }
+   await os.User.PushSubscription.optIn();
+   var sub=os.User.PushSubscription;
+   for(var tries=0;tries<30;tries++){
+    sub=os.User.PushSubscription;
+    if(sub&&sub.id&&sub.optedIn)break;
+    await new Promise(function(r){setTimeout(r,500)});
+   }
+   if(!(sub&&sub.id&&sub.optedIn)){
+    var reg=await navigator.serviceWorker.getRegistration('/petraweather/');
+    status('إذن المتصفح مفعّل، لكن OneSignal لم ينشئ اشتراكاً. حالة العامل: '+(reg?'مسجّل':'غير مسجّل')+'. افتح الموقع في Chrome مباشرة وتحقق من إعدادات الموقع.');
+    return
+   }
+   await syncPush();
+   status('نجح تسجيل الجهاز في OneSignal ✓ الاشتراك جاهز لاستقبال التنبيهات الفورية.');
    await show('✅ تجربة تنبيهات طقس البترا','هذا اختبار محلي على جهازك: '+loc.name,'subscribed');
-   await refresh(true); updateUI();
-  }catch(e){console.error(e);status('تعذّر تفعيل الإشعارات. تأكد من فتح الموقع عبر HTTPS ثم أعد المحاولة.')}
+   await refresh(true);updateUI();
+  }catch(e){
+   console.error('OneSignal enable failed',e);
+   status('فشل تسجيل OneSignal: '+String(e&&e.message||e).slice(0,160));
+  }
  }
  async function test(){
   if(!('Notification' in window)){status('المتصفح لا يدعم إشعارات الويب.');return}
