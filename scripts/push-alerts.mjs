@@ -21,6 +21,20 @@ const zones=JSON.parse(fs.readFileSync(path.join(root,'data','zones.json'),'utf8
 const statePath=path.join(root,'data','alerts-state.json');
 let state={};try{state=JSON.parse(fs.readFileSync(statePath,'utf8'))}catch(e){}
 
+async function logOneSignalAudience(){
+  try{
+    const r=await fetch('https://api.onesignal.com/apps/'+encodeURIComponent(APP_ID),{
+      headers:{authorization:'Key '+KEY,accept:'application/json'}
+    });
+    const raw=await r.text();let app={};try{app=JSON.parse(raw)}catch{}
+    if(!r.ok){console.warn('OneSignal audience diagnostic unavailable:',r.status,raw.slice(0,300));return}
+    console.log('OneSignal audience diagnostic:',JSON.stringify({
+      app_id_matches_website:app.id===APP_ID,
+      players:app.players??null,
+      messageable_players:app.messageable_players??null
+    }));
+  }catch(e){console.warn('OneSignal audience diagnostic failed:',String(e).slice(0,250))}
+}
 async function getJSON(url,tries=3){
   let err;
   for(let i=0;i<tries;i++){
@@ -64,7 +78,8 @@ async function send(zone,ev){
   console.log('sent',zone.id,zone.name,ev.id,j.recipients??'',t.slice(0,80));return true;
 }
 async function main(){
-  if(!DRY&&(!APP_ID||!KEY)){console.error('Missing ONESIGNAL_APP_ID / ONESIGNAL_REST_API_KEY secrets.');process.exit(1)}
+  if(!DRY&&(!APP_ID||!KEY)){console.error('Missing ONESIGNAL_APP_ID / ONESIGNAL_REST_API_KEY.');process.exit(1)}
+  if(!DRY)await logOneSignalAudience();
   const data=await fetchAll(),now=Date.now();
   const active=new Set();let sentN=0;
   for(const z of zones){
