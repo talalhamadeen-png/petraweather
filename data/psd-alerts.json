@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T19:56:51.310Z",
+ "updatedAt": "2027-01-02T20:00:59.655Z",
  "ok": true,
  "source": "مديرية الأمن العام الأردنية / وكالة الأنباء الأردنية",
  "windowHours": 4,
@@ -27,23 +27,19 @@
     "items": 0
    },
    {
-    "url": "Google News RSS: site:psd.gov.jo \"الأمن العام\" (أمطار OR سيول OR ضباب OR ثلوج OR الطرق)",
-    "fetched": true,
-    "items": 32
-   },
-   {
     "url": "Google News RSS: site:org.petra.gov.jo/Include/InnerPage.jsp \"مديرية الأمن العام\" (الأحوال الجوية OR أمطار OR سيول OR الطرق)",
     "fetched": true,
     "items": 0
    }
   ],
-  "anchors": 85,
-  "matched": 52,
+  "anchors": 53,
+  "matched": 43,
   "errors": [
    "fetch failed",
    "fetch failed",
    "fetch failed",
-   "HTTP 403 https://petra.gov.jo/ar/news/"
+   "HTTP 403 https://petra.gov.jo/ar/news/",
+   "RSS site:psd.gov.jo \"الأمن العام\" (أمطار OR سيول OR ضباب OR ثلوج OR الطرق): HTTP 429 https://news.google.com/rss/search?q=site%3Apsd.gov.jo%20%22%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%22%20(%D8%A3%D9%85%D8%B7%D8%A7%D8%B1%20OR%20%D8%B3%D9%8A%D9%88%D9%84%20OR%20%D8%B6%D8%A8%D8%A7%D8%A8%20OR%20%D8%AB%D9%84%D9%88%D8%AC%20OR%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82)&hl=ar&gl=JO&ceid=JO:ar"
   ]
  }
 }
