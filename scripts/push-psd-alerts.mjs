@@ -90,7 +90,9 @@ async function main(){
       headers:{'content-type':'application/json',authorization:'Key '+API_KEY},
       body:JSON.stringify({
         app_id:APP_ID,target_channel:'push',
-        filters:[{field:'tag',key:'t_psd',relation:'=',value:'1'}],
+        ...(item.audience === 'all'
+          ? {included_segments:['Subscribed Users']}
+          : {filters:[{field:'tag',key:'t_psd',relation:'=',value:'1'}]}),
         headings:{ar:title,en:title},contents:{ar:body,en:body},
         url:/^https:\/\//i.test(item.url||'')?item.url:SITE,
         web_push_topic:'admin-'+key.slice(0,32),ttl:24*3600,
