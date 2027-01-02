@@ -18,7 +18,7 @@ jobs:
           node-version: 20
       - name: Evaluate weather and send push alerts
         env:
-          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_APP_ID: "71a715ef-7ea4-4a48-9a46-f31b1ed09b98"
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
           SITE_URL: https://talalhamadeen-png.github.io/petraweather/
         run: node scripts/push-alerts.mjs
