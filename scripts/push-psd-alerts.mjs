@@ -13,6 +13,20 @@ const API_KEY=process.env.ONESIGNAL_REST_API_KEY;
 const SITE=process.env.SITE_URL||'https://talalhamadeen-png.github.io/petraweather/';
 const MAX_FEED_AGE=8*60*60*1000;
 
+async function logOneSignalAudience(){
+  try{
+    const r=await fetch('https://api.onesignal.com/apps/'+encodeURIComponent(APP_ID),{
+      headers:{authorization:'Key '+API_KEY,accept:'application/json'}
+    });
+    const raw=await r.text();let app={};try{app=JSON.parse(raw)}catch{}
+    if(!r.ok){console.warn('OneSignal audience diagnostic unavailable:',r.status,raw.slice(0,300));return}
+    console.log('OneSignal audience diagnostic:',JSON.stringify({
+      app_id_matches_website:app.id===APP_ID,
+      players:app.players??null,
+      messageable_players:app.messageable_players??null
+    }));
+  }catch(e){console.warn('OneSignal audience diagnostic failed:',String(e).slice(0,250))}
+}
 function readJson(file,fallback){try{return JSON.parse(fs.readFileSync(file,'utf8'))}catch{return fallback}}
 function keyOf(item){return createHash('sha256').update(String(item.url||'')+'|'+String(item.publishedAt||'')+'|'+String(item.title||'')).digest('hex').slice(0,40)}
 function saveState(state){fs.writeFileSync(statePath,JSON.stringify(state,null,2)+'\n')}
@@ -43,6 +57,7 @@ async function send(item){
   console.log('PSD push accepted',key,'notification',result.id||'accepted; no recipient count returned',result.recipients??'');
 }
 async function main(){
+  if(APP_ID&&API_KEY)await logOneSignalAudience();
   const feed=readJson(dataPath,null);
   if(!feed||feed.ok!==true||!Array.isArray(feed.items))throw new Error('PSD feed is missing or marked unsuccessful.');
   const updated=Date.parse(feed.updatedAt||'');
