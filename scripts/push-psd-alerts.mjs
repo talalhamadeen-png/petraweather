@@ -23,7 +23,12 @@ async function logOneSignalAudience(){
     console.log('OneSignal audience diagnostic:',JSON.stringify({
       app_id_matches_website:app.id===APP_ID,
       players:app.players??null,
-      messageable_players:app.messageable_players??null
+      messageable_players:app.messageable_players??null,
+      site_name:app.name??null,
+      chrome_web_origin:app.chrome_web_origin??null,
+      chrome_web_default_notification_icon:!!app.chrome_web_default_notification_icon,
+      safari_web_id:app.safari_web_id??null,
+      web_push_enabled:app.web_push_enabled??null
     }));
   }catch(e){console.warn('OneSignal audience diagnostic failed:',String(e).slice(0,250))}
 }
