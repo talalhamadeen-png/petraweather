@@ -3462,7 +3462,8 @@ document.addEventListener('DOMContentLoaded', function(){
  /* ---------- notifications ---------- */
  async function dispatch(res,silentFirst){
   if(!enabledNow())return;
-  if(pushActive())return; /* background push delivers these alerts; avoid duplicates while the page is open */
+  /* Do not suppress local alerts merely because OneSignal has a subscription.
+     A subscription alone does not mean a server push was sent; keep the on-page/SW fallback active. */
   var sent=sentMap(),now=Date.now(),n=0;
   for(var i=0;i<res.events.length;i++){
    var ev=res.events[i]; if(!settings[ev.id])continue;
