@@ -103,7 +103,16 @@ async function main(){
     if(!response.ok)throw new Error('OneSignal admin warning HTTP '+response.status+': '+raw.slice(0,400));
     adminSeen.add(key);state.adminSeen=Array.from(adminSeen).slice(-500);
     state.adminLastSentAt=new Date().toISOString();saveState(state);
-    console.log('Admin warning push accepted:',key);
+    let delivery={};
+    try{
+      const report=await fetch('https://api.onesignal.com/notifications/'+encodeURIComponent((await Promise.resolve(JSON.parse(raw))).id)+'?app_id='+encodeURIComponent(APP_ID),{
+        method:'GET',headers:{authorization:'Key '+API_KEY}
+      });
+      const reportText=await report.text();
+      if(report.ok){try{delivery=JSON.parse(reportText)}catch{}}
+      else console.log('OneSignal delivery report unavailable:',report.status,reportText.slice(0,250));
+    }catch(reportError){console.log('OneSignal delivery report lookup failed:',String(reportError).slice(0,250))}
+    console.log('Admin warning push accepted:',key,'notification',JSON.parse(raw).id||'unknown','recipients',delivery.recipients??'not reported','successful',delivery.successful??'not reported','failed',delivery.failed??'not reported','remaining',delivery.remaining??'not reported');
   }
   state.lastCheckedAt=new Date().toISOString();
   saveState(state);
