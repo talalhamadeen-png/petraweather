@@ -47,5 +47,9 @@
   ],
   "initializedAt": "2026-12-10T14:26:50.559Z",
   "lastSentAt": "2026-12-21T16:00:14.908Z",
-  "lastCheckedAt": "2027-01-02T19:36:08.813Z"
+  "lastCheckedAt": "2027-01-02T19:37:07.970Z",
+  "adminSeen": [
+    "96493bcae83440cd4f579f49cee1082bede0bd8724550f44b32e9586dcf57352"
+  ],
+  "adminLastSentAt": "2027-01-02T19:37:07.969Z"
 }
