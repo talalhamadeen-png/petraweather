@@ -3373,18 +3373,31 @@ document.addEventListener('DOMContentLoaded', function(){
    await OS.User.addTags(tags);
   }catch(e){console.warn('push tag sync failed',e)}
  }
- window.addEventListener('petraPushReady',async function(){
+ async function connectOneSignal(){
   var OS=window.PetraOneSignal;
+  if(!OS||!settings.enabled||!('Notification' in window)||Notification.permission!=='granted')return false;
   try{
-   if(settings.enabled && 'Notification' in window && Notification.permission==='granted' && OS){
-    await OS.User.PushSubscription.optIn();
+   var sub=OS.User.PushSubscription;
+   if(!sub.optedIn)await sub.optIn();
+   for(var i=0;i<20;i++){
+    sub=OS.User.PushSubscription;
+    if(sub&&sub.id&&sub.optedIn)break;
+    await new Promise(function(resolve){setTimeout(resolve,500)});
+   }
+   if(sub&&sub.id&&sub.optedIn){
     await syncPush();
-    var sub=OS.User.PushSubscription;
-    if(sub && sub.optedIn && sub.id) status('تم ربط هذا الجهاز بإشعارات OneSignal بنجاح ✓');
-    else status('تم تهيئة OneSignal؛ أكمل تفعيل الاشتراك من زر تفعيل الإشعارات الفورية.');
-   }else{ await syncPush(); }
-  }catch(e){console.warn('OneSignal opt-in on ready failed',e);status('تعذّر ربط OneSignal تلقائياً. اضغط تفعيل الإشعارات الفورية مرة أخرى.');}
-});
+    status('تم تسجيل جهازك في OneSignal وربطه بتنبيهات طقس البترا ✓');
+    return true;
+   }
+   status('إذن الإشعارات موجود، لكن OneSignal لم يُنشئ اشتراكاً لهذا الجهاز بعد. أعد الضغط على تفعيل الإشعارات.');
+   return false;
+  }catch(e){
+   console.warn('OneSignal device registration failed',e);
+   status('تعذّر تسجيل الجهاز في OneSignal. تحقق من إذن إشعارات الموقع ثم أعد المحاولة.');
+   return false;
+  }
+ }
+ window.addEventListener('petraPushReady',function(){connectOneSignal()});
  function enabledNow(){return settings.enabled&&('Notification' in window)&&Notification.permission==='granted'}
 
  /* ---------- service worker (needed for notifications on Android Chrome) ---------- */
@@ -3547,7 +3560,8 @@ document.addEventListener('DOMContentLoaded', function(){
   document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
   window.addEventListener('online',function(){refresh()});
   if(enabledNow())ensureSW();
-  if(window.PetraOneSignal)syncPush();
+  /* Reconcile persisted browser permission/settings after SDK init; the ready event may have fired before this engine loaded. */
+  if(window.PetraOneSignal)connectOneSignal();
   startPolling();refresh();
  }
  window.PetraWeatherNotifications={check:function(){},officialAlert:async function(title,body){
