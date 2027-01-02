@@ -115,14 +115,14 @@ async function forecastChecks(){
   }
 }
 async function main(){
-  if(process.env.SEND_TEST==='true'||(event==='push'&&!state.testSentAt)){
-    await notify('اختبار إشعارات طقس البترا','نجح الربط بين GitHub وموقع طقس البترا وتطبيق ntfy على هاتفك. 🌧️',4,'white_check_mark');
+  if(process.env.SEND_TEST==='true'){
+    await notify('اختبار إشعارات طقس البترا','نجح الربط بين GitHub وموقع طقس البترا على هاتفك. 🌧️',4,'white_check_mark');
     state.testSentAt=Date.now();
   }
   if(event==='push')await adminChanges();
   if(event==='schedule')await forecastChecks();
   fs.mkdirSync(path.dirname(statePath),{recursive:true});
   fs.writeFileSync(statePath,JSON.stringify(state,null,2)+'\n');
-  console.log('OneSignal weather push job completed.');
+  console.log('OneSignal admin/rainfall push job completed.');
 }
 main().catch(e=>{console.error(e);process.exit(1)});
